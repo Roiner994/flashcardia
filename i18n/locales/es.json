@@ -300,5 +300,89 @@
     "slide3Desc": "Pon a prueba tus conocimientos con retos interactivos. Completa los espacios en blanco y obtén retroalimentación instantánea.",
     "next": "Siguiente",
     "getStarted": "Empezar"
+  },
+  "practice": {
+    "deckButton": "Practicar pronunciación",
+    "title": "Pronunciación",
+    "close": "Cerrar práctica",
+    "progress": "{{current}} de {{total}}",
+    "kindWord": "Palabra",
+    "kindPhrase": "Frase",
+    "listen": "Escuchar",
+    "listenSlow": "Lento",
+    "listenLabel": "Escuchar el modelo a velocidad normal",
+    "listenSlowLabel": "Escuchar el modelo a velocidad lenta",
+    "holdToSpeak": "Mantén presionado para hablar",
+    "tapToStart": "Toca para empezar a hablar",
+    "tapToStop": "Toca para terminar",
+    "releaseToStop": "Suelta o toca para terminar",
+    "recordLabel": "Grabar tu pronunciación",
+    "stopLabel": "Detener la grabación",
+    "recording": "Grabando… {{time}} de {{max}}",
+    "evaluating": "Evaluando tu pronunciación…",
+    "loading": "Preparando la práctica…",
+    "score": "Puntaje",
+    "legendOk": "Bien",
+    "legendMissed": "Por mejorar",
+    "tip": "Consejo",
+    "heard": "Te escuchamos: “{{text}}”",
+    "retry": "Reintentar",
+    "tryAgain": "Intentar de nuevo",
+    "resend": "Reenviar",
+    "next": "Siguiente",
+    "skip": "Saltar",
+    "seeSummary": "Ver resumen",
+    "emptyTitle": "Nada que practicar",
+    "emptyBody": "Este mazo no tiene palabras ni frases para practicar todavía.",
+    "back": "Volver",
+    "noSessionTitle": "Inicia sesión",
+    "noSessionBody": "Para practicar pronunciación necesitas una cuenta. Inicia sesión y vuelve.",
+    "loginRequired": "Inicia sesión para practicar pronunciación.",
+    "goLogin": "Iniciar sesión",
+    "practiceCardLabel": "Practicar la pronunciación de esta tarjeta",
+    "summaryTitle": "Resumen de la práctica",
+    "average": "Promedio",
+    "practicedCount": "{{count}} de {{total}} practicadas",
+    "nothingPracticed": "No practicaste ninguna palabra esta vez.",
+    "missedTitle": "Palabras más falladas",
+    "noMissed": "No fallaste ninguna palabra. ¡Muy bien!",
+    "missedTimes_one": "{{count}} vez",
+    "missedTimes_other": "{{count}} veces",
+    "practiceAgain": "Practicar estas de nuevo",
+    "done": "Terminar",
+    "errors": {
+      "permission": {
+        "title": "Sin acceso al micrófono",
+        "body": "Permite el uso del micrófono en los ajustes de tu dispositivo o navegador y vuelve a intentarlo."
+      },
+      "recorder": {
+        "title": "No se pudo grabar",
+        "body": "Hubo un problema con la grabación. Inténtalo de nuevo."
+      },
+      "noSpeech": {
+        "title": "No te escuchamos",
+        "body": "No detectamos tu voz. Acércate al micrófono, habla un poco más fuerte e inténtalo de nuevo."
+      },
+      "network": {
+        "title": "Sin conexión",
+        "body": "No pudimos enviar tu grabación. Revisa tu internet y reenvíala; tu sesión sigue aquí."
+      },
+      "dailyLimit": {
+        "title": "Límite diario alcanzado",
+        "body": "Llegaste al límite de intentos de hoy. Vuelve mañana para seguir practicando."
+      },
+      "tooLong": {
+        "title": "Grabación muy larga",
+        "body": "La grabación pasó el máximo de 15 segundos. Inténtalo de nuevo con menos."
+      },
+      "notLoggedIn": {
+        "title": "Sesión no iniciada",
+        "body": "Inicia sesión para evaluar tu pronunciación."
+      },
+      "unknown": {
+        "title": "Algo salió mal",
+        "body": "No pudimos evaluar tu pronunciación. Inténtalo de nuevo en un momento."
+      }
+    }
   }
 }

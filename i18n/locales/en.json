@@ -300,5 +300,89 @@
     "slide3Desc": "Test your knowledge with interactive challenges. Fill in the blanks and get instant feedback.",
     "next": "Next",
     "getStarted": "Get Started"
+  },
+  "practice": {
+    "deckButton": "Practice pronunciation",
+    "title": "Pronunciation",
+    "close": "Close practice",
+    "progress": "{{current}} of {{total}}",
+    "kindWord": "Word",
+    "kindPhrase": "Phrase",
+    "listen": "Listen",
+    "listenSlow": "Slow",
+    "listenLabel": "Listen to the model at normal speed",
+    "listenSlowLabel": "Listen to the model at slow speed",
+    "holdToSpeak": "Hold to speak",
+    "tapToStart": "Tap to start speaking",
+    "tapToStop": "Tap to finish",
+    "releaseToStop": "Release or tap to finish",
+    "recordLabel": "Record your pronunciation",
+    "stopLabel": "Stop recording",
+    "recording": "Recording… {{time}} of {{max}}",
+    "evaluating": "Evaluating your pronunciation…",
+    "loading": "Getting the practice ready…",
+    "score": "Score",
+    "legendOk": "Good",
+    "legendMissed": "Needs work",
+    "tip": "Tip",
+    "heard": "We heard: “{{text}}”",
+    "retry": "Retry",
+    "tryAgain": "Try again",
+    "resend": "Resend",
+    "next": "Next",
+    "skip": "Skip",
+    "seeSummary": "See summary",
+    "emptyTitle": "Nothing to practice",
+    "emptyBody": "This deck has no words or phrases to practice yet.",
+    "back": "Back",
+    "noSessionTitle": "Sign in",
+    "noSessionBody": "You need an account to practice pronunciation. Sign in and come back.",
+    "loginRequired": "Sign in to practice pronunciation.",
+    "goLogin": "Sign in",
+    "practiceCardLabel": "Practice the pronunciation of this card",
+    "summaryTitle": "Practice summary",
+    "average": "Average",
+    "practicedCount": "{{count}} of {{total}} practiced",
+    "nothingPracticed": "You didn't practice any word this time.",
+    "missedTitle": "Most missed words",
+    "noMissed": "You didn't miss any word. Great job!",
+    "missedTimes_one": "{{count}} time",
+    "missedTimes_other": "{{count}} times",
+    "practiceAgain": "Practice these again",
+    "done": "Done",
+    "errors": {
+      "permission": {
+        "title": "No microphone access",
+        "body": "Allow microphone access in your device or browser settings and try again."
+      },
+      "recorder": {
+        "title": "Couldn't record",
+        "body": "There was a problem with the recording. Please try again."
+      },
+      "noSpeech": {
+        "title": "We couldn't hear you",
+        "body": "We didn't detect your voice. Move closer to the microphone, speak a little louder and try again."
+      },
+      "network": {
+        "title": "No connection",
+        "body": "We couldn't send your recording. Check your internet and resend it; your session is still here."
+      },
+      "dailyLimit": {
+        "title": "Daily limit reached",
+        "body": "You've reached today's attempt limit. Come back tomorrow to keep practicing."
+      },
+      "tooLong": {
+        "title": "Recording too long",
+        "body": "The recording went over the 15 second maximum. Try again with less."
+      },
+      "notLoggedIn": {
+        "title": "Not signed in",
+        "body": "Sign in to get your pronunciation evaluated."
+      },
+      "unknown": {
+        "title": "Something went wrong",
+        "body": "We couldn't evaluate your pronunciation. Please try again in a moment."
+      }
+    }
   }
 }

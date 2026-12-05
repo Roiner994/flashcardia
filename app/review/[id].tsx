@@ -212,6 +212,7 @@ export default function ReviewScreen() {
         isFlipped={isFlipped}
         onFlip={flipCard}
         onSpeak={speak}
+        onPractice={() => router.push(`/practice/${id}?cardId=${currentCard.id}`)}
         frontStyle={{
           transform: [{ rotateY: frontInterpolate }],
           opacity: frontOpacity,

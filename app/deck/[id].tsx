@@ -60,7 +60,7 @@ export default function DeckDetailScreen() {
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => getStyles(colors, insets), [colors, insets]);
-  const { decks, currentCards, allCards, loadCards, loadAllCards, isCardsLoading } = useStore();
+  const { decks, currentCards, allCards, loadCards, loadAllCards, isCardsLoading, session } = useStore();
 
   const [isSettingsVisible, setSettingsVisible] = useState(false);
   const [isModalVisible, setModalVisible] = useState(false);
@@ -150,6 +150,26 @@ export default function DeckDetailScreen() {
     router.push(`/review/${id}`);
   };
 
+  const handleStartPractice = () => {
+    if (currentCards.length === 0) {
+      setAlertConfig({
+        title: t("deck.noCardsAlertTitle"),
+        message: t("deck.noCardsAlertBody"),
+      });
+      setAlertVisible(true);
+      return;
+    }
+    if (!session) {
+      setAlertConfig({
+        title: t("practice.noSessionTitle"),
+        message: t("practice.loginRequired"),
+      });
+      setAlertVisible(true);
+      return;
+    }
+    router.push(`/practice/${id}`);
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
       {/* Header */}
@@ -190,6 +210,15 @@ export default function DeckDetailScreen() {
           >
             <Ionicons name="play-circle-outline" size={24} color="white" />
             <Text style={styles.startButtonText}>{t("deck.startSession")}</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.practiceButton}
+            onPress={handleStartPractice}
+            accessibilityRole="button"
+          >
+            <Ionicons name="mic-outline" size={22} color={colors.text} />
+            <Text style={styles.practiceButtonText}>{t("practice.deckButton")}</Text>
           </TouchableOpacity>
         </TouchableOpacity>
 
@@ -522,6 +551,23 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       fontWeight: "bold",
       fontSize: 18,
       marginLeft: 8,
+    },
+    practiceButton: {
+      width: "100%",
+      minHeight: 48,
+      marginTop: 12,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 8,
+    },
+    practiceButtonText: {
+      color: colors.text,
+      fontWeight: "600",
+      fontSize: 16,
     },
     statsRow: {
       flexDirection: "row",
