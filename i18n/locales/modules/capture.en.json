@@ -1,1 +1,64 @@
-{}
+{
+  "title": "Capture with a photo",
+  "close": "Close",
+  "intro": "Take or choose a photo of English text and pull words from it for your deck.",
+  "pickPhoto": "Choose photo",
+  "takePhoto": "Take photo",
+  "cameraDeniedTitle": "We don't have permission to use the camera",
+  "cameraDeniedBody": "Turn it on in your phone's Settings, under this app, or choose a photo from your gallery.",
+  "analyzing": "Reading the photo…",
+  "photoAlt": "The photo you chose",
+  "textLabel": "Text we read",
+  "showMore": "Show all the text",
+  "showLess": "Show less",
+  "suggestionsTitle": "Suggested words",
+  "suggestionsHint": "Check the ones you want in your deck.",
+  "noNewWordsTitle": "We didn't find new words in this photo",
+  "noNewWordsBody": "The words we saw are already in your deck. You can read the text or try another photo.",
+  "addN_one": "Add {{count}} to the deck",
+  "addN_other": "Add {{count}} to the deck",
+  "readText": "Read this text",
+  "savingReading": "Saving…",
+  "readingError": "We couldn't save the text. Please try again.",
+  "anotherPhoto": "Capture another photo",
+  "adding": "Adding {{done}} of {{total}}…",
+  "doneTitle_one": "You added {{count}} word to {{deck}}",
+  "doneTitle_other": "You added {{count}} words to {{deck}}",
+  "doneNone": "We couldn't add any words",
+  "failedTitle_one": "We couldn't add {{count}} word:",
+  "failedTitle_other": "We couldn't add {{count}} words:",
+  "retryFailed": "Retry the ones that failed",
+  "viewDeck": "View the deck",
+  "back": "Back",
+  "goLogin": "Sign in",
+  "noSessionTitle": "Sign in to capture with a photo",
+  "noSessionBody": "We need your account to read the photo and save the words to your deck.",
+  "errors": {
+    "noText": {
+      "title": "We didn't find English text in this photo",
+      "body": "Try a closer photo with good light and the text held straight."
+    },
+    "tooLarge": {
+      "title": "The photo is too large",
+      "body": "Choose a smaller photo (up to 4 MB)."
+    },
+    "network": {
+      "title": "No connection",
+      "body": "Check your internet and try again with the same photo."
+    },
+    "dailyLimit": {
+      "title": "You reached today's photo limit",
+      "body": "You can capture more tomorrow. Meanwhile, practice with the words in your deck."
+    },
+    "notLoggedIn": {
+      "title": "Your session is no longer active",
+      "body": "Sign in again to keep capturing words."
+    },
+    "unknown": {
+      "title": "Something went wrong",
+      "body": "We couldn't read the photo. Try again or choose another one."
+    }
+  },
+  "retry": "Retry",
+  "chooseAnother": "Choose another photo"
+}
