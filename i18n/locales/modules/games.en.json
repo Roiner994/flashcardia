@@ -1,1 +1,80 @@
-{}
+{
+  "title": "Games",
+  "close": "Close",
+  "back": "Back",
+  "backToDeck": "Back to the deck",
+  "otherGames": "Other games",
+  "loading": "Getting games ready…",
+  "loginHint": "Sign in to save your records",
+  "duration": "~1 min",
+  "bestLabel": "Best: {{score}} of {{total}} · {{time}}",
+  "noBest": "Not played yet",
+  "play": "Play {{game}}",
+  "progress": "{{current}} of {{total}}",
+  "timeLabel": "Time",
+  "correct": "Correct!",
+  "wrong": "Not quite. It was: {{answer}}",
+  "next": "Next",
+  "seeResult": "See result",
+  "notEnoughTitle": "You need at least 4 cards to play",
+  "notEnoughBody": "Your deck has {{count}}. Add more cards and come back.",
+  "notEnoughGameTitle": "This game has no material yet",
+  "notEnoughGameBody": "Try another game or add more cards with an example sentence.",
+  "invalidTitle": "We could not find that game",
+  "invalidBody": "Pick one from the games list.",
+  "errorTitle": "We could not load the game",
+  "errorBody": "Check your connection and try again.",
+  "unavailable": {
+    "needs_examples": "Needs at least 4 cards with an example sentence",
+    "needs_meanings": "Needs at least 4 cards with different meanings",
+    "needs_words": "Needs at least 4 different words"
+  },
+  "pairs": {
+    "name": "Pairs",
+    "desc": "Match each word with its meaning.",
+    "prompt": "Tap a word and its meaning",
+    "english": "English",
+    "spanish": "Spanish",
+    "errors": "Mistakes: {{count}}",
+    "notAMatch": "Not a match. Try again",
+    "matchedLabel": "{{text}}, matched"
+  },
+  "fill": {
+    "name": "Fill in the blank",
+    "desc": "Pick the missing word in the sentence.",
+    "prompt": "Pick the missing word"
+  },
+  "listen": {
+    "name": "Listen and choose",
+    "desc": "Hear a word and choose which one it is.",
+    "prompt": "Which word do you hear?",
+    "again": "Listen again",
+    "slow": "Slow"
+  },
+  "order": {
+    "name": "Put the sentence in order",
+    "desc": "Build the sentence by tapping the words in order.",
+    "prompt": "Build the sentence in order",
+    "hint": "Hint: {{word}} means “{{meaning}}”",
+    "placeholder": "Tap the words to build the sentence",
+    "answerArea": "Your sentence",
+    "addTile": "Add {{word}}",
+    "removeTile": "Remove {{word}}",
+    "check": "Check",
+    "wrongTitle": "Not quite. The sentence goes:",
+    "correctSentence": "{{sentence}}"
+  },
+  "summary": {
+    "title": "Result",
+    "score": "{{score}} of {{total}}",
+    "scorePairs": "pairs on the first try",
+    "scoreRounds": "correct",
+    "time": "Time: {{time}}",
+    "errors": "Mistakes: {{count}}",
+    "newRecord": "New record!",
+    "missedTitle": "To review",
+    "noMissed": "You missed none. Great job!",
+    "playAgain": "Play again",
+    "otherGames": "Other games"
+  }
+}
