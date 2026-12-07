@@ -47,8 +47,9 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=$SB_ANON
 EXPO_PUBLIC_FLASHCARD_API_URL=http://localhost:$API_PORT
 EOT
 
+# node --watch: la API se reinicia sola cuando cambia su código.
 echo "API en http://localhost:$API_PORT · app en http://localhost:$WEB_PORT"
-(cd "$API_DIR" && SUPABASE_URL="$SB_URL" SUPABASE_SERVICE_ROLE_KEY="$SB_SERVICE" PORT="$API_PORT" node api/index.js) &
+(cd "$API_DIR" && SUPABASE_URL="$SB_URL" SUPABASE_SERVICE_ROLE_KEY="$SB_SERVICE" SUPABASE_ANON_KEY="$SB_ANON" PORT="$API_PORT" node --watch api/index.js) &
 API_PID=$!
 trap 'kill $API_PID 2>/dev/null || true; rm -f "$ENV_LOCAL"' EXIT
 
