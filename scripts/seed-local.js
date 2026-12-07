@@ -14,13 +14,14 @@ const TEST_EMAIL = 'prueba@flashcardia.test';
 const TEST_PASSWORD = 'flashcardia-local';
 const DECK_TITLE = 'Travel';
 
+// La fonética va sin barras: la app las pone al mostrarla.
 const CARDS = [
-  ['recommend', 'To suggest something as good or suitable', 'recomendar', '/ˌrekəˈmend/', ['Could you recommend a good place to eat?']],
-  ['luggage', 'Bags and suitcases you travel with', 'equipaje', '/ˈlʌɡɪdʒ/', ['My luggage is too heavy.']],
-  ['boarding pass', 'The document that lets you get on a plane', 'pase de abordar', '/ˈbɔːrdɪŋ pæs/', ["I can't find my boarding pass."]],
-  ['schedule', 'A plan of times for events', 'horario', '/ˈskedʒuːl/', ["What's the schedule for tomorrow?"]],
-  ['delay', 'When something happens later than planned', 'retraso', '/dɪˈleɪ/', ['The flight has a two hour delay.']],
-  ['aisle', 'The passage between rows of seats', 'pasillo', '/aɪl/', ["I'd like an aisle seat, please."]],
+  ['recommend', 'To suggest something as good or suitable', 'recomendar', 'ˌrekəˈmend', ['Could you recommend a good place to eat?']],
+  ['luggage', 'Bags and suitcases you travel with', 'equipaje', 'ˈlʌɡɪdʒ', ['My luggage is too heavy.']],
+  ['boarding pass', 'The document that lets you get on a plane', 'pase de abordar', 'ˈbɔːrdɪŋ pæs', ["I can't find my boarding pass."]],
+  ['schedule', 'A plan of times for events', 'horario', 'ˈskedʒuːl', ["What's the schedule for tomorrow?"]],
+  ['delay', 'When something happens later than planned', 'retraso', 'dɪˈleɪ', ['The flight has a two hour delay.']],
+  ['aisle', 'The passage between rows of seats', 'pasillo', 'aɪl', ["I'd like an aisle seat, please."]],
 ];
 
 function localEnv() {

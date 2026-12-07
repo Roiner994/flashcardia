@@ -203,7 +203,11 @@ export function usePronunciationSession(deckId: string | undefined, cardId?: str
                     [current.key]: { attempts: (old?.attempts ?? 0) + 1, best: Math.max(old?.best ?? 0, res.score) },
                 };
             });
-            const missed = res.words.filter((w) => w.status === 'missed').map((w) => w.text.toLowerCase());
+            // Sin la puntuación pegada ("eat?" → "eat") para que el resumen cuente la palabra, no el signo.
+            const missed = res.words
+                .filter((w) => w.status === 'missed')
+                .map((w) => w.text.toLowerCase().replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, ''))
+                .filter(Boolean);
             if (missed.length > 0) {
                 setMissedCounts((prev) => {
                     const next = { ...prev };
