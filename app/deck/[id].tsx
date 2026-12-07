@@ -170,6 +170,22 @@ export default function DeckDetailScreen() {
     router.push(`/practice/${id}`);
   };
 
+  // Juegos: funcionan sin cuenta; cada pantalla avisa si faltan tarjetas.
+  const handleStartGames = () => router.push(`/games/${id}` as never);
+
+  // Lecturas y captura con foto usan la IA de la API: piden sesión.
+  const openWithSession = (path: string) => {
+    if (!session) {
+      setAlertConfig({
+        title: t("practice.noSessionTitle"),
+        message: t("deck.loginRequiredAi"),
+      });
+      setAlertVisible(true);
+      return;
+    }
+    router.push(path as never);
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
       {/* Header */}
@@ -219,6 +235,34 @@ export default function DeckDetailScreen() {
           >
             <Ionicons name="mic-outline" size={22} color={colors.text} />
             <Text style={styles.practiceButtonText}>{t("practice.deckButton")}</Text>
+          </TouchableOpacity>
+
+          <View style={styles.modeRow}>
+            <TouchableOpacity
+              style={styles.modeButton}
+              onPress={handleStartGames}
+              accessibilityRole="button"
+            >
+              <Ionicons name="game-controller-outline" size={20} color={colors.text} />
+              <Text style={styles.modeButtonText}>{t("deck.play")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.modeButton}
+              onPress={() => openWithSession(`/reading/${id}`)}
+              accessibilityRole="button"
+            >
+              <Ionicons name="book-outline" size={20} color={colors.text} />
+              <Text style={styles.modeButtonText}>{t("deck.read")}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <TouchableOpacity
+            style={styles.captureLink}
+            onPress={() => openWithSession(`/capture/${id}`)}
+            accessibilityRole="button"
+          >
+            <Ionicons name="camera-outline" size={20} color={colors.primary} />
+            <Text style={styles.captureLinkText}>{t("deck.capturePhoto")}</Text>
           </TouchableOpacity>
         </TouchableOpacity>
 
@@ -568,6 +612,42 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       color: colors.text,
       fontWeight: "600",
       fontSize: 16,
+    },
+    modeRow: {
+      width: "100%",
+      flexDirection: "row",
+      gap: 12,
+      marginTop: 12,
+    },
+    modeButton: {
+      flex: 1,
+      minHeight: 48,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 8,
+    },
+    modeButtonText: {
+      color: colors.text,
+      fontWeight: "600",
+      fontSize: 16,
+    },
+    captureLink: {
+      minHeight: 44,
+      marginTop: 8,
+      paddingHorizontal: 12,
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 8,
+    },
+    captureLinkText: {
+      color: colors.primary,
+      fontWeight: "600",
+      fontSize: 15,
     },
     statsRow: {
       flexDirection: "row",

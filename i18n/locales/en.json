@@ -94,7 +94,11 @@
     "seeAll": "See All",
     "noCards": "No cards yet. Create your first card!",
     "noCardsAlertTitle": "No Cards",
-    "noCardsAlertBody": "Add some cards first to start a study session."
+    "noCardsAlertBody": "Add some cards first to start a study session.",
+    "play": "Play",
+    "read": "Read",
+    "capturePhoto": "Capture with a photo",
+    "loginRequiredAi": "Sign in to use readings and photo capture."
   },
   "deckSettings": {
     "title": "Deck Settings",

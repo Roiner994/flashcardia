@@ -94,7 +94,11 @@
     "seeAll": "Ver Todas",
     "noCards": "Aún no hay tarjetas. ¡Crea la primera!",
     "noCardsAlertTitle": "Sin Tarjetas",
-    "noCardsAlertBody": "Agrega algunas tarjetas primero para iniciar."
+    "noCardsAlertBody": "Agrega algunas tarjetas primero para iniciar.",
+    "play": "Jugar",
+    "read": "Leer",
+    "capturePhoto": "Capturar con foto",
+    "loginRequiredAi": "Inicia sesión para usar las lecturas y la captura con foto."
   },
   "deckSettings": {
     "title": "Ajustes del Mazo",

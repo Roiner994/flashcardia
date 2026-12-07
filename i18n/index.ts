@@ -6,10 +6,19 @@ import { initReactI18next } from "react-i18next";
 
 import en from "./locales/en.json";
 import es from "./locales/es.json";
+import captureEn from "./locales/modules/capture.en.json";
+import captureEs from "./locales/modules/capture.es.json";
+import extensionEn from "./locales/modules/extension.en.json";
+import extensionEs from "./locales/modules/extension.es.json";
+import gamesEn from "./locales/modules/games.en.json";
+import gamesEs from "./locales/modules/games.es.json";
+import readingEn from "./locales/modules/reading.en.json";
+import readingEs from "./locales/modules/reading.es.json";
 
+// Cada módulo nuevo tiene su propio archivo de textos (clave = nombre del módulo).
 const resources = {
-    en: { translation: en },
-    es: { translation: es },
+    en: { translation: { ...en, capture: captureEn, reading: readingEn, games: gamesEn, extension: extensionEn } },
+    es: { translation: { ...es, capture: captureEs, reading: readingEs, games: gamesEs, extension: extensionEs } },
 };
 
 const LANGUAGE_KEY = "user-language";
