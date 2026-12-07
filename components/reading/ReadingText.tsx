@@ -10,8 +10,8 @@ interface Props {
   paragraphs: string[];
   selectedKey: string | null;
   isHighlighted: (word: string) => boolean;
-  /** Entradas del mazo de varias palabras, ya normalizadas: [["boarding","pass"]]. */
-  phrases?: string[][];
+  /** Entradas de varias palabras, ya normalizadas: [{ parts: ["boarding","pass"], bold }]. */
+  phrases?: { parts: string[]; bold: boolean }[];
   isReadingWord: (word: string) => boolean;
   onSelect: (selection: Selection) => void;
 }
@@ -21,27 +21,36 @@ export function ReadingText({ paragraphs, selectedKey, isHighlighted, phrases, i
   const styles = useMemo(() => createStyles(colors), [colors]);
   const tokenized = useMemo(() => paragraphs.map((p) => tokenize(p)), [paragraphs]);
 
-  // Índices de las palabras que forman parte de una entrada de varias palabras («boarding pass»).
+  // Por párrafo: cada ficha que cae dentro de una entrada de varias palabras («boarding pass»),
+  // incluido el espacio de en medio, con el texto completo de la frase tal como aparece.
   const inPhrase = useMemo(
     () =>
-      tokenized.map((tokens) => {
-        const hits = new Set<number>();
+      tokenized.map((tokens, p) => {
+        const hits = new Map<number, { text: string; bold: boolean }>();
         if (!phrases?.length) return hits;
         const words = tokens.map((token, index) => ({ token, index })).filter((item) => item.token.isWord);
         for (let start = 0; start < words.length; start++) {
           for (const phrase of phrases) {
-            if (start + phrase.length > words.length) continue;
-            const matches = phrase.every((part, offset) => {
+            const { parts } = phrase;
+            if (start + parts.length > words.length) continue;
+            const matches = parts.every((part, offset) => {
               const text = normalizeWord(words[start + offset].token.text);
               // La última palabra admite terminaciones simples («boarding passes»).
-              return offset === phrase.length - 1 ? wordForms(text).includes(part) : text === part;
+              return offset === parts.length - 1 ? wordForms(text).includes(part) : text === part;
             });
-            if (matches) phrase.forEach((_, offset) => hits.add(words[start + offset].index));
+            if (!matches) continue;
+            const first = words[start];
+            const last = words[start + parts.length - 1];
+            // Entre las palabras solo puede haber espacios: «boarding. Pass» no es la frase.
+            const onlySpaces = tokens.slice(first.index, last.index + 1).every((t) => t.isWord || !t.text.trim());
+            if (!onlySpaces) continue;
+            const text = paragraphs[p].slice(first.token.start, last.token.start + last.token.text.length);
+            for (let i = first.index; i <= last.index; i++) hits.set(i, { text, bold: phrase.bold });
           }
         }
         return hits;
       }),
-    [tokenized, phrases],
+    [tokenized, phrases, paragraphs],
   );
 
   return (
@@ -49,18 +58,32 @@ export function ReadingText({ paragraphs, selectedKey, isHighlighted, phrases, i
       {tokenized.map((tokens, p) => (
         <Text key={p} style={styles.paragraph}>
           {tokens.map((token, i) => {
-            if (!token.isWord) return token.text;
+            const phrase = inPhrase[p].get(i);
+            if (!token.isWord) {
+              // El espacio dentro de una frase del mazo se resalta igual, para que se lea como una sola pieza.
+              return phrase ? (
+                <Text key={`${p}:${i}`} style={styles.highlight}>
+                  {token.text}
+                </Text>
+              ) : (
+                token.text
+              );
+            }
             const key = `${p}:${i}`;
             const selected = key === selectedKey;
             return (
               <Text
                 key={key}
                 onPress={() =>
-                  onSelect({ key, word: token.text, sentence: sentenceAt(paragraphs[p], token.start) })
+                  onSelect({
+                    key,
+                    word: phrase?.text ?? token.text,
+                    sentence: sentenceAt(paragraphs[p], token.start),
+                  })
                 }
                 style={[
-                  (isHighlighted(token.text) || inPhrase[p].has(i)) && styles.highlight,
-                  isReadingWord(token.text) && styles.readingWord,
+                  (isHighlighted(token.text) || !!phrase) && styles.highlight,
+                  (isReadingWord(token.text) || phrase?.bold) && styles.readingWord,
                   selected && styles.selected,
                 ]}
               >

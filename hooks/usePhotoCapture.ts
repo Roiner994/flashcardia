@@ -169,6 +169,10 @@ export function usePhotoCapture(deckId: string | undefined) {
         setSuggestions((prev) => prev.map((s) => (s.word === word ? { ...s, checked: !s.checked } : s)));
     }, []);
 
+    const setAll = useCallback((checked: boolean) => {
+        setSuggestions((prev) => prev.map((s) => ({ ...s, checked })));
+    }, []);
+
     const run = useCallback(
         async (list: Suggestion[], previouslyAdded: string[]) => {
             if (!deckId || list.length === 0) return;
@@ -246,6 +250,7 @@ export function usePhotoCapture(deckId: string | undefined) {
         retrySame,
         reset,
         toggle,
+        setAll,
         addSelected,
         retryFailed,
         saveReading,

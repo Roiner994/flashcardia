@@ -25,7 +25,7 @@ export function CapturedText({ photoUri, text }: Props) {
         <Image
           source={{ uri: photoUri }}
           style={styles.thumb}
-          resizeMode="cover"
+          resizeMode="contain"
           accessibilityLabel={t("capture.photoAlt")}
         />
       ) : null}

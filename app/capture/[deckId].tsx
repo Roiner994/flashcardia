@@ -124,7 +124,18 @@ export default function CaptureScreen() {
           ) : (
             <View style={styles.listBlock}>
               <Text style={styles.sectionTitle} accessibilityRole="header">{t("capture.suggestionsTitle")}</Text>
-              <Text style={styles.hint}>{t("capture.suggestionsHint")}</Text>
+              <View style={styles.hintRow}>
+                <Text style={styles.hint}>{t("capture.suggestionsHint")}</Text>
+                <TouchableOpacity
+                  style={styles.allToggle}
+                  onPress={() => s.setAll(s.selectedCount === 0)}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.allToggleText}>
+                    {s.selectedCount === 0 ? t("capture.checkAll") : t("capture.uncheckAll")}
+                  </Text>
+                </TouchableOpacity>
+              </View>
               <View style={styles.list}>
                 {s.suggestions.map((item, i) => (
                   <View key={item.word} style={i > 0 ? styles.divider : undefined}>
@@ -328,7 +339,10 @@ const createStyles = (colors: typeof Colors.light) =>
     actions: { gap: 12 },
     listBlock: { gap: 6 },
     sectionTitle: { color: colors.text, fontSize: 18, fontWeight: "700" },
-    hint: { color: colors.textSecondary, fontSize: 14, marginBottom: 6 },
+    hintRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 6 },
+    hint: { color: colors.textSecondary, fontSize: 14, flexShrink: 1 },
+    allToggle: { minHeight: 44, justifyContent: "center" },
+    allToggleText: { color: colors.primary, fontSize: 14, fontWeight: "600" },
     list: {
       backgroundColor: colors.surface,
       borderRadius: 20,

@@ -13,6 +13,8 @@
   "showLess": "Show less",
   "suggestionsTitle": "Suggested words",
   "suggestionsHint": "Check the ones you want in your deck.",
+  "checkAll": "Check all",
+  "uncheckAll": "Uncheck all",
   "noNewWordsTitle": "We didn't find new words in this photo",
   "noNewWordsBody": "The words we saw are already in your deck. You can read the text or try another photo.",
   "addN_one": "Add {{count}} to the deck",

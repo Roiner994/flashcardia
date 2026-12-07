@@ -13,6 +13,8 @@
   "showLess": "Ver menos",
   "suggestionsTitle": "Palabras sugeridas",
   "suggestionsHint": "Marca las que quieras en tu mazo.",
+  "checkAll": "Marcar todas",
+  "uncheckAll": "Desmarcar todas",
   "noNewWordsTitle": "No encontramos palabras nuevas en esta foto",
   "noNewWordsBody": "Las palabras que vimos ya están en tu mazo. Puedes leer el texto o probar con otra foto.",
   "addN_one": "Agregar {{count}} al mazo",

@@ -114,16 +114,20 @@ export function useReader(readingId: string) {
     }, [reading, cardFronts]);
 
     // Entradas de varias palabras («boarding pass»): el texto se compara palabra a palabra, así que van aparte.
+    // `bold` marca las que son palabras de la lectura (igual que las de una sola palabra).
     const highlightPhrases = useMemo(() => {
-        const all = [...(reading?.words ?? []), ...cardFronts.map((c) => c.front_word)];
+        const entries = [
+            ...(reading?.words ?? []).map((text) => ({ text, bold: true })),
+            ...cardFronts.map((c) => ({ text: c.front_word, bold: false })),
+        ];
         const seen = new Set<string>();
-        const phrases: string[][] = [];
-        for (const entry of all) {
-            const parts = entry.trim().split(/\s+/).map(normalizeWord).filter(Boolean);
+        const phrases: { parts: string[]; bold: boolean }[] = [];
+        for (const entry of entries) {
+            const parts = entry.text.trim().split(/\s+/).map(normalizeWord).filter(Boolean);
             const key = parts.join(' ');
             if (parts.length < 2 || seen.has(key)) continue;
             seen.add(key);
-            phrases.push(parts);
+            phrases.push({ parts, bold: entry.bold });
         }
         return phrases;
     }, [reading, cardFronts]);
@@ -178,11 +182,16 @@ export function useReader(readingId: string) {
         if (selection) lookup(selection);
     }, [lookup, selection]);
 
-    const inDeck = !!definition && DictionaryService.isInDeck(definition.word, cardFronts);
+    // También cuenta lo que se tocó: una frase del mazo («boarding pass») puede volver del diccionario con otra forma.
+    const inDeck =
+        !!definition &&
+        (DictionaryService.isInDeck(definition.word, cardFronts) ||
+            (!!selection && DictionaryService.isInDeck(selection.word, cardFronts)));
 
     const addToDeck = useCallback(async () => {
         if (!definition || !deckId || adding.current) return;
         if (DictionaryService.isInDeck(definition.word, cardFronts)) return;
+        if (selection && DictionaryService.isInDeck(selection.word, cardFronts)) return;
         adding.current = true;
         setAddState('adding');
         try {
@@ -195,7 +204,7 @@ export function useReader(readingId: string) {
         } finally {
             adding.current = false;
         }
-    }, [addCard, cardFronts, deckId, definition]);
+    }, [addCard, cardFronts, deckId, definition, selection]);
 
     const speakWord = useCallback((word: string) => {
         speakRun.current += 1;

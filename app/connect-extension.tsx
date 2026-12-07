@@ -257,5 +257,5 @@ const createStyles = (colors: typeof Colors.light) =>
     steps: { gap: 8 },
     step: { color: colors.text, fontSize: 15, lineHeight: 22 },
     actions: { gap: 10, marginTop: 6 },
-    flatButton: { minHeight: 48 },
+    flatButton: { minHeight: 48, shadowOpacity: 0, elevation: 0 },
   });
