@@ -58,16 +58,16 @@ function localEnv() {
     user = data.user;
   }
 
-  const { data: existing, error: deckError } = await admin.from('decks').select('id').eq('user_id', user.id).eq('title', DECK_TITLE);
-  if (deckError) throw deckError;
-  let deckId = existing?.[0]?.id;
-  if (!deckId) {
-    const { data, error } = await admin.from('decks').insert({ title: DECK_TITLE, user_id: user.id }).select('id').single();
+  // Crea el mazo con sus tarjetas si no existe. Devuelve su id.
+  async function ensureDeck(title, cards) {
+    const { data: existing, error: deckError } = await admin.from('decks').select('id').eq('user_id', user.id).eq('title', title);
+    if (deckError) throw deckError;
+    if (existing?.[0]?.id) return existing[0].id;
+    const { data, error } = await admin.from('decks').insert({ title, user_id: user.id }).select('id').single();
     if (error) throw error;
-    deckId = data.id;
     const base = Date.now();
-    const rows = CARDS.map(([front_word, definition, spanish_meaning, phonetic, examples], i) => ({
-      deck_id: deckId,
+    const rows = cards.map(([front_word, definition, spanish_meaning, phonetic, examples], i) => ({
+      deck_id: data.id,
       front_word,
       definition,
       spanish_meaning,
@@ -77,6 +77,26 @@ function localEnv() {
     }));
     const { error: cardsError } = await admin.from('cards').insert(rows);
     if (cardsError) throw cardsError;
+    return data.id;
+  }
+
+  const deckId = await ensureDeck(DECK_TITLE, CARDS);
+
+  // SEED_TEST_DECKS=1: mazos aparte para las pruebas de los módulos (cada verificador usa el suyo).
+  if (process.env.SEED_TEST_DECKS === '1') {
+    const extra = {
+      'Prueba juegos': CARDS,
+      'Prueba lecturas': CARDS,
+      'Prueba fotos': [
+        ['dusk', 'The time just before night', 'anochecer', 'dʌsk', ['We arrived at dusk.']],
+        ['lens', 'A curved piece of glass', 'lente', 'lenz', ['He cleaned the lens.']],
+      ],
+      'Prueba mini': CARDS.slice(0, 2),
+      'Prueba extensión': [CARDS[0]],
+    };
+    for (const [title, cards] of Object.entries(extra)) {
+      console.log(`Mazo de prueba "${title}" (${await ensureDeck(title, cards)})`);
+    }
   }
 
   console.log(`Listo. Usuario ${TEST_EMAIL} · mazo "${DECK_TITLE}" (${deckId}) con ${CARDS.length} tarjetas.`);
