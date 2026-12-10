@@ -1,3 +1,7 @@
+// Ancho de la columna de contenido en pantallas anchas (web/tablet): igual que la vista del mazo.
+export const CONTENT_MAX_WIDTH = 760;
+export const CENTERED_COLUMN = { width: "100%", maxWidth: CONTENT_MAX_WIDTH, alignSelf: "center" } as const;
+
 export const CARD_STATUS = {
     NEW: 'new',
     LEARNING: 'learning',

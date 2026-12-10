@@ -1,0 +1,80 @@
+{
+  "title": "Juegos",
+  "close": "Cerrar",
+  "back": "Volver",
+  "backToDeck": "Volver al mazo",
+  "otherGames": "Otros juegos",
+  "loading": "Preparando juegos…",
+  "loginHint": "Inicia sesión para guardar tus récords",
+  "duration": "~1 min",
+  "bestLabel": "Récord: {{score}} de {{total}} · {{time}}",
+  "noBest": "Aún no juegas",
+  "play": "Jugar {{game}}",
+  "progress": "{{current}} de {{total}}",
+  "timeLabel": "Tiempo",
+  "correct": "¡Bien!",
+  "wrong": "Casi. Era: {{answer}}",
+  "next": "Siguiente",
+  "seeResult": "Ver resultado",
+  "notEnoughTitle": "Necesitas al menos 4 tarjetas para jugar",
+  "notEnoughBody": "Tu mazo tiene {{count}}. Agrega más tarjetas y vuelve.",
+  "notEnoughGameTitle": "Este juego aún no tiene material",
+  "notEnoughGameBody": "Prueba con otro juego o agrega más tarjetas con frase de ejemplo.",
+  "invalidTitle": "No encontramos ese juego",
+  "invalidBody": "Elige uno de la lista de juegos.",
+  "errorTitle": "No pudimos cargar el juego",
+  "errorBody": "Revisa tu conexión e inténtalo otra vez.",
+  "unavailable": {
+    "needs_examples": "Necesita al menos 4 tarjetas con frase de ejemplo",
+    "needs_meanings": "Necesita al menos 4 tarjetas con significado distinto",
+    "needs_words": "Necesita al menos 4 palabras distintas"
+  },
+  "pairs": {
+    "name": "Parejas",
+    "desc": "Une cada palabra con su significado.",
+    "prompt": "Toca una palabra y su significado",
+    "english": "Inglés",
+    "spanish": "Español",
+    "errors": "Errores: {{count}}",
+    "notAMatch": "No es pareja. Inténtalo otra vez",
+    "matchedLabel": "{{text}}, unida"
+  },
+  "fill": {
+    "name": "Completa la frase",
+    "desc": "Elige la palabra que falta en la frase.",
+    "prompt": "Elige la palabra que falta"
+  },
+  "listen": {
+    "name": "Escucha y elige",
+    "desc": "Escucha una palabra y elige cuál es.",
+    "prompt": "¿Qué palabra escuchas?",
+    "again": "Escuchar de nuevo",
+    "slow": "Lento"
+  },
+  "order": {
+    "name": "Ordena la frase",
+    "desc": "Arma la frase tocando las palabras en orden.",
+    "prompt": "Arma la frase en orden",
+    "hint": "Pista: {{word}} significa «{{meaning}}»",
+    "placeholder": "Toca las palabras para armar la frase",
+    "answerArea": "Tu frase",
+    "addTile": "Poner {{word}}",
+    "removeTile": "Quitar {{word}}",
+    "check": "Comprobar",
+    "wrongTitle": "Casi. Así va la frase:",
+    "correctSentence": "{{sentence}}"
+  },
+  "summary": {
+    "title": "Resultado",
+    "score": "{{score}} de {{total}}",
+    "scorePairs": "parejas al primer intento",
+    "scoreRounds": "aciertos",
+    "time": "Tiempo: {{time}}",
+    "errors": "Errores: {{count}}",
+    "newRecord": "¡Nuevo récord!",
+    "missedTitle": "Para repasar",
+    "noMissed": "No fallaste ninguna. ¡Muy bien!",
+    "playAgain": "Jugar de nuevo",
+    "otherGames": "Otros juegos"
+  }
+}

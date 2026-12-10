@@ -48,7 +48,9 @@ export const DeckListItem = React.memo(function DeckListItem({
       </View>
 
       <View style={styles.deckInfo}>
-        <Text style={styles.deckTitle}>{deck.title}</Text>
+        <Text style={styles.deckTitle} numberOfLines={2}>
+          {deck.title}
+        </Text>
         <Text style={styles.deckSubtitle}>
           {totalCards} {t("home.cards").toLowerCase()}
         </Text>
@@ -91,13 +93,15 @@ const createStyles = (colors: typeof Colors.light) =>
       borderRadius: 12,
       alignItems: "center",
       justifyContent: "center",
-      marginRight: 16,
+      marginRight: 14,
     },
     deckInfo: {
       flex: 1,
+      minWidth: 0,
+      marginRight: 12,
     },
     deckTitle: {
-      fontSize: 18,
+      fontSize: 16,
       fontWeight: "bold",
       color: colors.text,
       marginBottom: 4,
@@ -108,13 +112,14 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     badges: {
       flexDirection: "row",
-      gap: 8,
+      gap: 6,
+      flexShrink: 0,
     },
     badge: {
-      paddingHorizontal: 12,
-      paddingVertical: 6,
+      paddingHorizontal: 8,
+      paddingVertical: 5,
       borderRadius: 12,
-      minWidth: 44,
+      minWidth: 34,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -122,7 +127,7 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.info + "20",
     },
     badgeRed: {
-      backgroundColor: colors.error + "20",
+      backgroundColor: colors.warning + "20",
     },
     badgeGreen: {
       backgroundColor: colors.success + "20",
@@ -133,7 +138,7 @@ const createStyles = (colors: typeof Colors.light) =>
       fontSize: 12,
     },
     badgeTextRed: {
-      color: colors.error,
+      color: "#b45309",
       fontWeight: "bold",
       fontSize: 12,
     },

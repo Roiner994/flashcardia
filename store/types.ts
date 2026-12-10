@@ -1,4 +1,4 @@
-import { Session } from '@supabase/supabase-js';
+import { AppSession } from '@lib/auth';
 import { Card, Deck, Profile } from '../types';
 
 export { Card, Deck };
@@ -10,12 +10,12 @@ export interface StreakSlice {
 }
 
 export interface AuthSlice {
-    session: Session | null;
+    session: AppSession | null;
     checkSession: () => Promise<void>;
     initAuthListener: () => () => void;
     signOut: () => Promise<void>;
     updateProfile: (updates: { full_name?: string; avatar_url?: string; username?: string }) => Promise<void>;
-    updatePassword: (password: string) => Promise<void>;
+    updatePassword: (current: string, next: string) => Promise<void>;
 }
 
 export interface SettingsSlice {

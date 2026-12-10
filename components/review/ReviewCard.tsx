@@ -22,6 +22,7 @@ interface ReviewCardProps {
   isFlipped: boolean;
   onFlip: () => void;
   onSpeak: () => void;
+  onPractice?: () => void;
   frontStyle: any;
   backStyle: any;
 }
@@ -31,6 +32,7 @@ export const ReviewCard = ({
   isFlipped,
   onFlip,
   onSpeak,
+  onPractice,
   frontStyle,
   backStyle,
 }: ReviewCardProps) => {
@@ -125,18 +127,33 @@ export const ReviewCard = ({
                 )}
                 
                 {/* Phonetic & Audio */}
-                <TouchableOpacity 
-                    style={styles.phoneticContainer} 
-                    onPress={(e) => {
-                        e.stopPropagation();
-                        onSpeak();
-                    }}
-                >
-                    <Ionicons name="volume-high" size={24} color={colors.primary} />
-                    {card.phonetic && (
-                        <Text style={styles.phoneticText}>/{card.phonetic}/</Text>
-                    )}
-                </TouchableOpacity>
+                <View style={styles.audioRow}>
+                  <TouchableOpacity 
+                      style={styles.phoneticContainer} 
+                      onPress={(e) => {
+                          e.stopPropagation();
+                          onSpeak();
+                      }}
+                  >
+                      <Ionicons name="volume-high" size={24} color={colors.primary} />
+                      {card.phonetic && (
+                          <Text style={styles.phoneticText}>/{card.phonetic}/</Text>
+                      )}
+                  </TouchableOpacity>
+                  {onPractice && (
+                    <TouchableOpacity
+                      style={styles.phoneticContainer}
+                      onPress={(e) => {
+                          e.stopPropagation();
+                          onPractice();
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={t("practice.practiceCardLabel")}
+                    >
+                      <Ionicons name="mic-outline" size={24} color={colors.primary} />
+                    </TouchableOpacity>
+                  )}
+                </View>
 
                 <View style={styles.divider} />
                 {card.examples && card.examples.length > 0 && (
@@ -301,14 +318,22 @@ const createStyles = (colors: typeof Colors.light) =>
       marginLeft: 8,
       fontSize: 16,
     },
+    audioRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 8,
+        marginBottom: 8,
+    },
     phoneticContainer: {
+        minHeight: 44,
+        minWidth: 44,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
         padding: 8,
         borderRadius: 8,
         backgroundColor: colors.background,
-        marginBottom: 8,
         borderWidth: 1,
         borderColor: colors.border,
     },

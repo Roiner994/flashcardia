@@ -25,8 +25,9 @@ export function StatsDashboard({
           <Ionicons name="time-outline" size={20} color={colors.error} />
           <Text style={styles.statLabel}>{t("home.dueToday")}</Text>
         </View>
-        <Text style={styles.statValue}>
-          {dueToday} {t("home.cards")}
+        <Text style={styles.statValue} numberOfLines={1}>
+          {dueToday}
+          <Text style={styles.statUnit}> {t("home.cards")}</Text>
         </Text>
       </View>
 
@@ -39,8 +40,9 @@ export function StatsDashboard({
           />
           <Text style={styles.statLabel}>{t("home.learned")}</Text>
         </View>
-        <Text style={styles.statValue}>
-          {learnedWords} {t("home.words")}
+        <Text style={styles.statValue} numberOfLines={1}>
+          {learnedWords}
+          <Text style={styles.statUnit}> {t("home.words")}</Text>
         </Text>
       </View>
     </View>
@@ -52,13 +54,13 @@ const createStyles = (colors: typeof Colors.light) =>
     statsDashboard: {
       flexDirection: "row",
       gap: 16,
-      marginBottom: 32,
+      marginBottom: 28,
     },
     statBox: {
       flex: 1,
       backgroundColor: colors.surface,
       borderRadius: 16,
-      padding: 20,
+      padding: 16,
       borderWidth: 1,
       borderColor: colors.border,
       shadowColor: "#000",
@@ -79,8 +81,13 @@ const createStyles = (colors: typeof Colors.light) =>
       marginLeft: 8,
     },
     statValue: {
-      fontSize: 24,
+      fontSize: 28,
       fontWeight: "800",
       color: colors.text,
+    },
+    statUnit: {
+      fontSize: 15,
+      fontWeight: "600",
+      color: colors.textSecondary,
     },
   });

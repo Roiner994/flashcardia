@@ -4,7 +4,7 @@ import { DeckListSkeleton } from "@components/home/DeckListSkeleton";
 import { StatsDashboard } from "@components/home/StatsDashboard";
 import { StreakHeader } from "@components/home/StreakHeader";
 import { StreakCelebration } from "@components/modals/StreakCelebration";
-import { CARD_STATUS, ROUTES } from "@constants/AppConstants";
+import { CARD_STATUS, CONTENT_MAX_WIDTH, ROUTES } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
@@ -202,7 +202,7 @@ export default function HomeScreen() {
       </View>
 
       {/* Floating Add Button */}
-      <View style={styles.fabContainer}>
+      <View style={styles.fabContainer} pointerEvents="box-none">
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => setBottomSheetVisible(true)}
@@ -237,8 +237,12 @@ const createStyles = (
       flex: 1,
       backgroundColor: colors.background,
     },
+    // Columna centrada en pantallas anchas (igual que la vista del mazo).
     content: {
       flex: 1,
+      width: "100%",
+      maxWidth: CONTENT_MAX_WIDTH,
+      alignSelf: "center",
       paddingHorizontal: 20,
       paddingTop: 8,
     },
@@ -297,10 +301,16 @@ const createStyles = (
     emptyText: {
       color: colors.textSecondary,
     },
+    // Misma columna que el contenido: en escritorio el botón queda junto a la lista, no en la esquina.
     fabContainer: {
       position: "absolute",
       bottom: 24,
-      right: 24,
+      left: 0,
+      right: 0,
+      maxWidth: CONTENT_MAX_WIDTH,
+      marginHorizontal: "auto",
+      paddingHorizontal: 20,
+      alignItems: "flex-end",
     },
     fab: {
       backgroundColor: colors.primary,

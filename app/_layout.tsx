@@ -99,6 +99,7 @@ export default function RootLayout() {
             options={{ headerShown: false }}
           />
           <Stack.Screen name="review/[id]" options={{ headerShown: false }} />
+          <Stack.Screen name="practice/[deckId]" options={{ headerShown: false }} />
           <Stack.Screen
             name="community-import/[deckId]"
             options={{ headerShown: false }}

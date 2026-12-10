@@ -1,0 +1,66 @@
+{
+  "title": "Capturar con foto",
+  "close": "Cerrar",
+  "intro": "Toma o elige una foto de un texto en inglés y saca de ahí palabras para tu mazo.",
+  "pickPhoto": "Elegir foto",
+  "takePhoto": "Tomar foto",
+  "cameraDeniedTitle": "No tenemos permiso para usar la cámara",
+  "cameraDeniedBody": "Actívalo en los Ajustes de tu teléfono, en la sección de esta app, o elige una foto de tu galería.",
+  "analyzing": "Leyendo la foto…",
+  "photoAlt": "La foto que elegiste",
+  "textLabel": "Texto leído",
+  "showMore": "Ver todo el texto",
+  "showLess": "Ver menos",
+  "suggestionsTitle": "Palabras sugeridas",
+  "suggestionsHint": "Marca las que quieras en tu mazo.",
+  "checkAll": "Marcar todas",
+  "uncheckAll": "Desmarcar todas",
+  "noNewWordsTitle": "No encontramos palabras nuevas en esta foto",
+  "noNewWordsBody": "Las palabras que vimos ya están en tu mazo. Puedes leer el texto o probar con otra foto.",
+  "addN_one": "Agregar {{count}} al mazo",
+  "addN_other": "Agregar {{count}} al mazo",
+  "readText": "Leer este texto",
+  "savingReading": "Guardando…",
+  "readingError": "No pudimos guardar el texto. Inténtalo otra vez.",
+  "anotherPhoto": "Capturar otra foto",
+  "adding": "Agregando {{done}} de {{total}}…",
+  "doneTitle_one": "Agregaste {{count}} palabra a {{deck}}",
+  "doneTitle_other": "Agregaste {{count}} palabras a {{deck}}",
+  "doneNone": "No pudimos agregar ninguna palabra",
+  "failedTitle_one": "No pudimos agregar {{count}} palabra:",
+  "failedTitle_other": "No pudimos agregar {{count}} palabras:",
+  "retryFailed": "Reintentar las que faltaron",
+  "viewDeck": "Ver el mazo",
+  "back": "Volver",
+  "goLogin": "Iniciar sesión",
+  "noSessionTitle": "Inicia sesión para capturar con foto",
+  "noSessionBody": "Necesitamos tu cuenta para leer la foto y guardar las palabras en tu mazo.",
+  "errors": {
+    "noText": {
+      "title": "No encontramos texto en inglés en esta foto",
+      "body": "Prueba con una foto más cercana, con buena luz y que el texto se vea derecho."
+    },
+    "tooLarge": {
+      "title": "La foto es demasiado pesada",
+      "body": "Elige una foto más pequeña (hasta 4 MB)."
+    },
+    "network": {
+      "title": "Sin conexión",
+      "body": "Revisa tu internet y vuelve a intentarlo con la misma foto."
+    },
+    "dailyLimit": {
+      "title": "Llegaste al límite de fotos de hoy",
+      "body": "Mañana podrás capturar más. Mientras tanto, practica con las palabras de tu mazo."
+    },
+    "notLoggedIn": {
+      "title": "Tu sesión ya no está activa",
+      "body": "Inicia sesión otra vez para seguir capturando palabras."
+    },
+    "unknown": {
+      "title": "Algo salió mal",
+      "body": "No pudimos leer la foto. Inténtalo otra vez o elige otra."
+    }
+  },
+  "retry": "Reintentar",
+  "chooseAnother": "Elegir otra foto"
+}
