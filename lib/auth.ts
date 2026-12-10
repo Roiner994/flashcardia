@@ -66,6 +66,10 @@ function convert(data: AuthSession, token: string): AppSession {
 
 export async function getSession(): Promise<AppSession | null> {
   if (!loaded) {
+    // Limpia la sesión que dejó Supabase en la web (ya no se usa desde la migración a Cloudflare).
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      Object.keys(window.localStorage).filter((k) => /^sb-.*-auth-token$/.test(k)).forEach((k) => window.localStorage.removeItem(k));
+    }
     const value = await secureStorage.getItem('fc_auth_session');
     try { current = value ? JSON.parse(value) : null; } catch { current = null; }
     loaded = true;
