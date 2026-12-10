@@ -1,4 +1,4 @@
-import { supabase } from '@lib/supabase';
+import { getSession } from '@lib/auth';
 
 /** Códigos de error que las pantallas saben explicar. */
 export type ApiErrorCode =
@@ -46,14 +46,14 @@ const codeFor = (status: number, apiError: string): ApiErrorCode => {
  */
 export async function apiFetch<T>(
     path: string,
-    options: { method?: 'GET' | 'POST'; body?: Record<string, unknown> | FormData } = {},
+    options: { method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'; body?: Record<string, unknown> | FormData | ArrayBuffer; headers?: Record<string, string> } = {},
 ): Promise<T> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await getSession();
     if (!session?.access_token) throw new ApiError('not_logged_in', 401);
 
-    const headers: Record<string, string> = { Authorization: `Bearer ${session.access_token}` };
+    const headers: Record<string, string> = { ...options.headers, Authorization: `Bearer ${session.access_token}` };
     let body: BodyInit | undefined;
-    if (options.body instanceof FormData) {
+    if (options.body instanceof FormData || options.body instanceof ArrayBuffer) {
         body = options.body;
     } else if (options.body) {
         headers['Content-Type'] = 'application/json';

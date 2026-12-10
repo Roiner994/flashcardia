@@ -1,17 +1,17 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
-import { supabase } from '../lib/supabase';
+import { getSession, onAuthChange } from '../lib/auth';
+import { apiFetch } from './ApiClient';
 import { Card, Deck } from '../types';
 
 const LOCAL_DECKS_KEY = 'local_decks';
 const LOCAL_CARDS_KEY = 'local_cards';
-const CARD_MEDIA_BUCKET = 'avatars';
 
 // Cache the userId to avoid repeated getSession() calls
 let cachedUserId: string | null | undefined = undefined; // undefined = not yet fetched
 
 // Listen for auth state changes to invalidate cache
-supabase.auth.onAuthStateChange((_event, session) => {
+onAuthChange((session) => {
   cachedUserId = session?.user?.id ?? null;
 });
 
@@ -38,7 +38,7 @@ export const DataService = {
 
   async getUserId(): Promise<string | null> {
     if (cachedUserId !== undefined) return cachedUserId;
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await getSession();
     cachedUserId = session?.user?.id ?? null;
     return cachedUserId;
   },
@@ -47,13 +47,7 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { data, error } = await supabase
-        .from('decks')
-        .select('*')
-        .eq('user_id', userId)
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      return data || [];
+      return apiFetch<Deck[]>('/api/data/decks');
     } else {
       const json = await AsyncStorage.getItem(LOCAL_DECKS_KEY);
       const decks: Deck[] = json ? JSON.parse(json) : [];
@@ -75,16 +69,7 @@ export const DataService = {
     };
 
     if (userId) {
-      const { data, error } = await supabase
-        .from('decks')
-        .insert([{ title, user_id: userId, is_public: isPublic }]) // Let Supabase generate ID/timestamp if desired, but we can also send.
-        // Actually, best to let Supabase handle ID for remote, but for hybrid consistency we might want to standardize.
-        // For this demo, let's let Supabase return the object.
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
+      return apiFetch<Deck>('/api/data/decks', { method: 'POST', body: { title, is_public: isPublic } });
     } else {
       const decks = await this.getDecks();
       decks.unshift(newDeck);
@@ -97,11 +82,8 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { error } = await supabase
-        .from('decks')
-        .update(deckData)
-        .eq('id', id);
-      if (error) throw error;
+      const { title, is_public, daily_new_limit, tags } = deckData;
+      await apiFetch(`/api/data/decks/${encodeURIComponent(id)}`, { method: 'PATCH', body: { title, is_public, daily_new_limit, tags } });
     } else {
       const decks = await this.getDecks();
       const index = decks.findIndex(d => d.id === id);
@@ -116,8 +98,7 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { error } = await supabase.from('decks').delete().eq('id', id);
-      if (error) throw error;
+      await apiFetch(`/api/data/decks/${encodeURIComponent(id)}`, { method: 'DELETE' });
     } else {
       const decks = await this.getDecks();
       const filtered = decks.filter(d => d.id !== id);
@@ -134,13 +115,8 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { data, error } = await supabase
-        .from('cards')
-        .select('*')
-        .eq('deck_id', deckId)
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      return (data || []).map((card) => this.normalizeCard(card));
+      const cards = await apiFetch<Card[]>(`/api/data/cards?deck_id=${encodeURIComponent(deckId)}`);
+      return cards.map(card => this.normalizeCard(card));
     } else {
       const cards = await this.getAllLocalCards();
       return cards
@@ -153,17 +129,8 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      // Scope to user's decks for tenant isolation
-      const userDecks = await this.getDecks();
-      const deckIds = userDecks.map(d => d.id);
-      if (deckIds.length === 0) return [];
-
-      const { data, error } = await supabase
-        .from('cards')
-        .select('*')
-        .in('deck_id', deckIds);
-      if (error) throw error;
-      return (data || []).map((card) => this.normalizeCard(card));
+      const cards = await apiFetch<Card[]>('/api/data/cards?all=1');
+      return cards.map(card => this.normalizeCard(card));
     } else {
       return await this.getAllLocalCards();
     }
@@ -179,16 +146,8 @@ export const DataService = {
   async createCard(cardData: Omit<Card, 'id' | 'created_at'>): Promise<Card> {
     const userId = await this.getUserId();
 
-    // Note: Supabase implementation usually relies on DB defaults for ID/Created_at 
-    // but the input might vary.
-
     if (userId) {
-      const { data, error } = await supabase
-        .from('cards')
-        .insert([cardData])
-        .select()
-        .single();
-      if (error) throw error;
+      const data = await apiFetch<Card>('/api/data/cards', { method: 'POST', body: { ...cardData } });
       return this.normalizeCard(data);
     } else {
       const newCard: Card = this.normalizeCard({
@@ -208,13 +167,9 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { data, error } = await supabase
-        .from('cards')
-        .update(updates)
-        .eq('id', id)
-        .select()
-        .single();
-      if (error) throw error;
+      const fields = { ...updates };
+      delete fields.deck_id;
+      const data = await apiFetch<Card>(`/api/data/cards/${encodeURIComponent(id)}`, { method: 'PATCH', body: fields });
       return this.normalizeCard(data);
     } else {
       const cards = await this.getAllLocalCards();
@@ -235,11 +190,7 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { error } = await supabase
-        .from('cards')
-        .update(srsData)
-        .eq('id', id);
-      if (error) throw error;
+      await apiFetch(`/api/data/cards/${encodeURIComponent(id)}`, { method: 'PATCH', body: srsData });
     } else {
       const cards = await this.getAllLocalCards();
       const index = cards.findIndex(c => c.id === id);
@@ -254,8 +205,7 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { error } = await supabase.from('cards').delete().eq('id', id);
-      if (error) throw error;
+      await apiFetch(`/api/data/cards/${encodeURIComponent(id)}`, { method: 'DELETE' });
     } else {
       const cards = await this.getAllLocalCards();
       const filtered = cards.filter(c => c.id !== id);
@@ -267,11 +217,7 @@ export const DataService = {
     const userId = await this.getUserId();
 
     if (userId) {
-      const { error } = await supabase
-        .from('cards')
-        .update({ status })
-        .eq('id', id);
-      if (error) throw error;
+      await apiFetch(`/api/data/cards/${encodeURIComponent(id)}`, { method: 'PATCH', body: { status } });
     } else {
       const cards = await this.getAllLocalCards();
       const index = cards.findIndex(c => c.id === id);
@@ -299,8 +245,11 @@ export const DataService = {
 
     const cleanUri = uri.split('?')[0];
     const extFromUri = cleanUri.includes('.') ? cleanUri.split('.').pop()?.toLowerCase() : undefined;
-    const fileExt = extFromUri || (kind === 'image' ? 'jpg' : 'm4a');
-    const contentType =
+    const response = await fetch(uri);
+    const sourceType = response.headers.get('Content-Type')?.split(';')[0];
+    const extensions: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'audio/wav': 'wav', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/webm': 'webm', 'audio/ogg': 'ogg' };
+    const fileExt = (sourceType && extensions[sourceType]) || extFromUri || (kind === 'image' ? 'jpg' : 'm4a');
+    const contentType = sourceType ||
       kind === 'image'
         ? `image/${fileExt === 'jpg' ? 'jpeg' : fileExt}`
         : fileExt === 'wav'
@@ -308,20 +257,10 @@ export const DataService = {
           : fileExt === 'mp3'
             ? 'audio/mpeg'
             : 'audio/mp4';
-    const response = await fetch(uri);
     const arrayBuffer = await response.arrayBuffer();
-    const filePath = `cards/${userId}/${deckId}/${kind}-${Date.now()}.${fileExt}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from(CARD_MEDIA_BUCKET)
-      .upload(filePath, arrayBuffer, {
-        contentType,
-        upsert: true,
-      });
-
-    if (uploadError) throw uploadError;
-
-    const { data } = supabase.storage.from(CARD_MEDIA_BUCKET).getPublicUrl(filePath);
-    return data.publicUrl;
+    const data = await apiFetch<{ url: string }>(`/api/media?kind=card-${kind}&deck_id=${encodeURIComponent(deckId)}&ext=${encodeURIComponent(fileExt)}`, {
+      method: 'POST', body: arrayBuffer, headers: { 'Content-Type': contentType },
+    });
+    return data.url;
   }
 };

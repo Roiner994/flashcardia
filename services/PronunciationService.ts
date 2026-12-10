@@ -1,4 +1,5 @@
-import { supabase } from '@lib/supabase';
+import { getSession } from '@lib/auth';
+import { apiFetch } from './ApiClient';
 import { Platform } from 'react-native';
 
 export interface PronunciationWord {
@@ -44,7 +45,7 @@ const extensionFor = (mime: string): string => {
 
 export const PronunciationService = {
     async evaluate(audioUri: string, targetText: string, cardId: string): Promise<PronunciationResult> {
-        const { data: { session } } = await supabase.auth.getSession();
+        const session = await getSession();
         if (!session?.access_token) throw new PronunciationError('not_logged_in');
 
         const form = new FormData();
@@ -106,11 +107,7 @@ export const PronunciationService = {
     async getBestScores(cardIds: string[]): Promise<Record<string, number>> {
         if (cardIds.length === 0) return {};
         try {
-            const { data, error } = await supabase
-                .from('pronunciation_attempts')
-                .select('card_id,target_text,score')
-                .in('card_id', cardIds);
-            if (error) throw error;
+            const data = await apiFetch<{ card_id: string; target_text: string; score: number }[]>('/api/data/pronunciation-best', { method: 'POST', body: { card_ids: cardIds } });
             const best: Record<string, number> = {};
             for (const row of data ?? []) {
                 const key = bestScoreKey(row.card_id, row.target_text);

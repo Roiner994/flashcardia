@@ -1,4 +1,5 @@
-import { supabase } from "@lib/supabase";
+import { getSession } from "@lib/auth";
+import { apiFetch } from "./ApiClient";
 import type { GameId } from "@components/games/gameLogic";
 import { GAME_IDS, isBetter } from "@components/games/gameLogic";
 
@@ -22,10 +23,7 @@ interface GameResultRow {
 
 async function getUserId(): Promise<string | null> {
     try {
-        const {
-            data: { session },
-        } = await supabase.auth.getSession();
-        return session?.user?.id ?? null;
+        return (await getSession())?.user.id ?? null;
     } catch {
         return null;
     }
@@ -39,8 +37,8 @@ export const GameService = {
         try {
             const userId = await getUserId();
             if (!userId) return false;
-            const { error } = await supabase.from("game_results").insert({ ...input, user_id: userId });
-            return !error;
+            await apiFetch("/api/data/game-results", { method: "POST", body: { ...input } });
+            return true;
         } catch {
             return false;
         }
@@ -51,12 +49,7 @@ export const GameService = {
         try {
             const userId = await getUserId();
             if (!userId) return {};
-            const { data, error } = await supabase
-                .from("game_results")
-                .select("deck_id, game, score, total, duration_ms")
-                .eq("deck_id", deckId)
-                .eq("user_id", userId);
-            if (error || !data) return {};
+            const data = await apiFetch<GameResultRow[]>(`/api/data/game-results?deck_id=${encodeURIComponent(deckId)}`);
             const best: BestResults = {};
             for (const row of data as GameResultRow[]) {
                 const game = GAME_IDS.find((g) => g === row.game);

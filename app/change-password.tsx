@@ -1,7 +1,6 @@
 import { CustomAlert } from "@components/modals/CustomAlert";
 import { Colors } from "@constants/Colors";
 import { useTheme } from "@hooks/useThemeColor";
-import { supabase } from "@lib/supabase";
 import { useStore } from "@store/useStore";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -24,7 +23,7 @@ export default function ChangePasswordScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const colors = useTheme();
-  const { session, updatePassword } = useStore();
+  const { updatePassword } = useStore();
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -92,18 +91,7 @@ export default function ChangePasswordScreen() {
 
     setLoading(true);
     try {
-      // 1. Verify current password by signing in
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email: session?.user?.email || "",
-        password: currentPassword,
-      });
-
-      if (signInError) {
-        throw new Error(t("changePassword.incorrectCurrent"));
-      }
-
-      // 2. Update to new password
-      await updatePassword(newPassword);
+      await updatePassword(currentPassword, newPassword);
 
       showAlert(
         "success",
@@ -116,7 +104,7 @@ export default function ChangePasswordScreen() {
       showAlert(
         "error",
         t("common.error"),
-        e.message || t("changePassword.errorMessage"),
+        e.code === "INVALID_PASSWORD" ? t("changePassword.incorrectCurrent") : e.message || t("changePassword.errorMessage"),
       );
     } finally {
       setLoading(false);

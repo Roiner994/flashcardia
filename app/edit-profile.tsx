@@ -3,12 +3,13 @@ import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
-import { supabase } from "@lib/supabase";
+import { getSession } from "@lib/auth";
+import { apiFetch } from "@services/ApiClient";
 import { useStore } from "@store/useStore";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     KeyboardAvoidingView,
@@ -33,10 +34,18 @@ export default function EditProfileScreen() {
   const [avatarUrl, setAvatarUrl] = useState(
     session?.user?.user_metadata?.avatar_url || "",
   );
-  const [username, setUsername] = useState(
-    session?.user?.user_metadata?.username || ""
-  );
+  const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    if (session?.user?.id) {
+      apiFetch<{ username: string | null }>("/api/data/profile")
+        .then((profile) => { if (active) setUsername(profile.username || ""); })
+        .catch((error) => console.error(error));
+    }
+    return () => { active = false; };
+  }, [session?.user?.id]);
 
   // Custom Alert State
   const [alertVisible, setAlertVisible] = useState(false);
@@ -94,25 +103,21 @@ export default function EditProfileScreen() {
 
       // Check if the avatar is a local file (upload needed)
       if (avatarUrl && !avatarUrl.startsWith("http")) {
-        const fileExt = avatarUrl.split(".").pop()?.toLowerCase() ?? "jpg";
-        const fileName = `${session?.user?.id}/${Date.now()}.${fileExt}`;
-        const filePath = `${fileName}`;
-
-        // Use fetch to get the blob/buffer from the local URI
         const response = await fetch(avatarUrl);
+        if (!response.ok) throw new Error("Failed to read image");
+        const contentType = response.headers.get("Content-Type")?.split(";")[0] || "image/jpeg";
+        const fileExt = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" } as Record<string, string>)[contentType] || "jpg";
         const arrayBuffer = await response.arrayBuffer();
-
-        const { error: uploadError } = await supabase.storage
-          .from("avatars")
-          .upload(filePath, arrayBuffer, {
-            contentType: `image/${fileExt}`,
-            upsert: true,
-          });
-
-        if (uploadError) throw uploadError;
-
-        const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
-        finalAvatarUrl = data.publicUrl;
+        const currentSession = await getSession();
+        if (!currentSession) throw new Error("No active session");
+        const upload = await fetch(`${process.env.EXPO_PUBLIC_FLASHCARD_API_URL}/api/media?kind=avatar&ext=${fileExt}`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${currentSession.access_token}`, "Content-Type": contentType },
+          body: arrayBuffer,
+        });
+        if (!upload.ok) throw new Error("Failed to upload image");
+        const data: { url: string } = await upload.json();
+        finalAvatarUrl = data.url;
       }
 
       // Update profile
