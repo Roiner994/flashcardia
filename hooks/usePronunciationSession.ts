@@ -1,6 +1,6 @@
 import { bestScoreKey, PronunciationError, PronunciationResult, PronunciationService } from '@services/PronunciationService';
 import { DataService } from '@services/DataService';
-import { supabase } from '@lib/supabase';
+import { getSession } from '@lib/auth';
 import {
     AudioModule,
     AudioPlayer,
@@ -102,7 +102,7 @@ export function usePronunciationSession(deckId: string | undefined, cardId?: str
         (async () => {
             setLoadState('loading');
             try {
-                const { data: { session } } = await supabase.auth.getSession();
+                const session = await getSession();
                 if (cancelled) return;
                 if (!session) {
                     setLoadState('no_session');

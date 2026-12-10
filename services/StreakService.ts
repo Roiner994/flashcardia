@@ -1,4 +1,5 @@
-import { supabase } from '@lib/supabase';
+import { apiFetch } from './ApiClient';
+import type { Profile } from '../types';
 import { differenceInCalendarDays, subMinutes } from 'date-fns';
 
 export interface StreakResult {
@@ -10,30 +11,8 @@ export interface StreakResult {
 }
 
 export const StreakService = {
-    async getOrCreateProfile(userId: string) {
-        const { data, error } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', userId)
-            .single();
-
-        if (error && error.code === 'PGRST116') {
-            // Profile doesn't exist, create it
-            const { data: newProfile, error: createError } = await supabase
-                .from('profiles')
-                .insert([{ id: userId }])
-                .select()
-                .single();
-
-            if (createError) {
-                console.error("Failed to create profile", createError);
-                throw createError;
-            }
-            return newProfile;
-        }
-
-        if (error) throw error;
-        return data;
+    async getOrCreateProfile(_userId: string) {
+        return apiFetch<Profile>('/api/data/profile');
     },
 
     /**
@@ -116,12 +95,7 @@ export const StreakService = {
                 last_completed_date: virtualDate.toISOString(),
             };
 
-            const { error: updateError } = await supabase
-                .from('profiles')
-                .update(updates)
-                .eq('id', userId);
-
-            if (updateError) throw updateError;
+            await apiFetch('/api/data/profile', { method: 'PATCH', body: updates });
 
             return {
                 current_streak: newStreak,

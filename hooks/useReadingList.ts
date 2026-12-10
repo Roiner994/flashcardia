@@ -1,4 +1,4 @@
-import { supabase } from '@lib/supabase';
+import { getSession } from '@lib/auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ApiError } from '@services/ApiClient';
 import { DataService } from '@services/DataService';
@@ -61,7 +61,7 @@ export function useReadingList(deckId: string) {
     const load = useCallback(async () => {
         setLoadState('loading');
         try {
-            const { data: { session } } = await supabase.auth.getSession();
+            const session = await getSession();
             if (!session) {
                 setLoadState('no_session');
                 return;

@@ -1,3 +1,4 @@
+import { apiFetch } from './ApiClient';
 import { CommunityPersonDecksResponse, Profile, PublicDeck, PublicDeckPreviewResponse } from '../types';
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_FLASHCARD_API_URL || 'http://192.168.1.18:3000';
@@ -31,13 +32,7 @@ export const SocialService = {
   },
 
   async toggleLike(deckId: string, userId: string): Promise<boolean> {
-    const response = await fetch(`${API_BASE_URL}/api/community/like`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ deck_id: deckId, user_id: userId }),
-    });
-    if (!response.ok) throw new Error('Failed to toggle like');
-    const data = await response.json();
+    const data = await apiFetch<{ liked: boolean }>('/api/community/like', { method: 'POST', body: { deck_id: deckId, user_id: userId } });
     return data.liked;
   },
 
@@ -48,23 +43,11 @@ export const SocialService = {
   },
 
   async importSelectedCards(deckId: string, userId: string, cardIds: string[], deckTitle?: string): Promise<{ new_deck_id: string; imported_count: number }> {
-    const response = await fetch(`${API_BASE_URL}/api/community/import`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ deck_id: deckId, user_id: userId, card_ids: cardIds, deck_title: deckTitle }),
-    });
-    if (!response.ok) throw new Error('Failed to import selected cards');
-    return response.json();
+    return apiFetch('/api/community/import', { method: 'POST', body: { deck_id: deckId, user_id: userId, card_ids: cardIds, deck_title: deckTitle } });
   },
 
   async forkDeck(deckId: string, userId: string): Promise<string> {
-    const response = await fetch(`${API_BASE_URL}/api/community/fork`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ deck_id: deckId, user_id: userId }),
-    });
-    if (!response.ok) throw new Error('Failed to fork deck');
-    const data = await response.json();
+    const data = await apiFetch<{ new_deck_id: string }>('/api/community/fork', { method: 'POST', body: { deck_id: deckId, user_id: userId } });
     return data.new_deck_id;
   }
 };

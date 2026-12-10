@@ -4,7 +4,7 @@ import { Input } from "@components/ui/Input";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
-import { supabase } from "@lib/supabase";
+import { signInWithPassword, signUp, signInWithGoogleIdToken, startGoogleWeb } from "@lib/auth";
 import {
   GoogleSignin,
   isErrorWithCode,
@@ -59,17 +59,9 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
+        await signInWithPassword(email, password);
       } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-        });
-        if (error) throw error;
+        await signUp(email, password);
         Alert.alert(t("common.success"), t("auth.checkEmail"));
       }
     } catch (error: any) {
@@ -81,13 +73,9 @@ export default function LoginScreen() {
 
   async function handleGoogleLogin() {
     if (Platform.OS === "web") {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin,
-        },
-      });
-      if (error) {
+      try {
+        await startGoogleWeb();
+      } catch (error: any) {
         Alert.alert(t("common.error"), error.message);
       }
       return;
@@ -100,12 +88,7 @@ export default function LoginScreen() {
       const userInfo = await GoogleSignin.signIn();
       console.log('userInfo', userInfo)
       if (userInfo.data?.idToken) {
-        const { data, error } = await supabase.auth.signInWithIdToken({
-          provider: "google",
-          token: userInfo.data.idToken,
-        });
-
-        if (error) throw error;
+        await signInWithGoogleIdToken(userInfo.data.idToken);
       } else {
         throw new Error("no ID token present!");
       }
