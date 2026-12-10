@@ -214,7 +214,13 @@ export default function ConnectExtensionScreen() {
             ...(s.alreadyConnected && s.sessionEmail
               ? [{ label: t("extension.connectAgain"), onPress: s.connect, outline: true }]
               : []),
-          ]
+          ],
+          <View style={styles.steps}>
+            <Text style={styles.stepsTitle}>{t("extension.howTitle")}</Text>
+            {(["how1", "how2", "how3"] as const).map((k, i) => (
+              <Text key={k} style={styles.step}>{`${i + 1}. ${t(`extension.${k}`)}`}</Text>
+            ))}
+          </View>
         );
       case "error": {
         const key = s.errorKind === "network" ? "errorNetwork" : s.errorKind === "link" ? "errorLink" : "errorGeneric";
@@ -230,7 +236,6 @@ export default function ConnectExtensionScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.column}>
-          <Text style={styles.title} accessibilityRole="header">{t("extension.title")}</Text>
           {renderBody()}
         </View>
       </ScrollView>
@@ -243,7 +248,6 @@ const createStyles = (colors: typeof Colors.light) =>
     container: { flex: 1, backgroundColor: colors.background },
     scrollContent: { flexGrow: 1, alignItems: "center", paddingHorizontal: 20, paddingVertical: 40 },
     column: { width: "100%", maxWidth: 560, gap: 20 },
-    title: { color: colors.textSecondary, fontSize: 14, fontWeight: "600", textAlign: "center" },
     center: { alignItems: "center", justifyContent: "center", gap: 12, paddingVertical: 40 },
     centerText: { color: colors.textSecondary, fontSize: 15 },
     message: {
@@ -255,6 +259,7 @@ const createStyles = (colors: typeof Colors.light) =>
     messageTitle: { color: colors.text, fontSize: 22, fontWeight: "700" },
     messageBody: { color: colors.textSecondary, fontSize: 16, lineHeight: 24 },
     steps: { gap: 8 },
+    stepsTitle: { color: colors.text, fontSize: 15, fontWeight: "700" },
     step: { color: colors.text, fontSize: 15, lineHeight: 22 },
     actions: { gap: 10, marginTop: 6 },
     flatButton: { minHeight: 48, shadowOpacity: 0, elevation: 0 },

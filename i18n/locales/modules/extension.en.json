@@ -13,13 +13,13 @@
   "noSessionTitle": "Sign in to connect the extension",
   "noSessionBody": "The extension will save words to your account.",
   "goLogin": "Sign in",
-  "readyTitle": "Ready to connect",
-  "readyBody": "Account: {{email}}",
+  "readyTitle": "Connect the extension to your account",
+  "readyBody": "Words you save will go to the decks of {{email}}.",
   "connect": "Connect this extension",
   "connecting": "Connecting…",
   "connectedTitle": "Extension connected",
-  "connectedBody": "Extension connected as {{email}}. You can now save words from any page.",
-  "connectedAlready": "The extension is already connected as {{email}}.",
+  "connectedBody": "Words you save will go to the decks of {{email}}.",
+  "connectedAlready": "It was already connected as {{email}}.",
   "connectedNoEmail": "your account",
   "connectAgain": "Connect again",
   "goDecks": "Go to my decks",
@@ -27,5 +27,9 @@
   "errorNetwork": "No connection. Check your internet and try again.",
   "errorGeneric": "Something went wrong. Try again.",
   "errorLink": "The extension couldn't open the session. Try again.",
-  "retry": "Retry"
+  "retry": "Retry",
+  "howTitle": "How to use it",
+  "how1": "Open any page in English and select a word or a short phrase.",
+  "how2": "Click the purple “F” button that appears next to the selection.",
+  "how3": "Pick the deck and click “Save”. On YouTube, just click a word in the subtitles."
 }

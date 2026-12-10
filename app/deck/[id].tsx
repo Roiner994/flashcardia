@@ -65,7 +65,7 @@ export default function DeckDetailScreen() {
   const [isSettingsVisible, setSettingsVisible] = useState(false);
   const [isModalVisible, setModalVisible] = useState(false);
   const [alertVisible, setAlertVisible] = useState(false);
-  const [alertConfig, setAlertConfig] = useState({ title: "", message: "" });
+  const [alertConfig, setAlertConfig] = useState<{ title: string; message: string; login?: boolean }>({ title: "", message: "" });
 
   const { isRecording, transcript, start, stop, cancel } = useSpeechRecognition(
     {
@@ -163,6 +163,7 @@ export default function DeckDetailScreen() {
       setAlertConfig({
         title: t("practice.noSessionTitle"),
         message: t("practice.loginRequired"),
+        login: true,
       });
       setAlertVisible(true);
       return;
@@ -179,6 +180,7 @@ export default function DeckDetailScreen() {
       setAlertConfig({
         title: t("practice.noSessionTitle"),
         message: t("deck.loginRequiredAi"),
+        login: true,
       });
       setAlertVisible(true);
       return;
@@ -207,99 +209,107 @@ export default function DeckDetailScreen() {
       <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={styles.scrollContent}
       >
         {/* Deck Banner */}
-        <TouchableOpacity style={styles.bannerCard}>
+        <View style={styles.bannerCard}>
           <View style={styles.iconContainer}>
             <Ionicons name="language" size={32} color={colors.primary} />
           </View>
           <Text style={styles.deckTitle}>{deck.title}</Text>
-          <View style={styles.cardCountPill}>
-            <Ionicons name="documents-outline" size={14} color={colors.primary} />
-            <Text style={styles.cardCount}>{deckTotalCards} {t("deck.cardsTotal")}</Text>
+          <Text style={styles.cardCount}>
+            {deckTotalCards} {deckTotalCards === 1 ? t("deck.cardOne") : t("deck.cardMany")}
+          </Text>
+
+          <View style={styles.statsRow}>
+            {[
+              { count: newCount, label: t("deck.new"), color: colors.info },
+              { count: learningCount, label: t("deck.learning"), color: colors.warning },
+              { count: reviewCount, label: t("deck.review"), color: colors.success },
+            ].map((stat) => (
+              <View key={stat.label} style={styles.statBox}>
+                <Text style={styles.statNumber}>{stat.count}</Text>
+                <View style={styles.statLabelRow}>
+                  <View style={[styles.statusDot, { backgroundColor: stat.color }]} />
+                  <Text style={styles.statLabel}>{stat.label}</Text>
+                </View>
+              </View>
+            ))}
           </View>
 
           <TouchableOpacity
             style={styles.startButton}
             onPress={handleStartSession}
-          >
-            <Ionicons name="play-circle-outline" size={24} color="white" />
-            <Text style={styles.startButtonText}>{t("deck.startSession")}</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.practiceButton}
-            onPress={handleStartPractice}
             accessibilityRole="button"
           >
-            <Ionicons name="mic-outline" size={22} color={colors.text} />
-            <Text style={styles.practiceButtonText}>{t("practice.deckButton")}</Text>
+            <Ionicons name="play" size={20} color="white" />
+            <Text style={styles.startButtonText}>{t("deck.startSession")}</Text>
           </TouchableOpacity>
+        </View>
 
-          <View style={styles.modeRow}>
-            <TouchableOpacity
-              style={styles.modeButton}
-              onPress={handleStartGames}
-              accessibilityRole="button"
-            >
-              <Ionicons name="game-controller-outline" size={20} color={colors.text} />
-              <Text style={styles.modeButtonText}>{t("deck.play")}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.modeButton}
-              onPress={() => openWithSession(`/reading/${id}`)}
-              accessibilityRole="button"
-            >
-              <Ionicons name="book-outline" size={20} color={colors.text} />
-              <Text style={styles.modeButtonText}>{t("deck.read")}</Text>
-            </TouchableOpacity>
-          </View>
-
+        {/* Practicar */}
+        <Text style={styles.sectionTitle}>{t("deck.practiceSection")}</Text>
+        <View style={styles.modeRow}>
           <TouchableOpacity
-            style={styles.captureLink}
+            style={styles.modeButton}
+            onPress={handleStartPractice}
+            accessibilityRole="button"
+            accessibilityLabel={t("practice.deckButton")}
+          >
+            <Ionicons name="mic-outline" size={24} color={colors.primary} />
+            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.pronunciation")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.modeButton}
+            onPress={handleStartGames}
+            accessibilityRole="button"
+          >
+            <Ionicons name="game-controller-outline" size={24} color={colors.primary} />
+            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.play")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.modeButton}
+            onPress={() => openWithSession(`/reading/${id}`)}
+            accessibilityRole="button"
+          >
+            <Ionicons name="book-outline" size={24} color={colors.primary} />
+            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.read")}</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Agregar tarjetas */}
+        <Text style={styles.sectionTitle}>{t("deck.addSection")}</Text>
+        <View style={styles.actionGroup}>
+          <TouchableOpacity
+            style={styles.actionRow}
+            onPress={() => setModalVisible(true)}
+            accessibilityRole="button"
+          >
+            <View style={styles.actionIcon}>
+              <Ionicons name="sparkles-outline" size={20} color={colors.primary} />
+            </View>
+            <View style={styles.actionTextBox}>
+              <Text style={styles.actionText}>{t("deck.createCardAI")}</Text>
+              <Text style={styles.actionHint}>{t("deck.createCardAIHint")}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.icon} />
+          </TouchableOpacity>
+          <View style={styles.actionDivider} />
+          <TouchableOpacity
+            style={styles.actionRow}
             onPress={() => openWithSession(`/capture/${id}`)}
             accessibilityRole="button"
           >
-            <Ionicons name="camera-outline" size={20} color={colors.primary} />
-            <Text style={styles.captureLinkText}>{t("deck.capturePhoto")}</Text>
+            <View style={styles.actionIcon}>
+              <Ionicons name="camera-outline" size={20} color={colors.primary} />
+            </View>
+            <View style={styles.actionTextBox}>
+              <Text style={styles.actionText}>{t("deck.capturePhoto")}</Text>
+              <Text style={styles.actionHint}>{t("deck.capturePhotoHint")}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.icon} />
           </TouchableOpacity>
-        </TouchableOpacity>
-
-        {/* Stats Row */}
-        <View style={styles.statsRow}>
-          <View style={styles.statBox}>
-            <Text style={[styles.statNumber, { color: colors.info }]}>
-              {newCount}
-            </Text>
-            <Text style={styles.statLabel}>{t("deck.new")}</Text>
-          </View>
-          <View style={styles.statBox}>
-            <Text style={[styles.statNumber, { color: colors.error }]}>
-              {learningCount}
-            </Text>
-            <Text style={styles.statLabel}>{t("deck.learning")}</Text>
-          </View>
-          <View style={styles.statBox}>
-            <Text style={[styles.statNumber, { color: colors.success }]}>
-              {reviewCount}
-            </Text>
-            <Text style={styles.statLabel}>{t("deck.review")}</Text>
-          </View>
         </View>
-
-        {/* Quick Actions */}
-        <Text style={styles.sectionTitle}>{t("deck.quickActions")}</Text>
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={() => setModalVisible(true)}
-        >
-          <View style={styles.actionIcon}>
-            <Ionicons name="sparkles" size={20} color={colors.primary} />
-          </View>
-          <Text style={styles.actionText}>{t("deck.createCardAI")}</Text>
-          <Ionicons name="arrow-forward" size={20} color={colors.icon} />
-        </TouchableOpacity>
 
         {/* Recent Cards */}
         <View style={styles.recentHeader}>
@@ -318,17 +328,17 @@ export default function DeckDetailScreen() {
             <View key={card.id} style={styles.cardItem}>
               <View style={styles.cardInfo}>
                 <Text style={styles.cardFront}>{card.front_word}</Text>
-                <Text style={styles.cardBack}>{card.definition}</Text>
+                <Text style={styles.cardBack} numberOfLines={2}>{card.spanish_meaning || card.definition}</Text>
               </View>
               <View
                 style={[
                   styles.statusDot,
                   {
                     backgroundColor:
-                      card.status === "mastered"
+                      card.status === "mastered" || card.status === "review"
                         ? colors.success
                         : card.status === "learning"
-                          ? colors.error
+                          ? colors.warning
                           : colors.info,
                   },
                 ]}
@@ -482,6 +492,16 @@ export default function DeckDetailScreen() {
         title={alertConfig.title}
         message={alertConfig.message}
         onClose={() => setAlertVisible(false)}
+        cancelText={alertConfig.login ? t("common.cancel") : undefined}
+        confirmText={alertConfig.login ? t("practice.goLogin") : undefined}
+        onConfirm={
+          alertConfig.login
+            ? () => {
+                setAlertVisible(false);
+                router.push("/(auth)/login");
+              }
+            : undefined
+        }
       />
     </SafeAreaView>
   );
@@ -509,11 +529,14 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       alignItems: "center",
       paddingHorizontal: 20,
       paddingVertical: 12,
+      width: "100%",
+      maxWidth: 760,
+      alignSelf: "center",
     },
     backButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
       backgroundColor: colors.surface,
       alignItems: "center",
       justifyContent: "center",
@@ -521,9 +544,9 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       borderColor: colors.border,
     },
     menuButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
       backgroundColor: colors.surface,
       alignItems: "center",
       justifyContent: "center",
@@ -532,21 +555,22 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
     },
     scrollView: {
       flex: 1,
+    },
+    scrollContent: {
       paddingHorizontal: 20,
+      paddingBottom: 100,
+      width: "100%",
+      maxWidth: 760,
+      alignSelf: "center",
     },
     bannerCard: {
       backgroundColor: colors.surface,
-      borderRadius: 24,
+      borderRadius: 16,
       padding: 24,
       alignItems: "center",
-      marginBottom: 24,
+      marginBottom: 32,
       borderWidth: 1,
       borderColor: colors.border,
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 3,
-      elevation: 2,
     },
     iconContainer: {
       width: 64,
@@ -564,153 +588,127 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       fontSize: 24,
       fontWeight: "800",
       color: colors.text,
+      textAlign: "center",
       marginBottom: 4,
     },
     cardCount: {
-      fontSize: 14,
-      color: colors.primary,
-      fontWeight: "700",
+      fontSize: 15,
+      color: colors.textSecondary,
     },
-    cardCountPill: {
+    statsRow: {
+      flexDirection: "row",
+      width: "100%",
+      marginTop: 20,
+      marginBottom: 20,
+      paddingVertical: 14,
+      borderTopWidth: 1,
+      borderBottomWidth: 1,
+      borderColor: colors.border,
+    },
+    statBox: {
+      flex: 1,
+      alignItems: "center",
+    },
+    statNumber: {
+      fontSize: 22,
+      fontWeight: "800",
+      color: colors.text,
+      fontVariant: ["tabular-nums"],
+    },
+    statLabelRow: {
       flexDirection: "row",
       alignItems: "center",
       gap: 6,
-      paddingHorizontal: 14,
-      paddingVertical: 8,
-      borderRadius: 999,
-      backgroundColor: colors.primary + "12",
-      marginBottom: 20,
+      marginTop: 2,
+    },
+    statLabel: {
+      fontSize: 13,
+      color: colors.textSecondary,
     },
     startButton: {
       backgroundColor: colors.primary,
       width: "100%",
-      paddingVertical: 16,
+      minHeight: 52,
       borderRadius: 12,
       flexDirection: "row",
       justifyContent: "center",
       alignItems: "center",
+      gap: 8,
     },
     startButtonText: {
       color: "white",
-      fontWeight: "bold",
-      fontSize: 18,
-      marginLeft: 8,
-    },
-    practiceButton: {
-      width: "100%",
-      minHeight: 48,
-      marginTop: 12,
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: colors.border,
-      flexDirection: "row",
-      justifyContent: "center",
-      alignItems: "center",
-      gap: 8,
-    },
-    practiceButtonText: {
-      color: colors.text,
-      fontWeight: "600",
-      fontSize: 16,
+      fontWeight: "700",
+      fontSize: 17,
     },
     modeRow: {
-      width: "100%",
       flexDirection: "row",
       gap: 12,
-      marginTop: 12,
+      marginBottom: 32,
     },
     modeButton: {
       flex: 1,
-      minHeight: 48,
+      minHeight: 76,
+      paddingHorizontal: 4,
       borderRadius: 12,
       borderWidth: 1,
       borderColor: colors.border,
-      flexDirection: "row",
+      backgroundColor: colors.surface,
       justifyContent: "center",
       alignItems: "center",
-      gap: 8,
+      gap: 6,
     },
     modeButtonText: {
       color: colors.text,
       fontWeight: "600",
-      fontSize: 16,
-    },
-    captureLink: {
-      minHeight: 44,
-      marginTop: 8,
-      paddingHorizontal: 12,
-      flexDirection: "row",
-      justifyContent: "center",
-      alignItems: "center",
-      gap: 8,
-    },
-    captureLinkText: {
-      color: colors.primary,
-      fontWeight: "600",
-      fontSize: 15,
-    },
-    statsRow: {
-      flexDirection: "row",
-      marginBottom: 24,
-      gap: 12,
-    },
-    statBox: {
-      flex: 1,
-      backgroundColor: colors.surface,
-      borderRadius: 16,
-      padding: 16,
-      alignItems: "center",
-      borderWidth: 1,
-      borderColor: colors.border,
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 3,
-      elevation: 2,
-    },
-    statNumber: {
-      fontSize: 24,
-      fontWeight: "800",
-    },
-    statLabel: {
-      fontSize: 10,
-      color: colors.textSecondary,
-      marginTop: 4,
+      fontSize: 14,
     },
     sectionTitle: {
-      fontSize: 18,
-      fontWeight: "bold",
+      fontSize: 17,
+      fontWeight: "700",
       color: colors.text,
       marginBottom: 12,
     },
-    actionCard: {
+    actionGroup: {
       backgroundColor: colors.surface,
-      borderRadius: 16,
-      padding: 16,
-      flexDirection: "row",
-      alignItems: "center",
-      marginBottom: 24,
+      borderRadius: 12,
       borderWidth: 1,
       borderColor: colors.border,
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 3,
-      elevation: 2,
+      marginBottom: 32,
+      overflow: "hidden",
+    },
+    actionRow: {
+      minHeight: 64,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    actionDivider: {
+      height: 1,
+      backgroundColor: colors.border,
+      marginLeft: 68,
     },
     actionIcon: {
       width: 40,
       height: 40,
       borderRadius: 12,
-      backgroundColor: colors.primary + "20",
+      backgroundColor: colors.background,
       alignItems: "center",
       justifyContent: "center",
       marginRight: 12,
     },
-    actionText: {
+    actionTextBox: {
       flex: 1,
+    },
+    actionText: {
       fontSize: 16,
+      fontWeight: "600",
       color: colors.text,
+    },
+    actionHint: {
+      fontSize: 13,
+      color: colors.textSecondary,
+      marginTop: 2,
     },
     recentHeader: {
       flexDirection: "row",
@@ -740,13 +738,9 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       marginBottom: 8,
       flexDirection: "row",
       alignItems: "center",
+      gap: 12,
       borderWidth: 1,
       borderColor: colors.border,
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 3,
-      elevation: 2,
     },
     cardInfo: {
       flex: 1,
@@ -1069,11 +1063,6 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       alignItems: "center",
       justifyContent: "center",
       marginBottom: 12,
-      shadowColor: colors.primary,
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.2,
-      shadowRadius: 8,
-      elevation: 4,
     },
     saveToDeckText: {
       color: "white",

@@ -13,13 +13,13 @@
   "noSessionTitle": "Inicia sesión para conectar la extensión",
   "noSessionBody": "La extensión guardará las palabras en tu cuenta.",
   "goLogin": "Iniciar sesión",
-  "readyTitle": "Lista para conectar",
-  "readyBody": "Cuenta: {{email}}",
+  "readyTitle": "Conecta la extensión con tu cuenta",
+  "readyBody": "Las palabras que guardes irán a los mazos de {{email}}.",
   "connect": "Conectar esta extensión",
   "connecting": "Conectando…",
   "connectedTitle": "Extensión conectada",
-  "connectedBody": "Extensión conectada como {{email}}. Ya puedes guardar palabras desde cualquier página.",
-  "connectedAlready": "La extensión ya está conectada como {{email}}.",
+  "connectedBody": "Las palabras que guardes irán a los mazos de {{email}}.",
+  "connectedAlready": "Ya estaba conectada con {{email}}.",
   "connectedNoEmail": "tu cuenta",
   "connectAgain": "Conectar de nuevo",
   "goDecks": "Ir a mis mazos",
@@ -27,5 +27,9 @@
   "errorNetwork": "Sin conexión. Revisa tu internet e intenta de nuevo.",
   "errorGeneric": "Algo salió mal. Intenta de nuevo.",
   "errorLink": "La extensión no pudo abrir la sesión. Intenta de nuevo.",
-  "retry": "Reintentar"
+  "retry": "Reintentar",
+  "howTitle": "Cómo usarla",
+  "how1": "Abre cualquier página en inglés y selecciona una palabra o frase corta.",
+  "how2": "Toca el botón morado «F» que aparece junto a la selección.",
+  "how3": "Elige el mazo y toca «Guardar». En YouTube basta tocar una palabra del subtítulo."
 }
