@@ -1,15 +1,12 @@
-// Datos de prueba para el Supabase LOCAL (supabase start). Nunca corre contra producción:
+// Datos de prueba para la API local. Nunca corre contra producción:
 // se niega si la URL no es 127.0.0.1 / localhost.
 //
 // Uso (desde la raíz de la app):  node scripts/seed-local.js
-// Lee SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY del entorno; si faltan, los toma de `npx supabase status -o env`.
+// API_URL es opcional y por defecto apunta a http://localhost:3055.
 //
 // Usuario de prueba local (solo existe en tu máquina):
 //   correo:      prueba@flashcardia.test
 //   contraseña:  flashcardia-local
-const { execSync } = require('child_process');
-const { createClient } = require('@supabase/supabase-js');
-
 const TEST_EMAIL = 'prueba@flashcardia.test';
 const TEST_PASSWORD = 'flashcardia-local';
 const DECK_TITLE = 'Travel';
@@ -24,60 +21,60 @@ const CARDS = [
   ['aisle', 'The passage between rows of seats', 'pasillo', 'aɪl', ["I'd like an aisle seat, please."]],
 ];
 
-function localEnv() {
-  let url = process.env.SUPABASE_URL;
-  let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
-    const out = execSync('npx supabase status -o env', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const get = (name) => (out.match(new RegExp(`^${name}="?([^"\\n]+)"?`, 'm')) || [])[1];
-    url = url || get('API_URL');
-    key = key || get('SERVICE_ROLE_KEY');
+function localUrl() {
+  const url = new URL(process.env.API_URL || 'http://localhost:3055');
+  if (!['http:', 'https:'].includes(url.protocol) || !['localhost', '127.0.0.1'].includes(url.hostname) || url.username || url.password) {
+    throw new Error(`Me niego a sembrar datos en ${url}: este script es solo para la API local.`);
   }
-  if (!url || !key) throw new Error('No encontré el Supabase local. ¿Corriste `npx supabase start`?');
-  if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(url)) {
-    throw new Error(`Me niego a sembrar datos en ${url}: este script es solo para el Supabase local.`);
-  }
-  return { url, key };
+  return url.origin;
 }
 
 (async () => {
-  const { url, key } = localEnv();
-  const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-
-  const { data: list, error: listError } = await admin.auth.admin.listUsers({ perPage: 200 });
-  if (listError) throw listError;
-  let user = list.users.find((u) => u.email === TEST_EMAIL);
-  if (!user) {
-    const { data, error } = await admin.auth.admin.createUser({
-      email: TEST_EMAIL,
-      password: TEST_PASSWORD,
-      email_confirm: true,
-      user_metadata: { full_name: 'Usuario de prueba' },
+  const url = localUrl();
+  async function request(path, { method = 'GET', body, token, auth = false } = {}) {
+    const headers = {};
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (token) headers.Authorization = `Bearer ${token}`;
+    if (auth) headers.Origin = 'http://localhost:8083';
+    const response = await fetch(`${url}${path}`, {
+      method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: 'error',
     });
-    if (error) throw error;
-    user = data.user;
+    const data = await response.json();
+    if (!response.ok) throw new Error(`${method} ${path}: ${response.status} ${data.message || data.error || ''}`);
+    return data;
   }
+
+  let session;
+  try {
+    session = await request('/api/auth/sign-up/email', {
+      method: 'POST', auth: true,
+      body: { email: TEST_EMAIL, password: TEST_PASSWORD, name: 'Usuario de prueba' },
+    });
+  } catch (signupError) {
+    try {
+      session = await request('/api/auth/sign-in/email', {
+        method: 'POST', auth: true, body: { email: TEST_EMAIL, password: TEST_PASSWORD },
+      });
+    } catch (signinError) {
+      throw new Error(`No se pudo crear ni autenticar el usuario: ${signupError.message}; ${signinError.message}`);
+    }
+  }
+  const token = session.token;
+  if (!token) throw new Error('La API no devolvió un token para el usuario de prueba.');
 
   // Crea el mazo con sus tarjetas si no existe. Devuelve su id.
   async function ensureDeck(title, cards) {
-    const { data: existing, error: deckError } = await admin.from('decks').select('id').eq('user_id', user.id).eq('title', title);
-    if (deckError) throw deckError;
-    if (existing?.[0]?.id) return existing[0].id;
-    const { data, error } = await admin.from('decks').insert({ title, user_id: user.id }).select('id').single();
-    if (error) throw error;
-    const base = Date.now();
-    const rows = cards.map(([front_word, definition, spanish_meaning, phonetic, examples], i) => ({
-      deck_id: data.id,
-      front_word,
-      definition,
-      spanish_meaning,
-      phonetic,
-      examples,
-      created_at: new Date(base + i * 1000).toISOString(),
-    }));
-    const { error: cardsError } = await admin.from('cards').insert(rows);
-    if (cardsError) throw cardsError;
-    return data.id;
+    const decks = await request('/api/data/decks', { token });
+    const existing = decks.find((deck) => deck.title === title);
+    if (existing) return existing.id;
+    const deck = await request('/api/data/decks', { method: 'POST', token, body: { title } });
+    for (const [front_word, definition, spanish_meaning, phonetic, examples] of cards) {
+      await request('/api/data/cards', {
+        method: 'POST', token,
+        body: { deck_id: deck.id, front_word, definition, spanish_meaning, phonetic, examples },
+      });
+    }
+    return deck.id;
   }
 
   const deckId = await ensureDeck(DECK_TITLE, CARDS);
