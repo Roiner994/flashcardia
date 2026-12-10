@@ -122,7 +122,7 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.info + "20",
     },
     badgeRed: {
-      backgroundColor: colors.error + "20",
+      backgroundColor: colors.warning + "20",
     },
     badgeGreen: {
       backgroundColor: colors.success + "20",
@@ -133,7 +133,7 @@ const createStyles = (colors: typeof Colors.light) =>
       fontSize: 12,
     },
     badgeTextRed: {
-      color: colors.error,
+      color: "#b45309",
       fontWeight: "bold",
       fontSize: 12,
     },
