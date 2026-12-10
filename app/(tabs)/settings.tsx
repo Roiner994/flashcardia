@@ -1,4 +1,5 @@
 import { LanguageModal } from "@components/modals/LanguageModal";
+import { CENTERED_COLUMN } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
@@ -389,17 +390,19 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.background,
     },
     header: {
-      paddingHorizontal: 24,
+      ...CENTERED_COLUMN,
+      paddingHorizontal: 20,
       paddingVertical: 16,
       // Removed background/border for cleaner look
     },
     headerTitle: {
-      fontSize: 24,
+      fontSize: 28,
       fontWeight: "800",
       color: colors.text,
     },
     scrollView: {
       flex: 1,
+      ...CENTERED_COLUMN,
     },
     // Guest Card Styles
     guestCard: {

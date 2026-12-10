@@ -1,5 +1,6 @@
 import { ChallengeSetupSheet } from "@components/challenge/ChallengeSetupSheet";
 // Refactored to avoid magic strings and centralized component organization
+import { CENTERED_COLUMN } from "@constants/AppConstants";
 import { ChallengeDeckItem } from "@components/challenge/ChallengeDeckItem";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
@@ -109,6 +110,7 @@ const createStyles = (colors: typeof Colors.light) =>
       shadowRadius: 20,
     },
     safeArea: {
+      ...CENTERED_COLUMN,
       paddingHorizontal: 20,
     },
     header: {
@@ -116,7 +118,7 @@ const createStyles = (colors: typeof Colors.light) =>
       marginBottom: 16,
     },
     headerTitle: {
-      fontSize: 32,
+      fontSize: 28,
       fontWeight: "800",
       color: "white",
       letterSpacing: -0.5,
@@ -162,7 +164,8 @@ const createStyles = (colors: typeof Colors.light) =>
       flex: 1,
     },
     scrollContent: {
-      padding: 24,
+      ...CENTERED_COLUMN,
+      padding: 20,
       paddingBottom: 100,
     },
     sectionTitle: {

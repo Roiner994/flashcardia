@@ -1,4 +1,5 @@
 import { Colors } from "@constants/Colors";
+import { CENTERED_COLUMN } from "@constants/AppConstants";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { LinearGradient } from "expo-linear-gradient";
@@ -433,6 +434,7 @@ const createStyles = (colors: typeof Colors.light) =>
       elevation: 8,
     },
     safeArea: {
+      ...CENTERED_COLUMN,
       paddingHorizontal: 20,
     },
     heroHeader: {
@@ -440,7 +442,7 @@ const createStyles = (colors: typeof Colors.light) =>
       paddingBottom: 18,
     },
     heroTitle: {
-      fontSize: 34,
+      fontSize: 28,
       fontWeight: "800",
       color: colors.white,
       letterSpacing: -0.8,
@@ -487,6 +489,7 @@ const createStyles = (colors: typeof Colors.light) =>
       justifyContent: "center",
     },
     listContent: {
+      ...CENTERED_COLUMN,
       paddingHorizontal: 20,
       paddingTop: 20,
       paddingBottom: 112,
