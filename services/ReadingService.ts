@@ -37,6 +37,7 @@ export const ReadingService = {
     async generate(words: string[], level: ReadingLevel, topic?: string): Promise<GeneratedReading> {
         const cleanTopic = topic?.trim();
         const data = await apiFetch<Partial<GeneratedReading>>('/api/reading/generate', {
+            ai: true,
             body: { words, level, ...(cleanTopic ? { topic: cleanTopic } : {}) },
         });
         return {

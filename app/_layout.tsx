@@ -15,6 +15,7 @@ import "../global.css";
 import { ErrorBoundary } from "@components/ui/ErrorBoundary";
 
 
+import { loadAiKey } from "@lib/aiKey";
 import { useStore } from "@store/useStore";
 import { useColorScheme } from "react-native";
 
@@ -40,6 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     async function prepare() {
       try {
+        await loadAiKey();
         await checkSession();
         await loadSettings();
       } catch (e) {

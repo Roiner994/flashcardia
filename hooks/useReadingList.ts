@@ -16,12 +16,12 @@ export const LEVELS: ReadingLevel[] = ['A2', 'B1', 'B2'];
 const LEVEL_KEY = 'reading:lastLevel';
 
 export type ListLoadState = 'loading' | 'ready' | 'no_session' | 'error';
-export type CreateErrorCode = 'daily_limit' | 'network' | 'not_logged_in' | 'unknown';
+export type CreateErrorCode = 'daily_limit' | 'user_key_failed' | 'network' | 'not_logged_in' | 'unknown';
 export type CreatePhase = 'idle' | 'creating' | 'error';
 
 const toErrorCode = (error: unknown): CreateErrorCode => {
     if (error instanceof ApiError) {
-        if (error.code === 'daily_limit' || error.code === 'network' || error.code === 'not_logged_in') return error.code;
+        if (error.code === 'daily_limit' || error.code === 'user_key_failed' || error.code === 'network' || error.code === 'not_logged_in') return error.code;
     }
     return 'unknown';
 };
