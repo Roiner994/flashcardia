@@ -381,7 +381,7 @@ export default function ExploreScreen() {
           showsVerticalScrollIndicator={false}
           onEndReached={loadMoreData}
           onEndReachedThreshold={0.4}
-          ListEmptyComponent={renderEmptyState}
+          ListEmptyComponent={renderEmptyState()}
           ListFooterComponent={
             isFetchingMore ? (
               <ActivityIndicator
@@ -389,7 +389,7 @@ export default function ExploreScreen() {
                 color={colors.primary}
                 style={styles.footerLoader}
               />
-            ) : null
+            ) : undefined
           }
         />
       )}
