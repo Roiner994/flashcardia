@@ -369,7 +369,7 @@ const createStyles = (colors: typeof Colors.light) =>
     meaningLabel: {
         fontSize: 11,
         fontWeight: "700",
-        color: colors.primary,
+        color: colors.info,
         textTransform: "uppercase",
         letterSpacing: 1,
     },
