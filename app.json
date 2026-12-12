@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "flashcardia",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.roiner.flashcardia",
@@ -23,7 +22,6 @@
         "backgroundColor": "#24104F",
         "foregroundImage": "./assets/images/android-icon-foreground-padded.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "softwareKeyboardLayoutMode": "resize",
       "permissions": [
@@ -50,7 +48,12 @@
           }
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "expo-font",
+      "expo-image",
+      "expo-localization",
+      "expo-secure-store",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
