@@ -50,7 +50,7 @@
     },
     "dailyLimit": {
       "title": "You reached today's photo limit",
-      "body": "You can capture more tomorrow. Meanwhile, practice with the words in your deck."
+      "body": "You've used today's free photos."
     },
     "notLoggedIn": {
       "title": "Your session is no longer active",

@@ -50,7 +50,7 @@
     },
     "dailyLimit": {
       "title": "Llegaste al límite de fotos de hoy",
-      "body": "Mañana podrás capturar más. Mientras tanto, practica con las palabras de tu mazo."
+      "body": "Ya usaste las fotos gratis de hoy."
     },
     "notLoggedIn": {
       "title": "Tu sesión ya no está activa",

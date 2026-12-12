@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type ReaderLoadState = 'loading' | 'ready' | 'not_found' | 'error';
 export type LookupPhase = 'loading' | 'ready' | 'error';
-export type LookupErrorCode = 'daily_limit' | 'network' | 'not_logged_in' | 'unknown';
+export type LookupErrorCode = 'daily_limit' | 'user_key_failed' | 'network' | 'not_logged_in' | 'unknown';
 export type AddState = 'idle' | 'adding' | 'added' | 'error';
 
 export interface Selection {
@@ -22,7 +22,7 @@ export interface Selection {
 
 const toErrorCode = (error: unknown): LookupErrorCode => {
     if (error instanceof ApiError) {
-        if (error.code === 'daily_limit' || error.code === 'network' || error.code === 'not_logged_in') return error.code;
+        if (error.code === 'daily_limit' || error.code === 'user_key_failed' || error.code === 'network' || error.code === 'not_logged_in') return error.code;
     }
     return 'unknown';
 };

@@ -19,6 +19,7 @@ const ERROR_KEYS: Record<PracticeErrorCode, string> = {
   no_speech: "noSpeech",
   network: "network",
   daily_limit: "dailyLimit",
+  user_key_failed: "unknown",
   too_long: "tooLong",
   not_logged_in: "notLoggedIn",
   unknown: "unknown",
@@ -135,9 +136,9 @@ export default function PracticeScreen() {
           <View style={styles.errorBox} accessibilityLiveRegion="assertive">
             <View style={styles.errorHeader}>
               <Ionicons name="alert-circle-outline" size={22} color={colors.error} />
-              <Text style={styles.errorTitle}>{t(`practice.errors.${errKey}.title`)}</Text>
+              <Text style={styles.errorTitle}>{s.errorCode === "user_key_failed" ? t("ai.keyFailed.title") : t(`practice.errors.${errKey}.title`)}</Text>
             </View>
-            <Text style={styles.errorBody}>{t(`practice.errors.${errKey}.body`)}</Text>
+            <Text style={styles.errorBody}>{s.errorCode === "user_key_failed" ? t("ai.keyFailed.body") : t(`practice.errors.${errKey}.body`)}</Text>
             <View style={styles.actionsRow}>
               {s.errorCode === "not_logged_in" ? (
                 <Button
@@ -152,14 +153,20 @@ export default function PracticeScreen() {
                   style={[styles.flatButton, styles.actionButton]}
                   onPress={s.resend}
                 />
-              ) : s.errorCode !== "daily_limit" ? (
+              ) : s.errorCode === "daily_limit" || s.errorCode === "user_key_failed" ? (
+                <Button
+                  title={t(s.errorCode === "daily_limit" ? "ai.limit.cta" : "ai.keyFailed.cta")}
+                  style={[styles.flatButton, styles.actionButton]}
+                  onPress={() => router.push("/ai-usage" as never)}
+                />
+              ) : (
                 <Button
                   title={t("practice.tryAgain")}
                   icon="mic"
                   style={[styles.flatButton, styles.actionButton]}
                   onPress={s.retry}
                 />
-              ) : null}
+              )}
               <Button
                 title={s.isLast ? t("practice.seeSummary") : t("practice.skip")}
                 variant="outline"

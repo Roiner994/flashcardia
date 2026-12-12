@@ -19,6 +19,7 @@ export const DictionaryService = {
     /** Significado de una palabra o frase corta, según la oración donde aparece. Lanza ApiError. */
     async define(word: string, sentence?: string): Promise<WordDefinition> {
         const data = await apiFetch<Partial<WordDefinition>>('/api/define', {
+            ai: true,
             body: { word: word.trim(), ...(sentence ? { sentence: sentence.trim() } : {}) },
         });
         return {

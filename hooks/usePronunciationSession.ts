@@ -33,6 +33,7 @@ export type PracticeErrorCode =
     | 'no_speech'
     | 'network'
     | 'daily_limit'
+    | 'user_key_failed'
     | 'too_long'
     | 'not_logged_in'
     | 'unknown';

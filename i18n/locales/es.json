@@ -379,7 +379,7 @@
       },
       "dailyLimit": {
         "title": "Límite diario alcanzado",
-        "body": "Llegaste al límite de intentos de hoy. Vuelve mañana para seguir practicando."
+        "body": "Ya usaste los intentos gratis de hoy."
       },
       "tooLong": {
         "title": "Grabación muy larga",

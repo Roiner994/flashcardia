@@ -1,3 +1,4 @@
+import { LimitReachedActions } from "@components/ai/LimitReachedActions";
 import { Button } from "@components/ui/Button";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
@@ -11,6 +12,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View
 
 const ERROR_KEYS: Record<LookupErrorCode, string> = {
   daily_limit: "dailyLimit",
+  user_key_failed: "unknown",
   network: "network",
   not_logged_in: "notLoggedIn",
   unknown: "unknown",
@@ -28,6 +30,7 @@ interface Props {
   deckId: string | null;
   onPickDeck: (id: string) => void;
   onListen: () => void;
+  onOpenAi: () => void;
   onAdd: () => void;
   onRetry: () => void;
   onLogin: () => void;
@@ -49,6 +52,7 @@ export function WordSheet({
   onAdd,
   onRetry,
   onLogin,
+  onOpenAi,
   onClose,
 }: Props) {
   const { t } = useTranslation();
@@ -130,14 +134,18 @@ export function WordSheet({
         <View style={styles.block} accessibilityLiveRegion="assertive">
           <View style={styles.statusRow}>
             <Ionicons name="alert-circle-outline" size={22} color={colors.error} />
-            <Text style={styles.errorTitle}>{t(`reading.sheet.errors.${key}.title`)}</Text>
+            <Text style={styles.errorTitle}>{errorCode === "user_key_failed" ? t("ai.keyFailed.title") : t(`reading.sheet.errors.${key}.title`)}</Text>
           </View>
-          <Text style={styles.body}>{t(`reading.sheet.errors.${key}.body`)}</Text>
+          <Text style={styles.body}>{errorCode === "user_key_failed" ? t("ai.keyFailed.body") : t(`reading.sheet.errors.${key}.body`)}</Text>
           {errorCode === "not_logged_in" ? (
             <Button title={t("reading.sheet.goLogin")} style={styles.flat} onPress={onLogin} />
+          ) : errorCode === "user_key_failed" ? (
+            <LimitReachedActions kind="key" onPress={onOpenAi} />
           ) : errorCode !== "daily_limit" ? (
             <Button title={t("reading.sheet.retry")} icon="refresh" style={styles.flat} onPress={onRetry} />
-          ) : null}
+          ) : (
+            <LimitReachedActions kind="limit" onPress={onOpenAi} />
+          )}
         </View>
       );
     }
