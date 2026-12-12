@@ -12,7 +12,7 @@ import {
     Text,
     useWindowDimensions,
     View,
-    ViewToken
+    ListViewToken
 } from "react-native";
 import type { SharedValue } from "react-native-reanimated";
 import Animated, {
@@ -185,8 +185,8 @@ export default function OnboardingScreen() {
     },
   ], [t]);
 
-  const viewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-      if (viewableItems[0] && viewableItems[0].index !== null) {
+  const viewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
+      if (viewableItems[0] && viewableItems[0].index != null) {
         setCurrentIndex(viewableItems[0].index);
       }
   }).current;

@@ -43,7 +43,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "layers" : "layers-outline"}
               size={24}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -56,7 +56,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "earth" : "earth-outline"}
               size={24}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -69,7 +69,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "trophy" : "trophy-outline"}
               size={26}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -82,7 +82,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "settings" : "settings-outline"}
               size={24}
-              color={color}
+              color={color as string}
             />
           ),
         }}
