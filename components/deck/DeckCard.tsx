@@ -111,7 +111,7 @@ const createStyles = (colors: typeof Colors.light) =>
       borderRadius: 12,
       flexDirection: "row",
       alignItems: "center",
-      shadowColor: colors.primary,
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.2,
       shadowRadius: 4,

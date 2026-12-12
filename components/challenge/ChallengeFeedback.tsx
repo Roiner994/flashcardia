@@ -63,7 +63,7 @@ export const ChallengeFeedback = React.memo(
             <Ionicons
               name={showFeedback ? "bulb" : "bulb-outline"}
               size={24}
-              color="#FFC107"
+              color={colors.warning}
             />
           </TouchableOpacity>
         </View>

@@ -113,21 +113,14 @@ export default function HomeScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            {/* <Image
+            <Image
               source={require("@assets/images/only-icon.png")}
-              style={{
-                width: 30,
-                height: 30,
-                }}
-                resizeMode="contain"
-            /> */}
-            <Text style={[styles.headerTitle]}>
-              <Text style={styles.brandPurple}>
-                {t("home.brandPart1")}
-              </Text>
-              <Text style={styles.brandCyan}>
-                {t("home.brandPart2")}
-              </Text>
+              style={styles.brandMark}
+              contentFit="contain"
+            />
+            <Text style={[styles.headerTitle, styles.brandWordmark]}>
+              {t("home.brandPart1")}
+              {t("home.brandPart2")}
             </Text>
           </View>
           <View style={styles.headerRight}>
@@ -319,7 +312,7 @@ const createStyles = (
       borderRadius: 30,
       alignItems: "center",
       justifyContent: "center",
-      shadowColor: colors.primary,
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
       shadowRadius: 8,
@@ -332,11 +325,14 @@ const createStyles = (
     listContent: {
       paddingBottom: 100,
     },
-    brandPurple: {
-      color: colors.brandPurple,
+    brandMark: {
+      width: 30,
+      height: 30,
     },
-    brandCyan: {
-      color: colors.brandCyan,
+    brandWordmark: {
+      color: colors.text,
+      textTransform: "lowercase",
+      letterSpacing: -0.6,
     },
     avatarPlaceholder: {
       flex: 1,

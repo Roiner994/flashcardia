@@ -1,52 +1,64 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Paleta de Flashcardia, derivada del logo (docs/identidad/paleta.html).
+ *
+ * Marca: Tinta #24104F (fondo del ícono), Menta #5EEAD4 (la carta: acción y acierto),
+ * Violeta #8B5CF6 (las líneas de movimiento: apoyo) y Sol #F5C542 (racha y logros, poca dosis).
+ * Fondos y tarjetas casi neutros con un toque de violeta (variante B, 2026-12-05):
+ * el violeta fuerte queda para la marca. El tema oscuro es el principal; el claro está compuesto aparte.
  */
 
-const tintColorLight = '#8b5cf6'; // Violet 500
-const tintColorDark = '#a78bfa'; // Violet 400
-
-const brandPurple = '#4C1D95';
-const brandCyan = '#22D3EE';
+const brandInk = '#24104F';
+const brandMint = '#5EEAD4';
+const brandViolet = '#8B5CF6';
+const brandSun = '#F5C542';
 
 export const Colors = {
     light: {
-        text: '#111827',
-        textSecondary: '#6b7280',
-        background: '#f5f3ff', // Violet 50
-        // background: '#f9fafb', // Gray 50
-        surface: '#ffffff',
-        primary: tintColorLight,
-        border: '#e5e7eb',
-        error: '#ef4444',
-        success: '#10b981',
-        info: '#3b82f6',
-        warning: '#f59e0b',
-        icon: '#6b7280',
-        tabIconDefault: '#9ca3af',
-        tabIconSelected: tintColorLight,
-        brandPurple,
-        brandCyan,
-        streak: '#f97316',
+        text: '#17141F',
+        textSecondary: '#5E5A6B',
+        background: '#F6F5F8',
+        surface: '#FFFFFF',
+        surfaceBrand: brandInk, // solo momentos de marca (carta del día)
+        surfaceMuted: '#EFEEF3',
+        primary: '#6D3FE0', // Violeta hondo: blanco encima 6,1:1
+        border: '#E3E1EA',
+        error: '#E11D48',
+        success: '#0B7A6A',
+        info: '#6D3FE0',
+        warning: '#A15C07',
+        icon: '#5E5A6B',
+        tabIconDefault: '#9A97A6',
+        tabIconSelected: '#6D3FE0',
+        brandInk,
+        brandMint,
+        brandViolet,
+        brandSun,
+        onBrandMint: brandInk,
+        streak: '#A15C07',
         white: '#ffffff',
     },
     dark: {
-        text: '#f9fafb',
-        textSecondary: '#9ca3af',
-        background: '#0f172a',
-        surface: '#1e293b',
-        primary: tintColorDark,
-        border: '#334155',
-        error: '#f87171',
-        success: '#34d399',
-        info: '#60a5fa',
-        warning: '#fbbf24',
-        icon: '#9ca3af',
-        tabIconDefault: '#9ca3af',
-        tabIconSelected: tintColorDark,
-        brandPurple,
-        brandCyan,
-        streak: '#f97316',
+        text: '#F5F4F8',
+        textSecondary: '#A6A2B3',
+        background: '#100E17',
+        surface: '#1B1825',
+        surfaceBrand: brandInk, // solo momentos de marca (carta del día)
+        surfaceMuted: '#2A2633',
+        primary: brandViolet,
+        border: '#2E2A38',
+        error: '#FB7185',
+        success: brandMint,
+        info: '#B9A3FB',
+        warning: brandSun,
+        icon: '#A6A2B3',
+        tabIconDefault: '#6F6B7C',
+        tabIconSelected: brandMint,
+        brandInk,
+        brandMint,
+        brandViolet,
+        brandSun,
+        onBrandMint: brandInk,
+        streak: brandSun,
         white: '#ffffff',
     },
 };

@@ -167,23 +167,23 @@ export default function OnboardingScreen() {
       title: t("onboarding.slide1Title"),
       description: t("onboarding.slide1Desc"),
       animation: require("@assets/animations/cards.json"),
-      color: "#4A90E2",
+      color: colors.brandViolet,
     },
     {
       id: "2",
       title: t("onboarding.slide2Title"),
       description: t("onboarding.slide2Desc"),
       animation: require("@assets/animations/brain.json"),
-      color: "#50E3C2",
+      color: colors.brandMint,
     },
     {
       id: "3",
       title: t("onboarding.slide3Title"),
       description: t("onboarding.slide3Desc"),
       animation: require("@assets/animations/trophy.json"),
-      color: "#F5A623",
+      color: colors.brandSun,
     },
-  ], [t]);
+  ], [t, colors]);
 
   const viewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
       if (viewableItems[0] && viewableItems[0].index !== null) {

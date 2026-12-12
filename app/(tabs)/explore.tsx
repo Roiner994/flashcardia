@@ -2,7 +2,6 @@ import { Colors } from "@constants/Colors";
 import { CENTERED_COLUMN } from "@constants/AppConstants";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { SocialService } from "@services/SocialService";
 import { useStore } from "@store/useStore";
@@ -161,25 +160,15 @@ export default function ExploreScreen() {
       item.profiles?.username ||
       t("community.anonymous");
 
-    const gradients: [string, string][] = [
-      [colors.primary, "#a78bfa"],
-      [colors.info, "#7dd3fc"],
-      [colors.warning, "#f9a8d4"],
-    ];
-    const gradient = gradients[index % gradients.length];
-
     return (
       <View style={styles.cardShell}>
         <View style={styles.card}>
           <View style={styles.cardTopRow}>
-            <LinearGradient
-              colors={gradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
+            <View
               style={styles.deckIcon}
             >
               <Ionicons name="language" size={16} color={colors.white} />
-            </LinearGradient>
+            </View>
 
             <View style={styles.cardTitleWrap}>
               <Text style={styles.cardTitle}>{item.title}</Text>
@@ -250,17 +239,14 @@ export default function ExploreScreen() {
                   ]}
                 />
               ) : (
-                <LinearGradient
-                  colors={[colors.primary, "#c4b5fd"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
+                <View
                   style={[
                     styles.avatarPlaceholder,
                     styles.defaultRing
                   ]}
                 >
                   <Ionicons name="person" size={16} color={colors.white} />
-                </LinearGradient>
+                </View>
               )}
 
               <View style={styles.personInfo}>
@@ -273,9 +259,9 @@ export default function ExploreScreen() {
 
             <View style={styles.personMetaColumn}>
               <View style={[styles.rankBadge, isLeader && styles.rankBadgeHot]}>
-                {index === 0 && <Ionicons name="trophy" size={11} color="#b45309" style={{ marginRight: 2 }} />}
-                {index === 1 && <Ionicons name="star" size={11} color="#475569" style={{ marginRight: 2 }} />}
-                {index === 2 && <Ionicons name="star" size={11} color="#b45309" style={{ marginRight: 2 }} />}
+                {index === 0 && <Ionicons name="trophy" size={11} color={colors.streak} style={{ marginRight: 2 }} />}
+                {index === 1 && <Ionicons name="star" size={11} color={colors.textSecondary} style={{ marginRight: 2 }} />}
+                {index === 2 && <Ionicons name="star" size={11} color={colors.streak} style={{ marginRight: 2 }} />}
                 <Text
                   style={[styles.rankText, isLeader && styles.rankTextHot]}
                 >
@@ -301,10 +287,7 @@ export default function ExploreScreen() {
     const isDecks = activeTab === "decks";
     return (
       <View style={styles.emptyCard}>
-        <LinearGradient
-          colors={[colors.primary, "#c4b5fd"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
+        <View
           style={styles.emptyIcon}
         >
           <Ionicons
@@ -312,7 +295,7 @@ export default function ExploreScreen() {
             size={24}
             color={colors.white}
           />
-        </LinearGradient>
+        </View>
         <Text style={styles.emptyTitle}>
           {isDecks ? t("community.noDecksTitle") : t("community.noPeopleTitle")}
         </Text>
@@ -325,10 +308,7 @@ export default function ExploreScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={[colors.primary, "#7c3aed"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      <View
         style={styles.heroGradient}
       >
         <SafeAreaView edges={["top"]} style={styles.safeArea}>
@@ -383,7 +363,7 @@ export default function ExploreScreen() {
             </TouchableOpacity>
           </View>
         </SafeAreaView>
-      </LinearGradient>
+      </View>
 
       {loading && page === 1 ? (
         <ActivityIndicator
@@ -424,14 +404,10 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.background,
     },
     heroGradient: {
+      backgroundColor: colors.surfaceBrand,
       paddingBottom: 28,
       borderBottomLeftRadius: 32,
       borderBottomRightRadius: 32,
-      shadowColor: "#7c3aed",
-      shadowOffset: { width: 0, height: 12 },
-      shadowOpacity: 0.18,
-      shadowRadius: 24,
-      elevation: 8,
     },
     safeArea: {
       ...CENTERED_COLUMN,
@@ -497,7 +473,7 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     cardShell: {
       borderRadius: 20,
-      shadowColor: "#0f172a",
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.06,
       shadowRadius: 16,
@@ -516,6 +492,7 @@ const createStyles = (colors: typeof Colors.light) =>
       marginBottom: 12,
     },
     deckIcon: {
+      backgroundColor: colors.primary,
       width: 40,
       height: 40,
       borderRadius: 12,
@@ -642,6 +619,7 @@ const createStyles = (colors: typeof Colors.light) =>
       marginRight: 12,
     },
     avatarPlaceholder: {
+      backgroundColor: colors.primary,
       width: 44,
       height: 44,
       borderRadius: 14,
@@ -696,7 +674,7 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.background,
     },
     rankBadgeHot: {
-      backgroundColor: "#fef3c7",
+      backgroundColor: colors.surfaceMuted,
     },
     rankText: {
       fontSize: 11,
@@ -704,7 +682,7 @@ const createStyles = (colors: typeof Colors.light) =>
       color: colors.textSecondary,
     },
     rankTextHot: {
-      color: "#b45309",
+      color: colors.streak,
     },
     streakPanel: {
       flexDirection: "row",
@@ -733,9 +711,7 @@ const createStyles = (colors: typeof Colors.light) =>
       width: 32,
       height: 32,
       borderRadius: 10,
-      backgroundColor: "#fff7ed",
-      borderWidth: 1,
-      borderColor: "#ffedd5",
+      backgroundColor: colors.surfaceMuted,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -750,6 +726,7 @@ const createStyles = (colors: typeof Colors.light) =>
       marginTop: 8,
     },
     emptyIcon: {
+      backgroundColor: colors.primary,
       width: 56,
       height: 56,
       borderRadius: 20,
