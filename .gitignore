@@ -41,3 +41,6 @@ app-example
 # generated native folders
 /ios
 /android
+
+# secretos de tiendas (cuenta de servicio de Google Play)
+secrets/
