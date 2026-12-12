@@ -48,3 +48,9 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Publicar una corrección sin tienda
+
+- Corrección rápida del código (sin cambiar nada nativo): `npx eas-cli update --channel production --environment production --message "qué se corrigió"`
+- Requiere haber ingresado antes con `npx eas-cli login`.
+- La web se publica aparte (ver `wrangler.toml`).
