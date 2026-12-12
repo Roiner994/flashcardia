@@ -1,3 +1,4 @@
+import { CardSourceLink } from "@components/deck/CardSourceLink";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
@@ -233,6 +234,12 @@ export function CardEditorModal({
               editable={!isSaving}
             />
           </View>
+
+          {draft?.source_url ? (
+            <View style={styles.sectionCard}>
+              <CardSourceLink sourceUrl={draft.source_url} />
+            </View>
+          ) : null}
 
           <View style={styles.sectionCard}>
             <Text style={styles.sectionLabel}>{t("magic.meaning")}</Text>

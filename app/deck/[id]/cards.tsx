@@ -30,6 +30,7 @@ const createDraftFromCard = (card: Card): CardDraft => ({
   image_url: card.image_url ?? null,
   audio_url: card.audio_url ?? null,
   audio_source: card.audio_source ?? "tts",
+  source_url: card.source_url ?? null,
 });
 
 export default function DeckCardsScreen() {
