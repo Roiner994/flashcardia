@@ -6,7 +6,7 @@ export function useThemeColor(
     props: { light?: string; dark?: string },
     colorName: keyof typeof Colors.light & keyof typeof Colors.dark
 ) {
-    const systemTheme = useSystemColorScheme() ?? 'light';
+    const systemTheme = useSystemColorScheme() === 'dark' ? 'dark' : 'light';
     const themeMode = useStore((state) => state.themeMode);
 
     const theme = themeMode === 'system' ? systemTheme : themeMode;
@@ -20,7 +20,7 @@ export function useThemeColor(
 }
 
 export function useTheme() {
-    const systemTheme = useSystemColorScheme() ?? 'light';
+    const systemTheme = useSystemColorScheme() === 'dark' ? 'dark' : 'light';
     const themeMode = useStore((state) => state.themeMode);
 
     const theme = themeMode === 'system' ? systemTheme : themeMode;
