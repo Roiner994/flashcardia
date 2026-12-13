@@ -582,7 +582,7 @@ const createStyles = (colors: typeof Colors.light) =>
       paddingVertical: 10,
     },
     secondaryActionText: {
-      color: colors.primary,
+      color: colors.info,
       fontSize: 14,
       fontWeight: "700",
     },

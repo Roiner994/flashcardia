@@ -388,6 +388,6 @@ const createStyles = (colors: typeof Colors.light) =>
     loadingTextFooter: {
       fontSize: 18,
       fontWeight: "600",
-      color: colors.primary,
+      color: colors.info,
     },
   });

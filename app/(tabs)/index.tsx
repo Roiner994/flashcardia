@@ -19,6 +19,7 @@ import {
     Text,
     TouchableOpacity,
     View,
+    useWindowDimensions,
 } from "react-native";
 import {
     SafeAreaView,
@@ -30,7 +31,10 @@ export default function HomeScreen() {
   const router = useRouter();
   const colors = useTheme();
   const insets = useSafeAreaInsets();
-  const styles = useMemo(() => createStyles(colors, insets), [colors, insets]);
+  const { width } = useWindowDimensions();
+  // Hay sitio para el botón al lado de la columna solo si cabe con su margen a ambos lados.
+  const fabOutside = width >= CONTENT_MAX_WIDTH + FAB_GUTTER * 2;
+  const styles = useMemo(() => createStyles(colors, insets, fabOutside), [colors, insets, fabOutside]);
 
   const { t } = useTranslation();
   const [isBottomSheetVisible, setBottomSheetVisible] = useState(false);
@@ -221,9 +225,13 @@ export default function HomeScreen() {
   );
 }
 
+// Ancho que ocupa el botón «+» fuera de la columna: 60 del botón + 16 de separación.
+const FAB_GUTTER = 76;
+
 const createStyles = (
   colors: typeof Colors.light,
   insets: { bottom: number },
+  fabOutside: boolean,
 ) =>
   StyleSheet.create({
     container: {
@@ -294,15 +302,16 @@ const createStyles = (
     emptyText: {
       color: colors.textSecondary,
     },
-    // Misma columna que el contenido: en escritorio el botón queda junto a la lista, no en la esquina.
+    // En pantallas anchas el botón va pegado por fuera de la columna, para no tapar los contadores de la última fila;
+    // en el teléfono flota sobre la lista y el margen inferior deja ver la última fila completa.
     fabContainer: {
       position: "absolute",
       bottom: 24,
       left: 0,
       right: 0,
-      maxWidth: CONTENT_MAX_WIDTH,
+      maxWidth: fabOutside ? CONTENT_MAX_WIDTH + FAB_GUTTER * 2 : CONTENT_MAX_WIDTH,
       marginHorizontal: "auto",
-      paddingHorizontal: 20,
+      paddingHorizontal: fabOutside ? 0 : 20,
       alignItems: "flex-end",
     },
     fab: {
@@ -323,7 +332,7 @@ const createStyles = (
       height: 60,
     },
     listContent: {
-      paddingBottom: 100,
+      paddingBottom: 108,
     },
     brandMark: {
       width: 30,

@@ -599,7 +599,7 @@ function createStyles(colors: typeof Colors.light) {
     expandedLabel: {
       fontSize: 11,
       fontWeight: "800",
-      color: colors.primary,
+      color: colors.info,
       textTransform: "uppercase",
       letterSpacing: 0.7,
     },

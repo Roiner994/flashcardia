@@ -84,7 +84,7 @@ const createStyles = (colors: typeof Colors.light) =>
       alignSelf: "flex-start",
     },
     toggleText: {
-      color: colors.primary,
+      color: colors.info,
       fontSize: 15,
       fontWeight: "600",
     },

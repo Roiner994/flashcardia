@@ -22,10 +22,10 @@ export const Colors = {
         surfaceMuted: '#EFEEF3',
         primary: '#6D3FE0', // Violeta hondo: blanco encima 6,1:1
         border: '#E3E1EA',
-        error: '#E11D48',
-        success: '#0B7A6A',
+        error: '#C8153F', // sobre su propio tinte 4,7:1
+        success: '#0A7263', // sobre su propio tinte 4,9:1
         info: '#6D3FE0',
-        warning: '#A15C07',
+        warning: '#985606', // sobre su propio tinte 4,8:1
         icon: '#5E5A6B',
         tabIconDefault: '#6B6778',
         tabIconSelected: '#6D3FE0',
@@ -34,7 +34,7 @@ export const Colors = {
         brandViolet,
         brandSun,
         onBrandMint: brandInk,
-        streak: '#A15C07',
+        streak: '#985606',
         white: '#ffffff',
     },
     dark: {
@@ -44,7 +44,7 @@ export const Colors = {
         surface: '#1B1825',
         surfaceBrand: brandInk, // solo momentos de marca (carta del día)
         surfaceMuted: '#2A2633',
-        primary: brandViolet,
+        primary: '#8553F4', // un punto más hondo que el violeta de marca: blanco encima 4,6:1
         border: '#2E2A38',
         error: '#FB7185',
         success: brandMint,
