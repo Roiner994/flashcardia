@@ -108,7 +108,8 @@ const createStyles = (colors: typeof Colors.light) =>
     gap: { gap: 12 },
     segment: { flexDirection: "row", backgroundColor: colors.background, borderRadius: 12, padding: 4, gap: 4 },
     option: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 9 },
-    optionOn: { backgroundColor: colors.surfaceMuted },
+    // surfaceMuted llega con la identidad nueva; mientras no esté, se usa surface.
+    optionOn: { backgroundColor: (colors as { surfaceMuted?: string }).surfaceMuted ?? colors.surface },
     optionText: { color: colors.textSecondary, fontSize: 15 },
     optionTextOn: { color: colors.text, fontWeight: "700" },
     steps: { gap: 6 },
