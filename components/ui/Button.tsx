@@ -191,7 +191,7 @@ const createStyles = (colors: typeof Colors.light) =>
     // Variants
     primaryButton: {
       backgroundColor: colors.primary,
-      shadowColor: colors.primary,
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.2,
       shadowRadius: 8,

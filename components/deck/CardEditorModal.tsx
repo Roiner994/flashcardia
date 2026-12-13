@@ -1,3 +1,4 @@
+import { CardSourceLink } from "@components/deck/CardSourceLink";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
@@ -5,7 +6,6 @@ import { CardDraft } from "@types";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import * as ImagePicker from "expo-image-picker";
-import { LinearGradient } from "expo-linear-gradient";
 import LottieView from "lottie-react-native";
 import * as Speech from "expo-speech";
 import React, { useMemo } from "react";
@@ -126,10 +126,7 @@ export function CardEditorModal({
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <LinearGradient
-            colors={[colors.surface, colors.background]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+          <View
             style={styles.heroCard}
           >
             {draft?.image_url ? (
@@ -223,7 +220,7 @@ export function CardEditorModal({
                 <Text style={styles.audioFallbackText}>{t("cardEditor.ttsFallback")}</Text>
               )}
             </View>
-          </LinearGradient>
+          </View>
 
           <View style={styles.sectionCard}>
             <Text style={styles.sectionLabel}>{t("magic.concept")}</Text>
@@ -237,6 +234,12 @@ export function CardEditorModal({
               editable={!isSaving}
             />
           </View>
+
+          {draft?.source_url ? (
+            <View style={styles.sectionCard}>
+              <CardSourceLink sourceUrl={draft.source_url} />
+            </View>
+          ) : null}
 
           <View style={styles.sectionCard}>
             <Text style={styles.sectionLabel}>{t("magic.meaning")}</Text>
@@ -399,12 +402,13 @@ const createStyles = (colors: typeof Colors.light) =>
       paddingBottom: 140,
     },
     heroCard: {
+      backgroundColor: colors.surface,
       borderRadius: 28,
       padding: 18,
       marginBottom: 14,
       borderWidth: 1,
       borderColor: colors.border,
-      shadowColor: colors.primary,
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.08,
       shadowRadius: 16,

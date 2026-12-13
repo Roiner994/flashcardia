@@ -257,7 +257,7 @@ export default function DeckDetailScreen() {
             accessibilityLabel={t("practice.deckButton")}
           >
             <Ionicons name="mic-outline" size={24} color={colors.primary} />
-            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.pronunciation")}</Text>
+            <Text style={styles.modeButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t("deck.pronunciation")}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.modeButton}
@@ -265,7 +265,7 @@ export default function DeckDetailScreen() {
             accessibilityRole="button"
           >
             <Ionicons name="game-controller-outline" size={24} color={colors.primary} />
-            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.play")}</Text>
+            <Text style={styles.modeButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t("deck.play")}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.modeButton}
@@ -273,7 +273,7 @@ export default function DeckDetailScreen() {
             accessibilityRole="button"
           >
             <Ionicons name="book-outline" size={24} color={colors.primary} />
-            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.read")}</Text>
+            <Text style={styles.modeButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t("deck.read")}</Text>
           </TouchableOpacity>
         </View>
 
@@ -660,7 +660,7 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
     modeButtonText: {
       color: colors.text,
       fontWeight: "600",
-      fontSize: 14,
+      fontSize: 13,
     },
     sectionTitle: {
       fontSize: 17,

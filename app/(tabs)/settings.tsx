@@ -127,7 +127,7 @@ export default function SettingsScreen() {
                 icon="moon-outline"
                 label={t("settings.darkMode")}
                 value={themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}
-                color="#6366f1"
+                color={colors.info}
                 colors={colors}
                 styles={styles}
                 onPress={() => {
@@ -295,7 +295,7 @@ export default function SettingsScreen() {
                 themeMode.charAt(0).toUpperCase() +
                 themeMode.slice(1)
               }
-              color="#6366f1"
+              color={colors.info}
               colors={colors}
               styles={styles}
               onPress={() => {

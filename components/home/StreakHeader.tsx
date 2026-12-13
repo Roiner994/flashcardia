@@ -19,7 +19,7 @@ export const StreakHeader: React.FC<StreakHeaderProps> = ({ streak, shields }) =
       </View>
       
       {shields > 0 && (
-        <View style={[styles.shieldSection, { borderLeftColor: colors.warning + '40' }]}>
+        <View style={[styles.shieldSection, { borderLeftColor: colors.border }]}>
           <Ionicons name="shield-checkmark" size={16} color={colors.info} />
           <Text style={[styles.shieldText, { color: colors.info }]}>{shields}</Text>
         </View>

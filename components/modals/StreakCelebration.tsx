@@ -103,7 +103,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
       paddingVertical: 16,
       borderRadius: 16,
       alignItems: 'center',
-      shadowColor: colors.primary,
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
       shadowRadius: 8,

@@ -28,6 +28,7 @@ export const DataService = {
       image_url: card.image_url ?? null,
       audio_url: card.audio_url ?? null,
       audio_source: card.audio_source ?? 'tts',
+      source_url: card.source_url ?? null,
       status: card.status || 'new',
       next_review_at: card.next_review_at ?? null,
       interval: card.interval ?? 0,
