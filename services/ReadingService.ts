@@ -68,9 +68,30 @@ export function sentenceAt(paragraph: string, offset: number): string {
     const re = /[^.!?\n]+[.!?]*\s*/g;
     for (const match of paragraph.matchAll(re)) {
         const start = match.index ?? 0;
-        if (offset >= start && offset < start + match[0].length) return match[0].trim();
+        if (offset >= start && offset < start + match[0].length) return clipAround(match[0], offset - start);
     }
-    return paragraph.trim();
+    return clipAround(paragraph, offset);
+}
+
+/** Tope del contexto que se manda con una palabra (la API acepta hasta 400 caracteres). */
+const MAX_SENTENCE = 300;
+
+/** Un texto sin puntuación puede ser larguísimo: se queda con las palabras cercanas a la posición. */
+function clipAround(text: string, offset: number): string {
+    const trimmed = text.trim();
+    if (trimmed.length <= MAX_SENTENCE) return trimmed;
+    const half = MAX_SENTENCE / 2;
+    let from = Math.max(0, Math.min(offset - half, text.length - MAX_SENTENCE));
+    let to = Math.min(text.length, from + MAX_SENTENCE);
+    if (from > 0) {
+        const space = text.indexOf(' ', from);
+        if (space !== -1 && space < offset) from = space + 1;
+    }
+    if (to < text.length) {
+        const space = text.lastIndexOf(' ', to);
+        if (space > offset) to = space;
+    }
+    return text.slice(from, to).trim();
 }
 
 export function splitParagraphs(body: string): string[] {

@@ -113,7 +113,10 @@ export default function DeckDetailScreen() {
   }
 
   // Stats
-  const deckTotalCards = allCards.filter((c) => c.deck_id === id).length;
+  const deckCards = allCards.filter((c) => c.deck_id === id);
+  const deckTotalCards = deckCards.length;
+  // Sin pendientes hoy, la lista muestra igual las tarjetas del mazo en vez de «aún no hay tarjetas».
+  const recentCards = currentCards.length > 0 ? currentCards : deckCards;
   const getCount = (status: string) =>
     currentCards.filter((c) => (c.status || "new") === status).length;
   const newCount = getCount("new");
@@ -319,12 +322,12 @@ export default function DeckDetailScreen() {
           </TouchableOpacity>
         </View>
 
-        {currentCards.length === 0 ? (
+        {recentCards.length === 0 ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyText}>{t("deck.noCards")}</Text>
           </View>
         ) : (
-          currentCards.slice(0, 5).map((card) => (
+          recentCards.slice(0, 5).map((card) => (
             <View key={card.id} style={styles.cardItem}>
               <View style={styles.cardInfo}>
                 <Text style={styles.cardFront}>{card.front_word}</Text>

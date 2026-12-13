@@ -126,7 +126,7 @@ export default function SettingsScreen() {
               <SettingItem
                 icon="moon-outline"
                 label={t("settings.darkMode")}
-                value={themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}
+                value={t(`settings.theme${themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}`)}
                 color={colors.info}
                 colors={colors}
                 styles={styles}
@@ -291,10 +291,7 @@ export default function SettingsScreen() {
             <SettingItem
               icon="moon-outline"
               label={t("settings.darkMode")}
-              value={
-                themeMode.charAt(0).toUpperCase() +
-                themeMode.slice(1)
-              }
+              value={t(`settings.theme${themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}`)}
               color={colors.info}
               colors={colors}
               styles={styles}
