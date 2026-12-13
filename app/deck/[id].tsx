@@ -720,7 +720,7 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
       marginBottom: 12,
     },
     seeAll: {
-      color: colors.primary,
+      color: colors.info,
       fontWeight: "600",
     },
     emptyState: {
@@ -929,7 +929,7 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
         marginTop: 16,
         fontSize: 18,
         fontWeight: "600",
-        color: colors.primary,
+        color: colors.info,
     },
     buttonDisabled: {
       opacity: 0.5,

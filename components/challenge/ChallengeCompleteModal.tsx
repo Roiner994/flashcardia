@@ -87,7 +87,7 @@ export const ChallengeCompleteModal: React.FC<ChallengeCompleteModalProps> = ({
         },
         scoreText: {
           fontWeight: "bold",
-          color: colors.primary,
+          color: colors.info,
           fontSize: 20,
         },
         button: {

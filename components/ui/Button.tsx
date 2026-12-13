@@ -236,7 +236,7 @@ const createStyles = (colors: typeof Colors.light) =>
       color: "white",
     },
     secondaryText: {
-      color: colors.primary,
+      color: colors.info,
     },
     outlineText: {
       color: colors.text,

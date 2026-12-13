@@ -287,7 +287,7 @@ const createStyles = (colors: typeof Colors.light) =>
       textAlign: "center",
     },
     toggleHighlight: {
-      color: colors.primary,
+      color: colors.info,
       fontWeight: "700",
     },
     guestButtonText: {

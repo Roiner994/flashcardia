@@ -501,7 +501,7 @@ const createStyles = (colors: typeof Colors.light) =>
       gap: 8,
     },
     audioActionText: {
-      color: colors.primary,
+      color: colors.info,
       fontSize: 12,
       fontWeight: "700",
       textAlign: "center",
@@ -595,7 +595,7 @@ const createStyles = (colors: typeof Colors.light) =>
       gap: 4,
     },
     addExampleText: {
-      color: colors.primary,
+      color: colors.info,
       fontSize: 13,
       fontWeight: "700",
     },

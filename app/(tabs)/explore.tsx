@@ -458,7 +458,7 @@ const createStyles = (colors: typeof Colors.light) =>
       fontWeight: "700",
     },
     segmentTextActive: {
-      color: colors.primary,
+      color: colors.info,
     },
     loader: {
       flex: 1,
@@ -506,7 +506,7 @@ const createStyles = (colors: typeof Colors.light) =>
     cardEyebrow: {
       fontSize: 10,
       fontWeight: "700",
-      color: colors.primary,
+      color: colors.info,
       textTransform: "uppercase",
       letterSpacing: 0.8,
     },
@@ -574,7 +574,7 @@ const createStyles = (colors: typeof Colors.light) =>
       paddingVertical: 10,
     },
     secondaryActionText: {
-      color: colors.primary,
+      color: colors.info,
       fontSize: 14,
       fontWeight: "700",
     },
@@ -662,7 +662,7 @@ const createStyles = (colors: typeof Colors.light) =>
     deckCountText: {
       fontSize: 11,
       fontWeight: "700",
-      color: colors.primary,
+      color: colors.info,
     },
     rankBadge: {
       flexDirection: "row",
