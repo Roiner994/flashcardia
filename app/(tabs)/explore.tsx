@@ -458,7 +458,8 @@ const createStyles = (colors: typeof Colors.light) =>
       fontWeight: "700",
     },
     segmentTextActive: {
-      color: colors.info,
+      // La pastilla activa es blanca en los dos temas: violeta hondo fijo (6,1:1 sobre blanco).
+      color: Colors.light.primary,
     },
     loader: {
       flex: 1,
