@@ -1,0 +1,90 @@
+{
+  "title": "IA y uso",
+  "settingsEntry": "IA y uso",
+  "back": "Volver",
+  "usage": {
+    "title": "Uso de hoy",
+    "kinds": {
+      "define": "Definiciones",
+      "translate": "Traducciones",
+      "capture": "Fotos",
+      "reading": "Lecturas",
+      "pronunciation": "Pronunciación"
+    },
+    "of": "{{used}} de {{limit}}",
+    "exhausted": "Agotado",
+    "resets": "Se renueva cada día.",
+    "loading": "Cargando tu uso…",
+    "offline": "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "unavailable": "El detalle de uso todavía no está disponible.",
+    "noSession": "Inicia sesión para ver tu uso.",
+    "withKey": "Usando tu clave de {{provider}}: lo que pidas no cuenta en tu límite."
+  },
+  "credits": {
+    "label": "Créditos",
+    "note": "Se usan cuando terminas el uso gratis del día. La compra de créditos llega pronto."
+  },
+  "own": {
+    "title": "Usar mi propia IA (gratis)",
+    "intro": "Crea una clave gratis en Groq o Gemini y pégala aquí. Se guarda solo en este dispositivo.",
+    "steps": {
+      "groq": [
+        "Entra a console.groq.com/keys con tu cuenta de Google o correo.",
+        "Toca “Create API Key”, ponle un nombre y créala.",
+        "Copia la clave y pégala abajo."
+      ],
+      "gemini": [
+        "Entra a aistudio.google.com/apikey con tu cuenta de Google.",
+        "Toca “Create API key” (Crear clave de API).",
+        "Copia la clave y pégala abajo."
+      ]
+    },
+    "openSite": "Abrir {{provider}}",
+    "placeholder": "Pega tu clave aquí",
+    "save": "Probar y guardar",
+    "saved": "Clave de {{provider}} guardada en este dispositivo.",
+    "savedUntested": "Guardada sin probar: el servidor todavía no puede revisar claves.",
+    "remove": "Quitar clave",
+    "geminiNote": "Con Gemini, la pronunciación sigue usando el uso gratis del día.",
+    "errors": {
+      "invalid": "{{provider}} no aceptó esta clave. Revisa que la copiaste completa.",
+      "quota": "Esta clave se quedó sin uso por hoy en {{provider}}. Prueba mañana u otra clave.",
+      "other": "{{provider}} no respondió. Inténtalo en unos minutos.",
+      "network": "No pudimos probarla: estás sin conexión.",
+      "empty": "Pega primero tu clave."
+    }
+  },
+  "connector": {
+    "title": "Conectar Claude o ChatGPT",
+    "intro": "Usa tu Claude o ChatGPT para crear mazos desde tu material y practicar con tus palabras. Entras con tu cuenta de Flashcardia.",
+    "address": "Dirección del conector",
+    "copy": "Copiar",
+    "copied": "Copiada",
+    "claudeTitle": "En Claude",
+    "claude": [
+      "Abre claude.ai › Personalizar › Conectores.",
+      "Toca “+ Agregar” › “Agregar conector personalizado” y pega la dirección.",
+      "Toca “Agregar” y entra con tu cuenta de Flashcardia. En el plan gratis puedes tener un conector propio."
+    ],
+    "chatgptTitle": "En ChatGPT",
+    "chatgpt": [
+      "En chatgpt.com (web) abre Plugins.",
+      "Toca “+” › “Add custom MCP server”, ponle “Flashcardia” y pega la dirección.",
+      "Confirma el aviso, crea el plugin y entra con tu cuenta de Flashcardia. Depende de tu plan de ChatGPT."
+    ]
+  },
+  "limit": {
+    "hint": "Para seguir hoy: usa tu propia IA gratis o tus créditos.",
+    "cta": "Ver opciones"
+  },
+  "keyFailed": {
+    "title": "Tu clave de IA no funcionó",
+    "body": "Groq o Gemini rechazó tu clave o se quedó sin uso. Revísala o quítala para volver al uso gratis.",
+    "cta": "Revisar mi clave"
+  },
+  "providers": {
+    "groq": "Groq",
+    "gemini": "Gemini"
+  }
+}

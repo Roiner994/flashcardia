@@ -49,7 +49,7 @@
   "pasteSave": "Save and read",
   "saveError": "We couldn't save the reading. Try again.",
   "errors": {
-    "dailyLimit": { "title": "You reached today's limit", "body": "You already created all the readings allowed per day. You can create more tomorrow; meanwhile, paste a text." },
+    "dailyLimit": { "title": "You reached today's limit", "body": "You've used today's free readings. Keep going with your own AI, or paste a text." },
     "network": { "title": "No connection", "body": "We couldn't connect. Check your internet and try again." },
     "notLoggedIn": { "title": "Your session ended", "body": "Sign in again to continue." },
     "unknown": { "title": "Something went wrong", "body": "We couldn't create the reading. Try again." }
@@ -86,7 +86,7 @@
     "retry": "Try again",
     "goLogin": "Sign in",
     "errors": {
-      "dailyLimit": { "title": "You reached today's limit", "body": "You already looked up many words today. Come back tomorrow." },
+      "dailyLimit": { "title": "You reached today's limit", "body": "You've used today's free word lookups." },
       "network": { "title": "No connection", "body": "We couldn't look up the word. Check your internet." },
       "notLoggedIn": { "title": "Sign in to look up words", "body": "The dictionary needs you to be signed in." },
       "unknown": { "title": "Something went wrong", "body": "We couldn't look up this word. Try again." }

@@ -62,6 +62,14 @@
         "projectId": "8687758c-68bd-4841-8a0f-6b14f03c4df1"
       }
     },
-    "owner": "flashcardia"
+    "owner": "flashcardia",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/8687758c-68bd-4841-8a0f-6b14f03c4df1",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

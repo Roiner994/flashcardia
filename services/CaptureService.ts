@@ -32,7 +32,7 @@ export const CaptureService = {
         }
         form.append('known_words', JSON.stringify(knownWords));
 
-        const data = await apiFetch<Partial<PhotoAnalysis>>('/api/capture/photo', { body: form });
+        const data = await apiFetch<Partial<PhotoAnalysis>>('/api/capture/photo', { body: form, ai: true });
         const candidates = Array.isArray(data.candidates)
             ? data.candidates.filter((c): c is CaptureCandidate => !!c && typeof c.word === 'string' && c.word.trim() !== '')
             : [];

@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const MAX_PARALLEL = 4;
 
 export type CaptureStage = 'idle' | 'analyzing' | 'result' | 'adding' | 'done' | 'error';
-export type CaptureErrorCode = 'no_text' | 'too_large' | 'network' | 'daily_limit' | 'not_logged_in' | 'unknown';
+export type CaptureErrorCode = 'no_text' | 'too_large' | 'network' | 'daily_limit' | 'user_key_failed' | 'not_logged_in' | 'unknown';
 
 export interface Suggestion {
     word: string;
@@ -31,6 +31,7 @@ const toErrorCode = (e: unknown): CaptureErrorCode => {
         case 'too_large':
         case 'network':
         case 'daily_limit':
+        case 'user_key_failed':
         case 'not_logged_in':
             return code;
         default:

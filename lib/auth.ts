@@ -8,7 +8,7 @@ export type AppSession = {
   user: { id: string; email: string; user_metadata: { full_name?: string | null; avatar_url?: string | null } };
 };
 
-const secureStorage = {
+export const secureStorage = {
   getItem: async (key: string): Promise<string | null> => {
     if (Platform.OS === 'web') return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
     return SecureStore.getItemAsync(key);

@@ -1,3 +1,4 @@
+import { aiKeyHeaders } from '@lib/aiKey';
 import { getSession } from '@lib/auth';
 import { apiFetch } from './ApiClient';
 import { Platform } from 'react-native';
@@ -18,6 +19,7 @@ export type PronunciationErrorCode =
     | 'not_logged_in'
     | 'no_speech'
     | 'daily_limit'
+    | 'user_key_failed'
     | 'too_long'
     | 'network'
     | 'unknown';
@@ -67,7 +69,7 @@ export const PronunciationService = {
         try {
             response = await fetch(PRONUNCIATION_API_URL, {
                 method: 'POST',
-                headers: { Authorization: `Bearer ${session.access_token}` },
+                headers: { Authorization: `Bearer ${session.access_token}`, ...aiKeyHeaders('pronunciation') },
                 body: form,
             });
         } catch {
@@ -82,6 +84,7 @@ export const PronunciationService = {
                 // body not JSON
             }
             if (response.status === 401) throw new PronunciationError('not_logged_in');
+            if (response.status === 424) throw new PronunciationError('user_key_failed');
             if (response.status === 429) throw new PronunciationError('daily_limit');
             if (response.status === 422 || apiError === 'no_speech') throw new PronunciationError('no_speech');
             if (response.status === 413 || apiError === 'too_long' || apiError === 'too_large') {

@@ -164,6 +164,10 @@ export default function ReaderScreen() {
               onAdd={r.addToDeck}
               onRetry={r.retryLookup}
               onLogin={goLogin}
+              onOpenAi={() => {
+                r.closeSheet();
+                router.push("/ai-usage" as never);
+              }}
               onClose={r.closeSheet}
             />
           ) : (

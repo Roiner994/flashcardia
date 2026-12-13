@@ -1,3 +1,4 @@
+import { clearAiKey } from '@lib/aiKey';
 import { changePassword, onAuthChange, refreshSession, restoreSession, signOut } from '@lib/auth';
 import { apiFetch } from '@services/ApiClient';
 import { MigrationService } from '@services/MigrationService';
@@ -21,7 +22,10 @@ export const createAuthSlice: StateCreator<StoreState, [], [], AuthSlice> = (set
             get().loadDecks();
         }
     }),
-    signOut,
+    signOut: async () => {
+        await clearAiKey();
+        await signOut();
+    },
     updateProfile: async (updates) => {
         await apiFetch('/api/data/profile', { method: 'PATCH', body: updates });
         await refreshSession();

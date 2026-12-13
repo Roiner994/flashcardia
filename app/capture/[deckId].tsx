@@ -16,6 +16,7 @@ const ERROR_KEYS: Record<CaptureErrorCode, string> = {
   too_large: "tooLarge",
   network: "network",
   daily_limit: "dailyLimit",
+  user_key_failed: "unknown",
   not_logged_in: "notLoggedIn",
   unknown: "unknown",
 };
@@ -96,7 +97,13 @@ export default function CaptureScreen() {
       } else if (s.errorCode === "network" && s.photo) {
         actions.push({ label: t("capture.retry"), icon: "refresh", onPress: s.retrySame });
       }
-      if (s.errorCode !== "daily_limit" && s.errorCode !== "not_logged_in") {
+      if (s.errorCode === "daily_limit" || s.errorCode === "user_key_failed") {
+        actions.push({
+          label: t(s.errorCode === "daily_limit" ? "ai.limit.cta" : "ai.keyFailed.cta"),
+          onPress: () => router.push("/ai-usage" as never),
+        });
+      }
+      if (s.errorCode !== "daily_limit" && s.errorCode !== "not_logged_in" && s.errorCode !== "user_key_failed") {
         actions.push({
           label: t("capture.chooseAnother"),
           icon: "image-outline",
@@ -107,7 +114,15 @@ export default function CaptureScreen() {
       actions.push({ label: t("capture.back"), onPress: goBack, outline: true });
       return (
         <View accessibilityLiveRegion="assertive">
-          {renderMessage(t(`capture.errors.${key}.title`), t(`capture.errors.${key}.body`), actions)}
+          {s.errorCode === "user_key_failed"
+            ? renderMessage(t("ai.keyFailed.title"), t("ai.keyFailed.body"), actions)
+            : renderMessage(
+                t(`capture.errors.${key}.title`),
+                s.errorCode === "daily_limit"
+                  ? `${t(`capture.errors.${key}.body`)}\n${t("ai.limit.hint")}`
+                  : t(`capture.errors.${key}.body`),
+                actions
+              )}
         </View>
       );
     }

@@ -1,0 +1,8 @@
+# Web de Flashcardia en Cloudflare (solo archivos estáticos).
+# Publicar: EXPO_PUBLIC_FLASHCARD_API_URL=https://flashcardia-api.roiner123.workers.dev npx expo export -p web && npx wrangler deploy
+name = "flashcardia"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"

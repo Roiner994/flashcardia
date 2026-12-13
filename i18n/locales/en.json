@@ -378,7 +378,7 @@
       },
       "dailyLimit": {
         "title": "Daily limit reached",
-        "body": "You've reached today's attempt limit. Come back tomorrow to keep practicing."
+        "body": "You've used today's free attempts."
       },
       "tooLong": {
         "title": "Recording too long",

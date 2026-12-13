@@ -1,0 +1,90 @@
+{
+  "title": "AI & usage",
+  "settingsEntry": "AI & usage",
+  "back": "Back",
+  "usage": {
+    "title": "Today's usage",
+    "kinds": {
+      "define": "Definitions",
+      "translate": "Translations",
+      "capture": "Photos",
+      "reading": "Readings",
+      "pronunciation": "Pronunciation"
+    },
+    "of": "{{used}} of {{limit}}",
+    "exhausted": "Used up",
+    "resets": "Resets every day.",
+    "loading": "Loading your usage…",
+    "offline": "You're offline. Check your connection and try again.",
+    "retry": "Try again",
+    "unavailable": "Usage details aren't available yet.",
+    "noSession": "Sign in to see your usage.",
+    "withKey": "Using your {{provider}} key: your requests don't count toward the limit."
+  },
+  "credits": {
+    "label": "Credits",
+    "note": "Used once you finish today's free usage. Buying credits is coming soon."
+  },
+  "own": {
+    "title": "Use my own AI (free)",
+    "intro": "Create a free key on Groq or Gemini and paste it here. It's stored only on this device.",
+    "steps": {
+      "groq": [
+        "Go to console.groq.com/keys and sign in with Google or email.",
+        "Tap “Create API Key”, name it and create it.",
+        "Copy the key and paste it below."
+      ],
+      "gemini": [
+        "Go to aistudio.google.com/apikey with your Google account.",
+        "Tap “Create API key”.",
+        "Copy the key and paste it below."
+      ]
+    },
+    "openSite": "Open {{provider}}",
+    "placeholder": "Paste your key here",
+    "save": "Test and save",
+    "saved": "{{provider}} key saved on this device.",
+    "savedUntested": "Saved without testing: the server can't check keys yet.",
+    "remove": "Remove key",
+    "geminiNote": "With Gemini, pronunciation still uses your free daily usage.",
+    "errors": {
+      "invalid": "{{provider}} didn't accept this key. Make sure you copied all of it.",
+      "quota": "This key ran out of usage on {{provider}} for today. Try tomorrow or use another key.",
+      "other": "{{provider}} didn't respond. Try again in a few minutes.",
+      "network": "We couldn't test it: you're offline.",
+      "empty": "Paste your key first."
+    }
+  },
+  "connector": {
+    "title": "Connect Claude or ChatGPT",
+    "intro": "Use your Claude or ChatGPT to build decks from your own material and practice your words. You sign in with your Flashcardia account.",
+    "address": "Connector address",
+    "copy": "Copy",
+    "copied": "Copied",
+    "claudeTitle": "In Claude",
+    "claude": [
+      "Open claude.ai › Customize › Connectors.",
+      "Tap “+ Add” › “Add custom connector” and paste the address.",
+      "Tap “Add” and sign in with your Flashcardia account. The free plan allows one custom connector."
+    ],
+    "chatgptTitle": "In ChatGPT",
+    "chatgpt": [
+      "On chatgpt.com (web) open Plugins.",
+      "Tap “+” › “Add custom MCP server”, name it “Flashcardia” and paste the address.",
+      "Accept the notice, create the plugin and sign in with your Flashcardia account. Availability depends on your ChatGPT plan."
+    ]
+  },
+  "limit": {
+    "hint": "To keep going today: use your own free AI or your credits.",
+    "cta": "See options"
+  },
+  "keyFailed": {
+    "title": "Your AI key didn't work",
+    "body": "Groq or Gemini rejected your key or it ran out. Check it or remove it to go back to free usage.",
+    "cta": "Check my key"
+  },
+  "providers": {
+    "groq": "Groq",
+    "gemini": "Gemini"
+  }
+}

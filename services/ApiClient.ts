@@ -1,3 +1,4 @@
+import { aiKeyHeaders } from '@lib/aiKey';
 import { getSession } from '@lib/auth';
 
 /** Códigos de error que las pantallas saben explicar. */
@@ -10,6 +11,7 @@ export type ApiErrorCode =
     | 'bad_request'
     | 'duplicate'
     | 'not_found'
+    | 'user_key_failed'
     | 'unknown';
 
 export class ApiError extends Error {
@@ -29,6 +31,7 @@ export class ApiError extends Error {
 const API_URL = process.env.EXPO_PUBLIC_FLASHCARD_API_URL;
 
 const codeFor = (status: number, apiError: string): ApiErrorCode => {
+    if (status === 424) return 'user_key_failed';
     if (status === 401) return 'not_logged_in';
     if (status === 429) return 'daily_limit';
     if (status === 413) return 'too_large';
@@ -46,12 +49,13 @@ const codeFor = (status: number, apiError: string): ApiErrorCode => {
  */
 export async function apiFetch<T>(
     path: string,
-    options: { method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'; body?: Record<string, unknown> | FormData | ArrayBuffer; headers?: Record<string, string> } = {},
+    options: { method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'; body?: Record<string, unknown> | FormData | ArrayBuffer; headers?: Record<string, string>; ai?: boolean } = {},
 ): Promise<T> {
     const session = await getSession();
     if (!session?.access_token) throw new ApiError('not_logged_in', 401);
 
     const headers: Record<string, string> = { ...options.headers, Authorization: `Bearer ${session.access_token}` };
+    if (options.ai) Object.assign(headers, aiKeyHeaders());
     let body: BodyInit | undefined;
     if (options.body instanceof FormData || options.body instanceof ArrayBuffer) {
         body = options.body;

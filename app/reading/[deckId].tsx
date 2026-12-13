@@ -1,3 +1,4 @@
+import { LimitReachedActions } from "@components/ai/LimitReachedActions";
 import { NewReadingPanel } from "@components/reading/NewReadingPanel";
 import { PasteTextPanel } from "@components/reading/PasteTextPanel";
 import { ReadingListItem } from "@components/reading/ReadingListItem";
@@ -14,6 +15,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const ERROR_KEYS: Record<CreateErrorCode, string> = {
   daily_limit: "dailyLimit",
+  user_key_failed: "unknown",
   network: "network",
   not_logged_in: "notLoggedIn",
   unknown: "unknown",
@@ -78,9 +80,10 @@ export default function ReadingListScreen() {
       );
     }
     if (s.phase === "error") {
+      const keyFailed = s.errorCode === "user_key_failed";
       const key = s.errorCode ? ERROR_KEYS[s.errorCode] : null;
-      const title = key ? t(`reading.errors.${key}.title`) : t("reading.errors.unknown.title");
-      const body = key ? t(`reading.errors.${key}.body`) : t("reading.saveError");
+      const title = keyFailed ? t("ai.keyFailed.title") : key ? t(`reading.errors.${key}.title`) : t("reading.errors.unknown.title");
+      const body = keyFailed ? t("ai.keyFailed.body") : key ? t(`reading.errors.${key}.body`) : t("reading.saveError");
       return (
         <View style={styles.errorBox} accessibilityLiveRegion="assertive">
           <View style={styles.errorHeader}>
@@ -90,9 +93,13 @@ export default function ReadingListScreen() {
           <Text style={styles.errorBody}>{body}</Text>
           {s.errorCode === "not_logged_in" ? (
             <Button title={t("reading.goLogin")} style={styles.flat} onPress={goLogin} />
+          ) : keyFailed ? (
+            <LimitReachedActions kind="key" />
           ) : s.errorCode !== "daily_limit" ? (
             <Button title={t("reading.retry")} icon="refresh" style={styles.flat} onPress={s.retryCreate} />
-          ) : null}
+          ) : (
+            <LimitReachedActions kind="limit" />
+          )}
         </View>
       );
     }

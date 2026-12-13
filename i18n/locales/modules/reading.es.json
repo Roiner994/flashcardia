@@ -49,7 +49,7 @@
   "pasteSave": "Guardar y leer",
   "saveError": "No pudimos guardar la lectura. Inténtalo de nuevo.",
   "errors": {
-    "dailyLimit": { "title": "Llegaste al límite de hoy", "body": "Ya creaste las lecturas que se pueden hacer por día. Mañana puedes crear más; mientras tanto, pega un texto." },
+    "dailyLimit": { "title": "Llegaste al límite de hoy", "body": "Ya creaste las lecturas gratis de hoy. Puedes seguir con tu propia IA o pegar un texto." },
     "network": { "title": "Sin conexión", "body": "No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo." },
     "notLoggedIn": { "title": "Tu sesión terminó", "body": "Inicia sesión otra vez para continuar." },
     "unknown": { "title": "Algo salió mal", "body": "No pudimos crear la lectura. Inténtalo de nuevo." }
@@ -86,7 +86,7 @@
     "retry": "Reintentar",
     "goLogin": "Iniciar sesión",
     "errors": {
-      "dailyLimit": { "title": "Llegaste al límite de hoy", "body": "Ya buscaste muchas palabras hoy. Vuelve mañana." },
+      "dailyLimit": { "title": "Llegaste al límite de hoy", "body": "Ya buscaste las palabras gratis de hoy." },
       "network": { "title": "Sin conexión", "body": "No pudimos buscar la palabra. Revisa tu internet." },
       "notLoggedIn": { "title": "Entra para buscar palabras", "body": "El diccionario necesita tu sesión iniciada." },
       "unknown": { "title": "Algo salió mal", "body": "No pudimos buscar esta palabra. Inténtalo de nuevo." }

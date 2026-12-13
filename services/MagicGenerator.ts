@@ -1,4 +1,6 @@
 
+import { aiKeyHeaders } from '@lib/aiKey';
+
 export interface MagicCardResult {
   definition: string;
   spanish_meaning: string;
@@ -17,6 +19,7 @@ export const MagicGenerator = {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...aiKeyHeaders(),
         },
         body: JSON.stringify({ word }),
       });

@@ -272,6 +272,20 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t("ai.title")}</Text>
+          <View style={styles.card}>
+            <SettingItem
+              icon="sparkles-outline"
+              label={t("ai.settingsEntry")}
+              color={colors.primary}
+              colors={colors}
+              styles={styles}
+              onPress={() => router.push("/ai-usage" as never)}
+            />
+          </View>
+        </View>
+
+        <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t("settings.preferences")}</Text>
           <View style={styles.card}>
             <SettingItem
