@@ -151,7 +151,7 @@ function getStyles(colors: typeof Colors.light) {
       alignItems: "center",
       justifyContent: "center",
       marginBottom: 10,
-      shadowColor: colors.primary,
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
       shadowRadius: 8,

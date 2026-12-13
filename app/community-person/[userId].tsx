@@ -2,7 +2,6 @@ import { Button } from "@components/ui/Button";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
-import { LinearGradient } from "expo-linear-gradient";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SocialService } from "@services/SocialService";
 import { useStore } from "@store/useStore";
@@ -42,14 +41,11 @@ function PersonDeckCard({
     <View style={styles.cardShell}>
       <View style={styles.card}>
         <View style={styles.cardTopRow}>
-          <LinearGradient
-            colors={[colors.primary, "#a78bfa"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+          <View
             style={styles.deckIcon}
           >
             <Ionicons name="language" size={16} color={colors.white} />
-          </LinearGradient>
+          </View>
 
           <View style={styles.cardTitleWrap}>
             <Text style={styles.cardTitle}>{deck.title}</Text>
@@ -230,10 +226,7 @@ export default function CommunityPersonScreen() {
     <View style={styles.container}>
       <Stack.Screen options={{ headerShown: false }} />
 
-      <LinearGradient
-        colors={[colors.primary, "#7c3aed"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      <View
         style={styles.heroGradient}
       >
         <SafeAreaView edges={["top"]} style={styles.safeArea}>
@@ -285,7 +278,7 @@ export default function CommunityPersonScreen() {
             </View>
           )}
         </SafeAreaView>
-      </LinearGradient>
+      </View>
 
       <View style={styles.contentContainer}>
         {loading ? (
@@ -347,14 +340,10 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.background,
     },
     heroGradient: {
+      backgroundColor: colors.surfaceBrand,
       paddingBottom: 20,
       borderBottomLeftRadius: 30,
       borderBottomRightRadius: 30,
-      shadowColor: "#7c3aed",
-      shadowOffset: { width: 0, height: 12 },
-      shadowOpacity: 0.18,
-      shadowRadius: 24,
-      elevation: 8,
     },
     safeArea: {
       paddingHorizontal: 20,
@@ -510,7 +499,7 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     cardShell: {
       borderRadius: 20,
-      shadowColor: "#0f172a",
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.06,
       shadowRadius: 16,
@@ -529,6 +518,7 @@ const createStyles = (colors: typeof Colors.light) =>
       marginBottom: 12,
     },
     deckIcon: {
+      backgroundColor: colors.primary,
       width: 40,
       height: 40,
       borderRadius: 12,

@@ -7,7 +7,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { Deck } from "@store/types";
 import { useStore } from "@store/useStore";
-import { LinearGradient } from "expo-linear-gradient";
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -34,10 +33,7 @@ export default function ChallengeScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={[colors.primary, "#8b5cf6"]} // Deep Purple to Violet
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      <View
         style={styles.heroGradient}
       >
         <SafeAreaView edges={["top"]} style={styles.safeArea}>
@@ -47,7 +43,7 @@ export default function ChallengeScreen() {
 
           <View style={styles.heroContent}>
             <View style={styles.heroIconCircle}>
-              <Ionicons name="trophy" size={32} color="#8b5cf6" />
+              <Ionicons name="trophy" size={32} color={colors.brandViolet} />
             </View>
             <View style={styles.heroTextContainer}>
               <Text style={styles.heroTitle}>{t("challenge.heroTitle")}</Text>
@@ -57,7 +53,7 @@ export default function ChallengeScreen() {
             </View>
           </View>
         </SafeAreaView>
-      </LinearGradient>
+      </View>
 
       <View style={styles.contentContainer}>
         <FlatList
@@ -100,14 +96,10 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.background,
     },
     heroGradient: {
+      backgroundColor: colors.surfaceBrand,
       paddingBottom: 40,
       borderBottomLeftRadius: 32,
       borderBottomRightRadius: 32,
-      elevation: 8,
-      shadowColor: "#8b5cf6",
-      shadowOffset: { width: 0, height: 10 },
-      shadowOpacity: 0.3,
-      shadowRadius: 20,
     },
     safeArea: {
       ...CENTERED_COLUMN,
@@ -140,7 +132,7 @@ const createStyles = (colors: typeof Colors.light) =>
       alignItems: "center",
       justifyContent: "center",
       marginRight: 16,
-      shadowColor: "black",
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.1,
       shadowRadius: 8,

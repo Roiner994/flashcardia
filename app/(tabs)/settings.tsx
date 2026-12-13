@@ -126,8 +126,8 @@ export default function SettingsScreen() {
               <SettingItem
                 icon="moon-outline"
                 label={t("settings.darkMode")}
-                value={themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}
-                color="#6366f1"
+                value={t(`settings.theme${themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}`)}
+                color={colors.info}
                 colors={colors}
                 styles={styles}
                 onPress={() => {
@@ -163,7 +163,7 @@ export default function SettingsScreen() {
                 color={colors.textSecondary}
                 colors={colors}
                 styles={styles}
-                onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=MagicDeck%20Support')}
+                onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=Flashcardia%20Support')}
               />
               <View style={styles.divider} />
               <SettingItem
@@ -291,11 +291,8 @@ export default function SettingsScreen() {
             <SettingItem
               icon="moon-outline"
               label={t("settings.darkMode")}
-              value={
-                themeMode.charAt(0).toUpperCase() +
-                themeMode.slice(1)
-              }
-              color="#6366f1"
+              value={t(`settings.theme${themeMode.charAt(0).toUpperCase() + themeMode.slice(1)}`)}
+              color={colors.info}
               colors={colors}
               styles={styles}
               onPress={() => {
@@ -353,7 +350,7 @@ export default function SettingsScreen() {
               color={colors.textSecondary}
               colors={colors}
               styles={styles}
-              onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=MagicDeck%20Support')}
+              onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=Flashcardia%20Support')}
             />
             <View style={styles.divider} />
             <SettingItem

@@ -2,6 +2,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { Card } from "@types";
+import { CardSourceLink } from "@components/deck/CardSourceLink";
 import { Image } from "expo-image";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -156,6 +157,7 @@ export const ReviewCard = ({
                 </View>
 
                 <View style={styles.divider} />
+                <CardSourceLink sourceUrl={card.source_url} />
                 {card.examples && card.examples.length > 0 && (
                   <View style={styles.exampleContainer}>
                     {card.examples.slice(0, 3).map((example, index) => (
@@ -367,7 +369,7 @@ const createStyles = (colors: typeof Colors.light) =>
     meaningLabel: {
         fontSize: 11,
         fontWeight: "700",
-        color: colors.primary,
+        color: colors.info,
         textTransform: "uppercase",
         letterSpacing: 1,
     },

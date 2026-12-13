@@ -113,7 +113,10 @@ export default function DeckDetailScreen() {
   }
 
   // Stats
-  const deckTotalCards = allCards.filter((c) => c.deck_id === id).length;
+  const deckCards = allCards.filter((c) => c.deck_id === id);
+  const deckTotalCards = deckCards.length;
+  // Sin pendientes hoy, la lista muestra igual las tarjetas del mazo en vez de «aún no hay tarjetas».
+  const recentCards = currentCards.length > 0 ? currentCards : deckCards;
   const getCount = (status: string) =>
     currentCards.filter((c) => (c.status || "new") === status).length;
   const newCount = getCount("new");
@@ -257,7 +260,7 @@ export default function DeckDetailScreen() {
             accessibilityLabel={t("practice.deckButton")}
           >
             <Ionicons name="mic-outline" size={24} color={colors.primary} />
-            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.pronunciation")}</Text>
+            <Text style={styles.modeButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t("deck.pronunciation")}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.modeButton}
@@ -265,7 +268,7 @@ export default function DeckDetailScreen() {
             accessibilityRole="button"
           >
             <Ionicons name="game-controller-outline" size={24} color={colors.primary} />
-            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.play")}</Text>
+            <Text style={styles.modeButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t("deck.play")}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.modeButton}
@@ -273,7 +276,7 @@ export default function DeckDetailScreen() {
             accessibilityRole="button"
           >
             <Ionicons name="book-outline" size={24} color={colors.primary} />
-            <Text style={styles.modeButtonText} numberOfLines={1}>{t("deck.read")}</Text>
+            <Text style={styles.modeButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t("deck.read")}</Text>
           </TouchableOpacity>
         </View>
 
@@ -319,12 +322,12 @@ export default function DeckDetailScreen() {
           </TouchableOpacity>
         </View>
 
-        {currentCards.length === 0 ? (
+        {recentCards.length === 0 ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyText}>{t("deck.noCards")}</Text>
           </View>
         ) : (
-          currentCards.slice(0, 5).map((card) => (
+          recentCards.slice(0, 5).map((card) => (
             <View key={card.id} style={styles.cardItem}>
               <View style={styles.cardInfo}>
                 <Text style={styles.cardFront}>{card.front_word}</Text>
@@ -660,7 +663,7 @@ function getStyles(colors: typeof Colors.light, insets: { bottom: number }) {
     modeButtonText: {
       color: colors.text,
       fontWeight: "600",
-      fontSize: 14,
+      fontSize: 13,
     },
     sectionTitle: {
       fontSize: 17,

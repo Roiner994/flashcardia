@@ -19,7 +19,7 @@
     "android": {
       "package": "com.roiner.flashcardia",
       "adaptiveIcon": {
-        "backgroundColor": "#290F58",
+        "backgroundColor": "#24104F",
         "foregroundImage": "./assets/images/android-icon-foreground-padded.png"
       },
       "predictiveBackGestureEnabled": false,
@@ -42,9 +42,9 @@
         {
           "image": "./assets/images/only-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#290F58",
+          "backgroundColor": "#24104F",
           "dark": {
-            "backgroundColor": "#290F58"
+            "backgroundColor": "#24104F"
           }
         }
       ],

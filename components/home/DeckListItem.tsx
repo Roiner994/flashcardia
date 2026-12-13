@@ -33,9 +33,9 @@ export const DeckListItem = React.memo(function DeckListItem({
     colors.success + "20",
     colors.warning + "20",
     colors.info + "20",
-    "#9333ea20",
+    colors.primary + "20",
   ];
-  const iconColors = [colors.success, colors.warning, colors.info, "#9333ea"];
+  const iconColors = [colors.success, colors.warning, colors.info, colors.primary];
 
   const colorIndex = index % iconBgColors.length;
 
@@ -138,7 +138,7 @@ const createStyles = (colors: typeof Colors.light) =>
       fontSize: 12,
     },
     badgeTextRed: {
-      color: "#b45309",
+      color: colors.streak,
       fontWeight: "bold",
       fontSize: 12,
     },

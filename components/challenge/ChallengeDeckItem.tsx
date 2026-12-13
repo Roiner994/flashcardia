@@ -2,7 +2,6 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { Deck } from "@store/types";
-import { LinearGradient } from "expo-linear-gradient";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -29,8 +28,7 @@ export const ChallengeDeckItem = React.memo(({ deck, onPress }: ChallengeDeckIte
       onPress={() => onPress(deck)}
       activeOpacity={0.7}
     >
-      <LinearGradient
-        colors={[colors.surface, colors.surface]}
+      <View
         style={styles.deckCardGradient}
       >
         <View style={styles.deckIcon}>
@@ -47,7 +45,7 @@ export const ChallengeDeckItem = React.memo(({ deck, onPress }: ChallengeDeckIte
             color={colors.textSecondary}
           />
         </View>
-      </LinearGradient>
+      </View>
     </TouchableOpacity>
   );
 });

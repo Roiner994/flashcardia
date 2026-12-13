@@ -32,6 +32,7 @@ export interface Card {
   image_url: string | null;
   audio_url: string | null;
   audio_source: 'tts' | 'recorded';
+  source_url?: string | null; // enlace al momento del video (extensión)
   status: 'new' | 'learning' | 'review' | 'mastered';
   next_review_at: string | null;
   interval: number; // in days
@@ -48,6 +49,7 @@ export interface CardDraft {
   image_url: string | null;
   audio_url: string | null;
   audio_source: 'tts' | 'recorded';
+  source_url?: string | null;
 }
 
 export interface Profile {
