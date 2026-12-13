@@ -30,10 +30,10 @@
     "changePassword": "Cambiar Contraseña",
     "support": "Soporte",
     "helpCenter": "Centro de Ayuda",
-    "rateApp": "Valorar MagicDeck",
+    "rateApp": "Valorar Flashcardia",
     "signOut": "Cerrar Sesión",
     "version": "versión",
-    "madeWith": "Hecho con ✨ por MagicDeck AI",
+    "madeWith": "Hecho con ✨ por Flashcardia",
     "premiumMember": "Miembro Premium"
   },
   "editProfile": {
@@ -214,7 +214,7 @@
   },
   "auth": {
     "welcomeBack": "Bienvenido de Nuevo",
-    "join": "Únete a MagicDeck",
+    "join": "Únete a Flashcardia",
     "signInSubtitle": "Inicia sesión para sincronizar tus mazos.",
     "signUpSubtitle": "Crea una cuenta para comenzar tu viaje.",
     "continueGoogle": "Continuar con Google",

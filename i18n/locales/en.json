@@ -30,10 +30,10 @@
     "changePassword": "Change Password",
     "support": "Support",
     "helpCenter": "Help Center",
-    "rateApp": "Rate MagicDeck",
+    "rateApp": "Rate Flashcardia",
     "signOut": "Sign Out",
     "version": "version",
-    "madeWith": "Made with ✨ by MagicDeck AI",
+    "madeWith": "Made with ✨ by Flashcardia",
     "premiumMember": "Premium Member"
   },
   "editProfile": {
@@ -214,7 +214,7 @@
   },
   "auth": {
     "welcomeBack": "Welcome Back",
-    "join": "Join MagicDeck",
+    "join": "Join Flashcardia",
     "signInSubtitle": "Sign in to sync your decks across devices.",
     "signUpSubtitle": "Create an account to start your learning journey.",
     "continueGoogle": "Continue with Google",

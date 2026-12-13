@@ -163,7 +163,7 @@ export default function SettingsScreen() {
                 color={colors.textSecondary}
                 colors={colors}
                 styles={styles}
-                onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=MagicDeck%20Support')}
+                onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=Flashcardia%20Support')}
               />
               <View style={styles.divider} />
               <SettingItem
@@ -350,7 +350,7 @@ export default function SettingsScreen() {
               color={colors.textSecondary}
               colors={colors}
               styles={styles}
-              onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=MagicDeck%20Support')}
+              onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=Flashcardia%20Support')}
             />
             <View style={styles.divider} />
             <SettingItem
