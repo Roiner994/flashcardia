@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useMemo, useRef } from "react";
 import { View } from "react-native";
-import { WebView, WebViewMessageEvent } from "react-native-webview";
+import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import type { YouTubePlayerHandle, YouTubePlayerProps } from "./youtubePlayerTypes";
 
 const html = (videoId: string) => `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#p{margin:0;height:100%;background:#000}</style></head><body><div id="p"></div>
@@ -16,7 +16,7 @@ function onYouTubeIframeAPIReady(){
 
 /** Nativo: el reproductor de YouTube dentro de una WebView (misma API de iframe que en la web). */
 export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError }, ref) {
-  const web = useRef<WebView>(null);
+  const web = useRef<React.ComponentRef<typeof WebView>>(null);
   const source = useMemo(() => ({ html: html(videoId), baseUrl: "https://www.youtube.com" }), [videoId]);
 
   const run = (code: string) => web.current?.injectJavaScript(`${code};true;`);

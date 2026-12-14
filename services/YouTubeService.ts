@@ -1,4 +1,6 @@
+import { Platform } from 'react-native';
 import type { Cue } from '@lib/captions';
+import { DeviceCaptionsFailure, fetchCaptionsOnDevice } from '@lib/youtubeDevice';
 import { ApiError, apiFetch } from './ApiClient';
 
 export type YouTubeErrorCode = 'no_captions' | 'no_english' | 'unavailable' | 'fetch_failed' | 'network' | 'not_logged_in';
@@ -21,8 +23,16 @@ export interface VideoCaptions {
 const KNOWN: YouTubeErrorCode[] = ['no_captions', 'no_english', 'unavailable', 'fetch_failed'];
 
 export const YouTubeService = {
-    /** Subtítulos en inglés del video, leídos por la API (el navegador no puede: CORS y token del reproductor). */
+    /** Subtítulos en inglés del video, leídos desde el aparato (nativo) o por la API (la web no puede: CORS). */
     async getCaptions(videoId: string): Promise<VideoCaptions> {
+        // En el teléfono se piden directo a YouTube (desde Cloudflare casi siempre los rechaza); si falla, cae a la API.
+        if (Platform.OS !== 'web') {
+            try {
+                return await fetchCaptionsOnDevice(videoId);
+            } catch (e) {
+                if (e instanceof DeviceCaptionsFailure && e.code === 'unavailable') throw new YouTubeError('unavailable');
+            }
+        }
         try {
             const data = await apiFetch<VideoCaptions>(`/api/youtube/captions?v=${encodeURIComponent(videoId)}`);
             if (!Array.isArray(data?.cues) || data.cues.length === 0) throw new YouTubeError('no_english');
