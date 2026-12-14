@@ -35,6 +35,8 @@ interface Props {
   onRetry: () => void;
   onLogin: () => void;
   onClose: () => void;
+  /** Phrasal verb o modismo de la frase donde apareció la palabra (acompañante y YouTube). */
+  phrase?: { text: string; state: AddState; onAdd: () => void } | null;
 }
 
 export function WordSheet({
@@ -54,6 +56,7 @@ export function WordSheet({
   onLogin,
   onOpenAi,
   onClose,
+  phrase,
 }: Props) {
   const { t } = useTranslation();
   const colors = useTheme();
@@ -168,6 +171,27 @@ export function WordSheet({
           </View>
         ) : null}
         {renderAdd()}
+        {phrase ? (
+          <View style={styles.block}>
+            <Text style={styles.label}>{t("watch.phraseOffer", { phrase: phrase.text })}</Text>
+            {phrase.state === "added" ? (
+              <View style={styles.statusRow} accessibilityLiveRegion="polite">
+                <Ionicons name="checkmark-circle" size={22} color={colors.success} />
+                <Text style={styles.statusText}>{t("watch.phraseSaved")}</Text>
+              </View>
+            ) : (
+              <Button
+                title={phrase.state === "adding" ? t("reading.sheet.adding") : t("watch.savePhrase", { phrase: phrase.text })}
+                icon="chatbubble-ellipses-outline"
+                variant="outline"
+                loading={phrase.state === "adding"}
+                style={styles.flat}
+                onPress={phrase.onAdd}
+              />
+            )}
+            {phrase.state === "error" ? <Text style={styles.errorText}>{t("reading.sheet.addError")}</Text> : null}
+          </View>
+        ) : null}
       </View>
     );
   };

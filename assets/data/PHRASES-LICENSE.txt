@@ -1,0 +1,8 @@
+Lista de frases de Flashcardia (src/data/phrases.json)
+
+Parte de las entradas proviene de las categorias English phrasal verbs y English idioms de Wiktionary
+(https://en.wiktionary.org), disponibles bajo la licencia Creative Commons Atribucion-CompartirIgual 4.0
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+Cada entrada lleva src "wk" (Wiktionary) o "cur" (lista curada propia). Las entradas curadas son obra propia.
+El archivo phrases.json queda bajo la misma licencia CC BY-SA 4.0; se conserva la atribucion a Wiktionary y
+a sus colaboradores. Se filtro y se mezclo; no se copio texto de definiciones.
