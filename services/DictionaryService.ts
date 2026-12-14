@@ -33,17 +33,21 @@ export const DictionaryService = {
     },
 
     /** Datos listos para `addCard` (store) o `DataService.createCard`. */
-    buildCardData(deckId: string, def: WordDefinition): Omit<Card, 'id' | 'created_at'> {
+    buildCardData(deckId: string, def: WordDefinition, ctx?: { sentence?: string; sourceUrl?: string | null }): Omit<Card, 'id' | 'created_at'> {
+        // La frase de donde salió va primero entre los ejemplos: es el contexto real de lo que se vio.
+        const sentence = ctx?.sentence?.trim();
+        const examples = sentence ? [sentence, ...def.examples.filter((e) => e !== sentence)].slice(0, 4) : def.examples;
         return {
             deck_id: deckId,
             front_word: def.word,
             definition: def.definition,
             spanish_meaning: def.spanish_meaning,
             phonetic: def.phonetic || null,
-            examples: def.examples,
+            examples,
             image_url: null,
             audio_url: null,
             audio_source: 'tts',
+            source_url: ctx?.sourceUrl ?? null,
             status: 'new',
             next_review_at: null,
             interval: 0,

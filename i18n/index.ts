@@ -14,13 +14,15 @@ import extensionEn from "./locales/modules/extension.en.json";
 import extensionEs from "./locales/modules/extension.es.json";
 import gamesEn from "./locales/modules/games.en.json";
 import gamesEs from "./locales/modules/games.es.json";
+import watchEn from "./locales/modules/watch.en.json";
+import watchEs from "./locales/modules/watch.es.json";
 import readingEn from "./locales/modules/reading.en.json";
 import readingEs from "./locales/modules/reading.es.json";
 
 // Cada módulo nuevo tiene su propio archivo de textos (clave = nombre del módulo).
 const resources = {
-    en: { translation: { ...en, capture: captureEn, reading: readingEn, games: gamesEn, extension: extensionEn, ai: aiEn } },
-    es: { translation: { ...es, capture: captureEs, reading: readingEs, games: gamesEs, extension: extensionEs, ai: aiEs } },
+    en: { translation: { ...en, capture: captureEn, reading: readingEn, games: gamesEn, extension: extensionEn, ai: aiEn, watch: watchEn } },
+    es: { translation: { ...es, capture: captureEs, reading: readingEs, games: gamesEs, extension: extensionEs, ai: aiEs, watch: watchEs } },
 };
 
 const LANGUAGE_KEY = "user-language";

@@ -1,0 +1,138 @@
+{
+  "title": "Watch with Flashcardia",
+  "entryTitle": "Watch with Flashcardia",
+  "entryBody": "Watch your show and learn what you don't catch",
+  "intro": "Put your show on the TV or computer, leave your phone next to you, and tap “What did they say?” when you miss something.",
+  "back": "Back",
+  "whatLabel": "What are you watching? (optional)",
+  "whatPlaceholder": "Friends S1E3",
+  "deckLabel": "Where should I save what you learn?",
+  "newDeck": "New deck “Watching: {{title}}”",
+  "newDeckNoTitle": "New deck “Watching: my show”",
+  "start": "Start",
+  "startPrecise": "Start in precise mode",
+  "modeTitle": "How it listens",
+  "modeDevice": "Fast (free)",
+  "modeDeviceHint": "Uses your device's speech recognition, live.",
+  "modePrecise": "Precise",
+  "modePreciseHint": "Sends short clips to an AI that copes better with music and effects. Counts toward your daily pronunciation limit.",
+  "privacy": "Audio is never saved.",
+  "listening": "Listening…",
+  "starting": "Opening the microphone…",
+  "preciseWorking": "Listening in clips of about 12 seconds…",
+  "waiting": "Waiting for someone to speak…",
+  "live": "Show live",
+  "liveOff": "Live view is off: I'm still listening.",
+  "whatSaid": "What did they say?",
+  "whatSaidEmpty": "I haven't heard any lines yet. Turn the TV up or move the phone closer.",
+  "recentTitle": "The last things I heard",
+  "tapHint": "Tap a word to see its meaning. Underlined text is a phrasal verb or expression.",
+  "keepListening": "Keep going",
+  "finish": "Finish",
+  "switchPrecise": "Try precise mode",
+  "switchDevice": "Back to fast mode",
+  "phraseOffer": "This word is part of “{{phrase}}”",
+  "savePhrase": "Save “{{phrase}}”",
+  "phraseSaved": "Phrase saved",
+  "deckNote": "Saved to “{{deck}}”, with the line and what you were watching.",
+  "summaryTitle": "What you saved",
+  "summaryEmpty": "You didn't save anything this time. When a word catches your eye, tap it.",
+  "summaryCount_one": "{{count}} new card",
+  "summaryCount_other": "{{count}} new cards",
+  "practice": "Practice what you saved",
+  "again": "Watch something else",
+  "goLogin": "Sign in",
+  "loginNeeded": "Sign in to save what you learn.",
+  "errors": {
+    "unsupported": {
+      "title": "This browser can't listen",
+      "body": "Use Chrome or Edge on a computer or Android, or Safari on iPhone. You can also try precise mode."
+    },
+    "denied": {
+      "title": "Microphone permission is missing",
+      "body": "Allow the microphone for Flashcardia: in the browser, tap the lock next to the address; on the phone, open Settings. Then try again."
+    },
+    "service": {
+      "title": "Speech recognition isn't responding",
+      "body": "This device's speech service isn't available. Try precise mode or try again in a moment."
+    },
+    "network": {
+      "title": "No connection",
+      "body": "Recognition needs the internet. Check your connection and try again."
+    },
+    "recorder": {
+      "title": "I couldn't record",
+      "body": "Make sure no other app is using the microphone and try again."
+    },
+    "daily_limit": {
+      "title": "You've hit today's limit",
+      "body": "Precise mode counts toward your daily pronunciation limit. Go back to fast mode or wait until tomorrow."
+    },
+    "not_logged_in": {
+      "title": "Your session expired",
+      "body": "Sign in again to continue."
+    },
+    "unknown": {
+      "title": "Something went wrong",
+      "body": "Try again. If it keeps happening, try precise mode."
+    }
+  },
+  "retry": "Try again",
+  "yt": {
+    "title": "YouTube with subtitles",
+    "entryTitle": "Watch a YouTube video",
+    "entryBody": "Paste the link and learn with dual subtitles",
+    "linkLabel": "Video link",
+    "linkPlaceholder": "https://www.youtube.com/watch?v=…",
+    "load": "Load video",
+    "loading": "Looking for the subtitles…",
+    "badLink": "That doesn't look like a YouTube link. Paste the video's link.",
+    "subtitles": "Subtitles",
+    "english": "English",
+    "spanish": "Spanish",
+    "show": "Show",
+    "blur": "Blurred",
+    "hide": "Hidden",
+    "revealHint": "Tap blurred text to see it for a moment.",
+    "noLine": "…",
+    "translating": "Translating…",
+    "dictation": "Dictation mode",
+    "dictationOff": "Leave dictation",
+    "dictationHint": "The video pauses after each line. Type what you heard and compare.",
+    "dictationType": "Type what you heard",
+    "dictationCheck": "Compare",
+    "dictationNext": "Next line",
+    "dictationReplay": "Hear it again",
+    "dictationScore": "You got {{score}}%",
+    "viewInVideo": "Saved with a link to this second of the video.",
+    "errors": {
+      "no_captions": {
+        "title": "This video has no subtitles",
+        "body": "I can't read subtitles for this video. Try companion mode: the phone listens to the audio."
+      },
+      "no_english": {
+        "title": "No English subtitles",
+        "body": "This video has no English subtitles. Try companion mode: the phone listens to the audio."
+      },
+      "unavailable": {
+        "title": "I can't read this video",
+        "body": "It may be private, or YouTube won't let me read its subtitles from here. Try again, use companion mode, or the extension on a computer."
+      },
+      "fetch_failed": {
+        "title": "I couldn't get the subtitles",
+        "body": "YouTube didn't give them to me right now. Try again, or use companion mode."
+      },
+      "network": {
+        "title": "No connection",
+        "body": "Check your connection and try again."
+      },
+      "not_logged_in": {
+        "title": "Your session expired",
+        "body": "Sign in again to continue."
+      }
+    },
+    "useCompanion": "Use the companion",
+    "extensionHint": "On a computer you can also use the Flashcardia extension.",
+    "webNoNative": "To play the video here I need to open it inside the app."
+  }
+}

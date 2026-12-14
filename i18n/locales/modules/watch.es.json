@@ -1,0 +1,138 @@
+{
+  "title": "Ver con Flashcardia",
+  "entryTitle": "Ver con Flashcardia",
+  "entryBody": "Mira tu serie y aprende lo que no entiendes",
+  "intro": "Pon tu serie en la TV o en la compu, deja el teléfono al lado y toca «¿Qué dijo?» cuando no entiendas algo.",
+  "back": "Volver",
+  "whatLabel": "¿Qué vas a ver? (opcional)",
+  "whatPlaceholder": "Friends T1E3",
+  "deckLabel": "¿Dónde guardo lo que aprendas?",
+  "newDeck": "Mazo nuevo «Viendo: {{title}}»",
+  "newDeckNoTitle": "Mazo nuevo «Viendo: mi serie»",
+  "start": "Empezar",
+  "startPrecise": "Empezar en modo preciso",
+  "modeTitle": "Cómo escucha",
+  "modeDevice": "Rápido (gratis)",
+  "modeDeviceHint": "Usa el reconocimiento de voz de tu aparato, en vivo.",
+  "modePrecise": "Preciso",
+  "modePreciseHint": "Manda tramos cortos a una IA que entiende mejor la música y los efectos. Cuenta en tu tope diario de pronunciación.",
+  "privacy": "El audio no se guarda.",
+  "listening": "Escuchando…",
+  "starting": "Abriendo el micrófono…",
+  "preciseWorking": "Escuchando en tramos de unos 12 segundos…",
+  "waiting": "Esperando a que alguien hable…",
+  "live": "Ver en vivo",
+  "liveOff": "Vista en vivo apagada: igual sigo escuchando.",
+  "whatSaid": "¿Qué dijo?",
+  "whatSaidEmpty": "Todavía no oí frases. Sube el volumen de la TV o acerca el teléfono.",
+  "recentTitle": "Lo último que oí",
+  "tapHint": "Toca una palabra para ver su significado. Lo subrayado es un phrasal verb o una expresión.",
+  "keepListening": "Seguir",
+  "finish": "Terminar",
+  "switchPrecise": "Probar el modo preciso",
+  "switchDevice": "Volver al modo rápido",
+  "phraseOffer": "Esta palabra es parte de «{{phrase}}»",
+  "savePhrase": "Guardar «{{phrase}}»",
+  "phraseSaved": "Frase guardada",
+  "deckNote": "Se guarda en «{{deck}}», con la frase y lo que veías.",
+  "summaryTitle": "Esto guardaste",
+  "summaryEmpty": "No guardaste nada esta vez. Cuando una palabra te llame la atención, tócala.",
+  "summaryCount_one": "{{count}} tarjeta nueva",
+  "summaryCount_other": "{{count}} tarjetas nuevas",
+  "practice": "Practicar lo guardado",
+  "again": "Ver otra cosa",
+  "goLogin": "Iniciar sesión",
+  "loginNeeded": "Entra a tu cuenta para guardar lo que aprendas.",
+  "errors": {
+    "unsupported": {
+      "title": "Este navegador no puede escuchar",
+      "body": "Usa Chrome o Edge en la compu o en Android, o Safari en el iPhone. También puedes probar el modo preciso."
+    },
+    "denied": {
+      "title": "Falta el permiso del micrófono",
+      "body": "Permite el micrófono para Flashcardia: en el navegador, toca el candado junto a la dirección; en el teléfono, ve a Ajustes. Luego vuelve a intentar."
+    },
+    "service": {
+      "title": "El reconocimiento de voz no responde",
+      "body": "El servicio de voz de este aparato no está disponible. Prueba el modo preciso o vuelve a intentar en un momento."
+    },
+    "network": {
+      "title": "Sin conexión",
+      "body": "El reconocimiento necesita internet. Revisa tu conexión y vuelve a intentar."
+    },
+    "recorder": {
+      "title": "No pude grabar",
+      "body": "Revisa que ninguna otra app esté usando el micrófono y vuelve a intentar."
+    },
+    "daily_limit": {
+      "title": "Llegaste al tope de hoy",
+      "body": "El modo preciso cuenta en tu tope diario de pronunciación. Vuelve al modo rápido o espera a mañana."
+    },
+    "not_logged_in": {
+      "title": "Tu sesión venció",
+      "body": "Inicia sesión otra vez para seguir."
+    },
+    "unknown": {
+      "title": "Algo falló",
+      "body": "Vuelve a intentar. Si sigue, prueba el modo preciso."
+    }
+  },
+  "retry": "Volver a intentar",
+  "yt": {
+    "title": "YouTube con subtítulos",
+    "entryTitle": "Mirar un video de YouTube",
+    "entryBody": "Pega el enlace y aprende con subtítulos dobles",
+    "linkLabel": "Enlace del video",
+    "linkPlaceholder": "https://www.youtube.com/watch?v=…",
+    "load": "Cargar video",
+    "loading": "Buscando los subtítulos…",
+    "badLink": "Ese no parece un enlace de YouTube. Pega el enlace del video.",
+    "subtitles": "Subtítulos",
+    "english": "Inglés",
+    "spanish": "Español",
+    "show": "Ver",
+    "blur": "Borroso",
+    "hide": "Ocultar",
+    "revealHint": "Toca el texto borroso para verlo un momento.",
+    "noLine": "…",
+    "translating": "Traduciendo…",
+    "dictation": "Modo dictado",
+    "dictationOff": "Salir del dictado",
+    "dictationHint": "El video se pausa al terminar cada frase. Escribe lo que oíste y compara.",
+    "dictationType": "Escribe lo que oíste",
+    "dictationCheck": "Comparar",
+    "dictationNext": "Siguiente frase",
+    "dictationReplay": "Oír otra vez",
+    "dictationScore": "Acertaste {{score}}%",
+    "viewInVideo": "Se guarda con el enlace a este segundo del video.",
+    "errors": {
+      "no_captions": {
+        "title": "Este video no tiene subtítulos",
+        "body": "No puedo leer subtítulos de este video. Prueba con el modo acompañante: el teléfono escucha el audio."
+      },
+      "no_english": {
+        "title": "No hay subtítulos en inglés",
+        "body": "Este video no trae subtítulos en inglés. Prueba con el modo acompañante: el teléfono escucha el audio."
+      },
+      "unavailable": {
+        "title": "No puedo leer este video",
+        "body": "Puede ser privado, o YouTube no me deja leer sus subtítulos desde aquí. Vuelve a intentar, usa el modo acompañante o la extensión en la compu."
+      },
+      "fetch_failed": {
+        "title": "No pude traer los subtítulos",
+        "body": "YouTube no me los dio ahora. Vuelve a intentar, o usa el modo acompañante."
+      },
+      "network": {
+        "title": "Sin conexión",
+        "body": "Revisa tu conexión y vuelve a intentar."
+      },
+      "not_logged_in": {
+        "title": "Tu sesión venció",
+        "body": "Inicia sesión otra vez para seguir."
+      }
+    },
+    "useCompanion": "Usar el acompañante",
+    "extensionHint": "En la compu también puedes usar la extensión de Flashcardia.",
+    "webNoNative": "Para ver el video aquí necesito abrirlo dentro de la app."
+  }
+}

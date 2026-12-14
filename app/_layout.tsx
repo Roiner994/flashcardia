@@ -13,6 +13,7 @@ import "react-native-reanimated";
 import "../global.css";
 
 import { ErrorBoundary } from "@components/ui/ErrorBoundary";
+import { ShareIntentHandler } from "@components/watch/ShareIntentHandler";
 
 
 import { loadAiKey } from "@lib/aiKey";
@@ -91,6 +92,7 @@ export default function RootLayout() {
         value={effectiveTheme === "dark" ? DarkTheme : DefaultTheme}
       >
         <ErrorBoundary>
+        <ShareIntentHandler />
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />

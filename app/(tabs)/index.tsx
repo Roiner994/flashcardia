@@ -3,6 +3,7 @@ import { DeckListItem } from "@components/home/DeckListItem";
 import { DeckListSkeleton } from "@components/home/DeckListSkeleton";
 import { StatsDashboard } from "@components/home/StatsDashboard";
 import { StreakHeader } from "@components/home/StreakHeader";
+import { WatchEntry } from "@components/home/WatchEntry";
 import { StreakCelebration } from "@components/modals/StreakCelebration";
 import { CARD_STATUS, CONTENT_MAX_WIDTH, ROUTES } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
@@ -163,6 +164,7 @@ export default function HomeScreen() {
           ListHeaderComponent={
             <>
               <StatsDashboard dueToday={dueToday} learnedWords={learnedWords} />
+              <WatchEntry />
               <Text style={styles.sectionTitle}>{t("home.yourDecks")}</Text>
             </>
           }
