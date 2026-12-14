@@ -144,7 +144,7 @@ export function useWatchLookup({ title, sourceUrl }: Options) {
                     setState('added');
                     return;
                 }
-                await DataService.createCard(DictionaryService.buildCardData(target, def, { sentence: sel.sentence, sourceUrl: sourceUrl?.(sel) ?? null }));
+                await DataService.createCard(DictionaryService.buildCardData(target, def, { sentence: sel.sentence, sourceUrl: sourceUrl?.(sel) ?? null, title: title.trim() }));
                 setSaved((prev) => [{ text: def.word, sentence: sel.sentence, meaning: def.spanish_meaning }, ...prev]);
                 setState('added');
             } catch (error) {
@@ -158,7 +158,7 @@ export function useWatchLookup({ title, sourceUrl }: Options) {
                 busy.current = false;
             }
         },
-        [ensureDeck, sourceUrl],
+        [ensureDeck, sourceUrl, title],
     );
 
     const addWord = useCallback(() => {
