@@ -1,0 +1,163 @@
+{
+  "title": "Books",
+  "subtitle": "Read whole books and save the words you don't know.",
+  "back": "Back",
+  "retry": "Retry",
+  "loading": "Loading…",
+  "close": "Close",
+  "cancel": "Cancel",
+  "login": "Log in",
+  "sections": {
+    "catalog": "Catalog",
+    "community": "Community",
+    "mine": "My books",
+    "review": "To review"
+  },
+  "chapters_one": "{{count}} chapter",
+  "chapters_other": "{{count}} chapters",
+  "minutes": "~{{n}} min",
+  "levelTag": "Level {{level}}",
+  "byOwner": "by {{name}}",
+  "anonymous": "someone in the community",
+  "chapterN": "Chapter {{n}}",
+  "start": "Start reading",
+  "continue": "Keep reading (chapter {{n}})",
+  "loginToRead": "Log in to read",
+  "loadErrorTitle": "We couldn't load the books",
+  "loadErrorBody": "Check your connection and try again.",
+  "notFoundTitle": "This book doesn't exist or isn't available",
+  "notFoundBody": "It may have been deleted or is no longer shared.",
+  "empty": {
+    "catalog": "There are no books in the catalog yet.",
+    "community": "Nobody has shared a book yet. Upload the first one!",
+    "review": "No books are waiting for review."
+  },
+  "mine": {
+    "loginTitle": "Log in to see your books",
+    "loginBody": "Your progress, the books you upload and the ones you add are saved to your account.",
+    "reading": "Reading",
+    "uploaded": "Uploaded by you",
+    "library": "In my library",
+    "emptyBody": "You have no books here yet. Start with the catalog or upload your own.",
+    "goCatalog": "See the catalog",
+    "upload": "Upload a book",
+    "unavailable": "No longer available"
+  },
+  "status": {
+    "private": "Private",
+    "pending_review": "In review",
+    "approved": "Published",
+    "rejected": "Rejected",
+    "hidden_by_report": "Hidden by a report"
+  },
+  "deck": {
+    "label": "Deck for the words",
+    "change": "Change",
+    "none": "Chosen when you save your first word",
+    "newDeck": "New: Book: {{title}}",
+    "pickTitle": "Which deck do this book's words go to?",
+    "pickBody": "We remember it for this book. You can change it any time.",
+    "creating": "Creating the deck…",
+    "error": "We couldn't save the deck. Try again."
+  },
+  "reader": {
+    "prev": "Previous",
+    "next": "Next",
+    "chapterOf": "Chapter {{n}} of {{total}}",
+    "finished": "You finished the book",
+    "finishedBody": "The words you saved are in your deck.",
+    "toBook": "Back to the book",
+    "loading": "Loading the chapter…",
+    "hint": "Tap a word to see its meaning.",
+    "listen": "Listen",
+    "stop": "Stop",
+    "slow": "Slow",
+    "listenLabel": "Listen to the chapter",
+    "stopLabel": "Stop reading aloud",
+    "slowLabel": "Read slower",
+    "slowOn": "Slow reading on",
+    "loginTitle": "Log in to read",
+    "loginBody": "Reading saves your progress and your words to your account."
+  },
+  "share": {
+    "button": "Share with the community",
+    "unshare": "Stop sharing",
+    "title": "Share with the community",
+    "body": "An administrator will review your book before other people can see it.",
+    "declaration": "I declare that I have the right to share this book: it is public domain, it is mine or I have permission.",
+    "confirm": "Send for review",
+    "error": "We couldn't send it. Try again.",
+    "pending": "In review: you'll see it in Community once it's approved.",
+    "rejected": "Rejected",
+    "published": "Published in Community"
+  },
+  "community": {
+    "like": "Like",
+    "liked": "Liked",
+    "add": "Add to my library",
+    "added": "In your library",
+    "remove": "Remove",
+    "report": "Report",
+    "actionError": "We couldn't complete the action.",
+    "loginFirst": "Log in to do this."
+  },
+  "report": {
+    "title": "Report this book",
+    "body": "It is hidden until an administrator reviews it.",
+    "reasons": {
+      "rights": "It can't be shared (rights)",
+      "inappropriate": "Inappropriate content",
+      "broken": "The text is broken or unreadable",
+      "other": "Another reason"
+    },
+    "note": "Tell us more (optional)",
+    "send": "Send report",
+    "thanks": "Thanks. We'll review it.",
+    "error": "We couldn't send the report."
+  },
+  "review": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "read": "Read",
+    "rejectNote": "Reason for rejecting (optional)",
+    "owner": "Uploaded by {{email}}",
+    "rights": "Rights declared on {{date}}",
+    "reports": "Reports",
+    "error": "We couldn't save the decision."
+  },
+  "delete": {
+    "label": "Delete the book {{title}}",
+    "confirm": "Delete this book? This can't be undone.",
+    "yes": "Delete",
+    "error": "We couldn't delete it."
+  },
+  "upload": {
+    "title": "Upload a book",
+    "intro": "EPUB, TXT or PDF up to 15 MB. Your book stays private in “My books”.",
+    "pick": "Choose a file",
+    "pickAnother": "Choose another file",
+    "reading": "Reading the file…",
+    "uploading": "Saving your book…",
+    "bookTitle": "Title",
+    "author": "Author (optional)",
+    "level": "Level (optional)",
+    "chapters": "{{count}} chapters",
+    "firstChapters": "First chapters",
+    "save": "Save to My books",
+    "loginTitle": "Log in to upload books",
+    "loginBody": "Your books are saved to your account.",
+    "errors": {
+      "unsupported": "Only EPUB, TXT or PDF files are accepted.",
+      "too_large": "The file is over 15 MB.",
+      "bad_format": "We couldn't open the file; it may be damaged.",
+      "drm": "This EPUB is protected (DRM) and can't be read.",
+      "no_text": "We found no text. A scanned PDF can't be read.",
+      "garbled": "The text came out unreadable; try the EPUB or TXT version.",
+      "too_long": "It's too long: up to 500,000 characters.",
+      "pdf_web_only": "For now PDFs can only be uploaded from the web version.",
+      "book_limit": "You've reached 20 books; delete one.",
+      "network": "No connection. Check your internet and try again.",
+      "unknown": "Something went wrong. Try again."
+    }
+  }
+}

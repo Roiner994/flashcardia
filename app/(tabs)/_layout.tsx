@@ -62,6 +62,19 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="books"
+        options={{
+          title: t("tabs.books"),
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "book" : "book-outline"}
+              size={24}
+              color={color as string}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="challenge"
         options={{
           title: t("tabs.challenge"),

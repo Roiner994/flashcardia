@@ -1,0 +1,163 @@
+{
+  "title": "Libros",
+  "subtitle": "Lee libros completos y guarda las palabras que no conoces.",
+  "back": "Volver",
+  "retry": "Reintentar",
+  "loading": "Cargando…",
+  "close": "Cerrar",
+  "cancel": "Cancelar",
+  "login": "Iniciar sesión",
+  "sections": {
+    "catalog": "Catálogo",
+    "community": "Comunidad",
+    "mine": "Mis libros",
+    "review": "Por revisar"
+  },
+  "chapters_one": "{{count}} capítulo",
+  "chapters_other": "{{count}} capítulos",
+  "minutes": "~{{n}} min",
+  "levelTag": "Nivel {{level}}",
+  "byOwner": "por {{name}}",
+  "anonymous": "alguien de la comunidad",
+  "chapterN": "Capítulo {{n}}",
+  "start": "Empezar a leer",
+  "continue": "Seguir leyendo (capítulo {{n}})",
+  "loginToRead": "Entra para leer",
+  "loadErrorTitle": "No pudimos cargar los libros",
+  "loadErrorBody": "Revisa tu conexión e inténtalo de nuevo.",
+  "notFoundTitle": "Este libro no existe o no está disponible",
+  "notFoundBody": "Puede que se haya borrado o que ya no se comparta.",
+  "empty": {
+    "catalog": "Todavía no hay libros en el catálogo.",
+    "community": "Aún nadie compartió un libro. ¡Sube el primero!",
+    "review": "No hay libros esperando revisión."
+  },
+  "mine": {
+    "loginTitle": "Entra para ver tus libros",
+    "loginBody": "Tu progreso, los libros que subas y los que agregues se guardan en tu cuenta.",
+    "reading": "Leyendo",
+    "uploaded": "Subidos por ti",
+    "library": "En mi biblioteca",
+    "emptyBody": "Aún no tienes libros aquí. Empieza por el catálogo o sube uno tuyo.",
+    "goCatalog": "Ver el catálogo",
+    "upload": "Subir libro",
+    "unavailable": "Ya no está disponible"
+  },
+  "status": {
+    "private": "Privado",
+    "pending_review": "En revisión",
+    "approved": "Publicado",
+    "rejected": "Rechazado",
+    "hidden_by_report": "Oculto por reporte"
+  },
+  "deck": {
+    "label": "Mazo de las palabras",
+    "change": "Cambiar",
+    "none": "Se elige al guardar la primera palabra",
+    "newDeck": "Nuevo: Libro: {{title}}",
+    "pickTitle": "¿A qué mazo van las palabras de este libro?",
+    "pickBody": "Lo recordamos para este libro. Puedes cambiarlo cuando quieras.",
+    "creating": "Creando el mazo…",
+    "error": "No pudimos guardar el mazo. Inténtalo de nuevo."
+  },
+  "reader": {
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "chapterOf": "Capítulo {{n}} de {{total}}",
+    "finished": "Terminaste el libro",
+    "finishedBody": "Las palabras que guardaste están en tu mazo.",
+    "toBook": "Volver al libro",
+    "loading": "Cargando el capítulo…",
+    "hint": "Toca una palabra para ver su significado.",
+    "listen": "Escuchar",
+    "stop": "Detener",
+    "slow": "Lento",
+    "listenLabel": "Escuchar el capítulo",
+    "stopLabel": "Detener la lectura",
+    "slowLabel": "Leer más lento",
+    "slowOn": "Lectura lenta activada",
+    "loginTitle": "Entra para leer",
+    "loginBody": "Leer guarda tu progreso y tus palabras en tu cuenta."
+  },
+  "share": {
+    "button": "Compartir con la comunidad",
+    "unshare": "Dejar de compartir",
+    "title": "Compartir con la comunidad",
+    "body": "Un administrador revisará tu libro antes de que otras personas lo vean.",
+    "declaration": "Declaro que tengo derecho a compartir este libro: es de dominio público, es mío o tengo permiso.",
+    "confirm": "Enviar a revisión",
+    "error": "No pudimos enviarlo. Inténtalo de nuevo.",
+    "pending": "En revisión: lo verás en Comunidad cuando lo aprueben.",
+    "rejected": "Rechazado",
+    "published": "Publicado en Comunidad"
+  },
+  "community": {
+    "like": "Me gusta",
+    "liked": "Te gusta",
+    "add": "Agregar a mi biblioteca",
+    "added": "En tu biblioteca",
+    "remove": "Quitar",
+    "report": "Reportar",
+    "actionError": "No pudimos completar la acción.",
+    "loginFirst": "Entra para hacerlo."
+  },
+  "report": {
+    "title": "Reportar este libro",
+    "body": "Se oculta hasta que un administrador lo revise.",
+    "reasons": {
+      "rights": "No tiene derechos para compartirse",
+      "inappropriate": "Contenido inapropiado",
+      "broken": "El texto está roto o ilegible",
+      "other": "Otro motivo"
+    },
+    "note": "Cuéntanos más (opcional)",
+    "send": "Enviar reporte",
+    "thanks": "Gracias. Lo revisaremos.",
+    "error": "No pudimos enviar el reporte."
+  },
+  "review": {
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "read": "Leer",
+    "rejectNote": "Motivo del rechazo (opcional)",
+    "owner": "Subido por {{email}}",
+    "rights": "Derechos declarados el {{date}}",
+    "reports": "Reportes",
+    "error": "No pudimos guardar la decisión."
+  },
+  "delete": {
+    "label": "Borrar el libro {{title}}",
+    "confirm": "¿Borrar este libro? No se puede deshacer.",
+    "yes": "Borrar",
+    "error": "No pudimos borrarlo."
+  },
+  "upload": {
+    "title": "Subir un libro",
+    "intro": "EPUB, TXT o PDF de hasta 15 MB. Tu libro queda privado en «Mis libros».",
+    "pick": "Elegir archivo",
+    "pickAnother": "Elegir otro archivo",
+    "reading": "Leyendo el archivo…",
+    "uploading": "Guardando tu libro…",
+    "bookTitle": "Título",
+    "author": "Autor (opcional)",
+    "level": "Nivel (opcional)",
+    "chapters": "{{count}} capítulos",
+    "firstChapters": "Primeros capítulos",
+    "save": "Guardar en Mis libros",
+    "loginTitle": "Entra para subir libros",
+    "loginBody": "Tus libros se guardan en tu cuenta.",
+    "errors": {
+      "unsupported": "Solo se aceptan archivos EPUB, TXT o PDF.",
+      "too_large": "El archivo pasa de 15 MB.",
+      "bad_format": "No pudimos abrir el archivo; puede estar dañado.",
+      "drm": "Este EPUB está protegido (DRM) y no se puede leer.",
+      "no_text": "No encontramos texto. Si es un PDF escaneado, no se puede leer.",
+      "garbled": "El texto salió ilegible; prueba con el EPUB o el TXT.",
+      "too_long": "Es muy largo: hasta 500.000 caracteres.",
+      "pdf_web_only": "Por ahora los PDF se suben desde la versión web.",
+      "book_limit": "Llegaste a 20 libros; borra alguno.",
+      "network": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
+  }
+}
