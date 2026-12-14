@@ -8,7 +8,7 @@ const EMBED_BASE = process.env.EXPO_PUBLIC_WEB_URL || "https://flashcardia.roine
 /** Nativo: el reproductor de YouTube dentro de una WebView (misma API de iframe que en la web). */
 export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError }, ref) {
   const web = useRef<React.ComponentRef<typeof WebView>>(null);
-  const source = useMemo(() => ({ uri: `${EMBED_BASE}/embed.html?v=${encodeURIComponent(videoId)}` }), [videoId]);
+  const source = useMemo(() => ({ uri: `${EMBED_BASE}/embed?v=${encodeURIComponent(videoId)}` }), [videoId]);
 
   const run = (code: string) => web.current?.injectJavaScript(`${code};true;`);
   useImperativeHandle(ref, () => ({
