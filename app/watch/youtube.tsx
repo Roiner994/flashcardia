@@ -130,6 +130,8 @@ export default function YouTubeScreen() {
     const mode = kind === "en" ? enMode : esMode;
     const text = kind === "en" ? s.current?.en : s.current ? s.currentEs : "";
     if (mode === "hide") return null;
+    // En dictado no se enseña la frase (ni su traducción) hasta comparar: sería la respuesta.
+    if (dictation !== "off") return null;
     const isRevealed = revealed[kind] === s.index;
     const blurred = mode === "blur" && !isRevealed;
     return (

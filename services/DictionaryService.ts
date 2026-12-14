@@ -33,10 +33,13 @@ export const DictionaryService = {
     },
 
     /** Datos listos para `addCard` (store) o `DataService.createCard`. */
-    buildCardData(deckId: string, def: WordDefinition, ctx?: { sentence?: string; sourceUrl?: string | null }): Omit<Card, 'id' | 'created_at'> {
+    buildCardData(deckId: string, def: WordDefinition, ctx?: { sentence?: string; sourceUrl?: string | null; title?: string }): Omit<Card, 'id' | 'created_at'> {
         // La frase de donde salió va primero entre los ejemplos: es el contexto real de lo que se vio.
         const sentence = ctx?.sentence?.trim();
-        const examples = sentence ? [sentence, ...def.examples.filter((e) => e !== sentence)].slice(0, 4) : def.examples;
+        const watched = ctx?.title?.trim() ? `Visto en: ${ctx.title.trim().slice(0, 120)}` : null;
+        const base = sentence ? [sentence, ...def.examples.filter((e) => e !== sentence)].slice(0, 3) : def.examples;
+        // El título de lo que se veía va en la tarjeta siempre, también con un mazo existente.
+        const examples = watched ? [...base.slice(0, 1), watched, ...base.slice(1)] : base;
         return {
             deck_id: deckId,
             front_word: def.word,
