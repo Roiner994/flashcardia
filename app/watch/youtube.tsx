@@ -336,7 +336,10 @@ const createStyles = (colors: typeof Colors.light) =>
     subLabel: { color: colors.textSecondary, fontSize: 12, fontWeight: "700" },
     sub: { color: colors.text, fontSize: 20, lineHeight: 30 },
     subPlaceholder: { color: colors.textSecondary, fontSize: 20 },
-    blurred: { color: "transparent", textShadowColor: colors.text, textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } },
+    blurred: Platform.OS === "web"
+      ? { color: "transparent", textShadowColor: colors.text, textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } }
+      : // Nativo: con color totalmente transparente iOS no dibuja la sombra; un alfa casi nulo sí.
+        { color: "rgba(128,128,128,0.02)", textShadowColor: colors.text, textShadowRadius: 9, textShadowOffset: { width: 0, height: 0 } },
     settings: { gap: 10 },
     modeRow: { gap: 6 },
     chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
