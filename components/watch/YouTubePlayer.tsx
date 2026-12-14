@@ -3,21 +3,12 @@ import { View } from "react-native";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import type { YouTubePlayerHandle, YouTubePlayerProps } from "./youtubePlayerTypes";
 
-const html = (videoId: string) => `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#p{margin:0;height:100%;background:#000}</style></head><body><div id="p"></div>
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-var player;
-function send(m){window.ReactNativeWebView.postMessage(JSON.stringify(m));}
-function onYouTubeIframeAPIReady(){
-  player=new YT.Player('p',{videoId:'${videoId}',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,cc_load_policy:0,modestbranding:1},events:{onError:function(){send({t:'error'});}}});
-  setInterval(function(){if(player&&player.getCurrentTime){send({t:'time',s:player.getCurrentTime(),p:player.getPlayerState()===1});}},250);
-}
-</script></body></html>`;
+const EMBED_BASE = process.env.EXPO_PUBLIC_WEB_URL || "https://flashcardia.roiner123.workers.dev";
 
 /** Nativo: el reproductor de YouTube dentro de una WebView (misma API de iframe que en la web). */
 export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError }, ref) {
   const web = useRef<React.ComponentRef<typeof WebView>>(null);
-  const source = useMemo(() => ({ html: html(videoId), baseUrl: "https://www.youtube.com" }), [videoId]);
+  const source = useMemo(() => ({ uri: `${EMBED_BASE}/embed.html?v=${encodeURIComponent(videoId)}` }), [videoId]);
 
   const run = (code: string) => web.current?.injectJavaScript(`${code};true;`);
   useImperativeHandle(ref, () => ({
@@ -38,7 +29,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
 
   return (
     <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: "#000", borderRadius: 12, overflow: "hidden" }}>
-      <WebView ref={web} source={source} originWhitelist={["*"]} javaScriptEnabled allowsInlineMediaPlayback mediaPlaybackRequiresUserAction={false} onMessage={onMessage} style={{ backgroundColor: "#000" }} />
+      <WebView ref={web} source={source} originWhitelist={["https://*"]} javaScriptEnabled allowsInlineMediaPlayback mediaPlaybackRequiresUserAction={false} onMessage={onMessage} style={{ backgroundColor: "#000" }} />
     </View>
   );
 });
