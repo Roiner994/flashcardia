@@ -305,14 +305,52 @@
     "continueButton": "Continuar"
   },
   "onboarding": {
-    "slide1Title": "Crear un Mazo",
-    "slide1Desc": "Organiza tu aprendizaje en mazos personalizados. Agrega tarjetas con palabras, definiciones y ejemplos.",
-    "slide2Title": "Repasa Inteligentemente",
-    "slide2Desc": "Nuestro Sistema de Repetición Espaciada (SRS) asegura que repases las tarjetas en el momento perfecto para maximizar la retención.",
-    "slide3Title": "Acepta un Reto",
-    "slide3Desc": "Pon a prueba tus conocimientos con retos interactivos. Completa los espacios en blanco y obtén retroalimentación instantánea.",
+    "progress": "Paso {{current}} de {{total}}",
     "next": "Siguiente",
-    "getStarted": "Empezar"
+    "start": "Empezar",
+    "s1": {
+      "title": "Aprende inglés con tus palabras",
+      "body": "Nada de curso genérico: cada palabra o frase que te encuentras se vuelve una tarjeta de tu mazo.",
+      "meaning": "deshacerse de"
+    },
+    "s2": {
+      "title": "Captúralas donde aparezcan",
+      "body": "Mientras ves tu serie o YouTube, lees un libro, tomas una foto o navegas en la PC con la extensión.",
+      "deck": "tu mazo",
+      "series": "Tu serie",
+      "youtube": "YouTube",
+      "books": "Libros",
+      "photo": "Foto",
+      "extension": "Extensión de PC"
+    },
+    "s3": {
+      "title": "Practica con lo tuyo",
+      "body": "Tu mazo se convierte en práctica: pronuncia en voz alta, juega y escribe lo que escuchas.",
+      "speak": "Pronunciar",
+      "games": "Juegos",
+      "dictation": "Dictado",
+      "wellSaid": "¡Bien dicho!"
+    },
+    "s4": {
+      "title": "¿Dónde te encuentras con el inglés?",
+      "body": "Te llevamos directo ahí para que captures tu primera palabra. Lo puedes cambiar cuando quieras.",
+      "series": {
+        "title": "Series y películas",
+        "body": "El teléfono escucha la tele y te muestra los subtítulos"
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Ve videos con subtítulos dobles y toca para guardar"
+      },
+      "reading": {
+        "title": "Libros y textos",
+        "body": "Lee con diccionario al toque y guarda frases"
+      },
+      "unsure": {
+        "title": "Todavía no sé",
+        "body": "Empieza con un mazo listo de la comunidad"
+      }
+    }
   },
   "practice": {
     "deckButton": "Practicar pronunciación",

@@ -24,7 +24,7 @@ export interface SettingsSlice {
     hasSeenOnboarding: boolean;
     setDailyLimit: (limit: number) => void;
     setThemeMode: (mode: 'light' | 'dark' | 'system') => void;
-    completeOnboarding: () => Promise<void>;
+    completeOnboarding: (goal?: string) => Promise<void>;
     loadSettings: () => Promise<void>;
 }
 

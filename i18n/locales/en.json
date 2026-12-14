@@ -305,14 +305,52 @@
     "continueButton": "Keep Going"
   },
   "onboarding": {
-    "slide1Title": "Create a Deck",
-    "slide1Desc": "Organize your learning into custom decks. Add cards with words, definitions, and examples.",
-    "slide2Title": "Review Smartly",
-    "slide2Desc": "Our Spaced Repetition System (SRS) ensures you review cards at the perfect time to maximize retention.",
-    "slide3Title": "Take a Challenge",
-    "slide3Desc": "Test your knowledge with interactive challenges. Fill in the blanks and get instant feedback.",
+    "progress": "Step {{current}} of {{total}}",
     "next": "Next",
-    "getStarted": "Get Started"
+    "start": "Get started",
+    "s1": {
+      "title": "Learn English with your own words",
+      "body": "No generic course: every word or phrase you run into becomes a card in your deck.",
+      "meaning": "deshacerse de"
+    },
+    "s2": {
+      "title": "Capture them wherever they show up",
+      "body": "While you watch your show or YouTube, read a book, snap a photo or browse on your computer with the extension.",
+      "deck": "your deck",
+      "series": "Your show",
+      "youtube": "YouTube",
+      "books": "Books",
+      "photo": "Photo",
+      "extension": "PC extension"
+    },
+    "s3": {
+      "title": "Practice with what's yours",
+      "body": "Your deck turns into practice: say it out loud, play games and write what you hear.",
+      "speak": "Speak",
+      "games": "Games",
+      "dictation": "Dictation",
+      "wellSaid": "Well said!"
+    },
+    "s4": {
+      "title": "Where do you run into English?",
+      "body": "We'll take you straight there so you can capture your first word. You can change it anytime.",
+      "series": {
+        "title": "Shows and movies",
+        "body": "Your phone listens to the TV and shows the subtitles"
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Watch with dual subtitles and tap to save"
+      },
+      "reading": {
+        "title": "Books and articles",
+        "body": "Read with a one-tap dictionary and save phrases"
+      },
+      "unsure": {
+        "title": "Not sure yet",
+        "body": "Start with a ready-made community deck"
+      }
+    }
   },
   "practice": {
     "deckButton": "Practice pronunciation",
