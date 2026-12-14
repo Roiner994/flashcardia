@@ -131,7 +131,7 @@ export default function UploadBookScreen() {
               </TouchableOpacity>
             ))}
           </View>
-          <Text style={styles.heading}>{t("books.upload.chapters", { count: parsed.chapters.length })}</Text>
+          <Text style={styles.heading}>{t("books.chapters", { count: parsed.chapters.length })}</Text>
           <View style={styles.list}>
             {parsed.chapters.slice(0, 5).map((c, i) => (
               <Text key={i} style={styles.chapterLine} numberOfLines={1}>
