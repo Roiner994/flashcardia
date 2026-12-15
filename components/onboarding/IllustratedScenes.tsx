@@ -1,5 +1,5 @@
 /**
- * Escenas de la bienvenida: ilustración (hecha con ChatGPT, misma protagonista en las tres)
+ * Escenas de la bienvenida: ilustración (hecha con ChatGPT, un personaje distinto en cada una)
  * + lo que se mueve, animado en código encima (tarjetas, ondas, chispas).
  * Cada escena tiene un reloj propio `p` (0→1 en bucle); las piezas interpolan sobre él.
  * Las posiciones van en fracciones del cuadro de la ilustración (0–1), medidas sobre la imagen.
@@ -60,8 +60,8 @@ export function SceneWatch({ size }: { size: number }) {
   const p = useLoop(4200, 0.62);
   const breath = useBreath(p);
 
-  const FROM = { x: 0.785, y: 0.566 }; // centro de la pantalla de la tele
-  const TO = { x: 0.6, y: 0.2 }; // sobre la mano levantada
+  const FROM = { x: 0.795, y: 0.49 }; // centro de la pantalla de la tele
+  const TO = { x: 0.56, y: 0.19 }; // sobre la mano levantada
   const CW = Math.max(72, size * 0.25); // ancho mínimo para que «get rid of» quepa en una línea
   const CH = CW * 1.3;
 
@@ -105,7 +105,7 @@ export function SceneWatch({ size }: { size: number }) {
           pointerEvents="none"
           style={[
             s.flash,
-            { left: size * 0.69, top: size * 0.47, width: size * 0.2, height: size * 0.19, borderRadius: size * 0.02 },
+            { left: size * 0.65, top: size * 0.37, width: size * 0.29, height: size * 0.24, borderRadius: size * 0.02 },
             flash,
           ]}
         />
@@ -133,9 +133,9 @@ type Box = { l: number; t: number; r: number; b: number };
 const PHONE = { x: 0.53, y: 0.6 };
 // Capas que flotan, recortadas de la ilustración (fracciones medidas sobre la imagen original).
 const FLOATERS: { key: string; src: number; box: Box }[] = [
-  { key: "laptop", src: require("@assets/images/onboarding/capture-laptop.webp"), box: { l: 0.2185, t: 0.1005, r: 0.4673, b: 0.3046 } },
-  { key: "tv", src: require("@assets/images/onboarding/capture-tv.webp"), box: { l: 0.5845, t: 0.1188, r: 0.8317, b: 0.3604 } },
-  { key: "play", src: require("@assets/images/onboarding/capture-play.webp"), box: { l: 0.7488, t: 0.3876, r: 0.9458, b: 0.5407 } },
+  { key: "laptop", src: require("@assets/images/onboarding/capture-laptop.webp"), box: { l: 0.2177, t: 0.1005, r: 0.4665, b: 0.3038 } },
+  { key: "tv", src: require("@assets/images/onboarding/capture-tv.webp"), box: { l: 0.5821, t: 0.118, r: 0.8325, b: 0.3596 } },
+  { key: "play", src: require("@assets/images/onboarding/capture-play.webp"), box: { l: 0.748, t: 0.3884, r: 0.9466, b: 0.5391 } },
 ];
 // De dónde sale cada tarjeta: los tres objetos y el libro.
 const SOURCES = [
@@ -239,9 +239,9 @@ function FlyingCard({ index, from, size, p, color }: { index: number; from: { x:
 
 const SPEAK_FLOATERS: { key: string; src: number; box: Box; amp: number }[] = [
   { key: "controller", src: require("@assets/images/onboarding/speak-controller.webp"), box: { l: 0.0431, t: 0.1388, r: 0.2504, b: 0.3038 }, amp: 5 },
-  { key: "star", src: require("@assets/images/onboarding/speak-star.webp"), box: { l: 0.2241, t: 0.0662, r: 0.3445, b: 0.1834 }, amp: 7 },
+  { key: "star", src: require("@assets/images/onboarding/speak-star.webp"), box: { l: 0.2241, t: 0.0662, r: 0.3437, b: 0.1826 }, amp: 7 },
 ];
-const SPARKS_BOX: Box = { l: 0.5566, t: 0.2344, r: 0.6794, b: 0.3565 };
+const SPARKS_BOX: Box = { l: 0.5558, t: 0.2344, r: 0.6778, b: 0.3557 };
 const MOUTH = { x: 0.72, y: 0.52 }; // donde nacen las ondas, junto al teléfono
 
 export function ScenePractice({ size }: { size: number }) {
