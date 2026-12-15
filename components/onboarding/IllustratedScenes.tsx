@@ -133,9 +133,9 @@ type Box = { l: number; t: number; r: number; b: number };
 const PHONE = { x: 0.53, y: 0.6 };
 // Capas que flotan, recortadas de la ilustración (fracciones medidas sobre la imagen original).
 const FLOATERS: { key: string; src: number; box: Box }[] = [
-  { key: "laptop", src: require("@assets/images/onboarding/capture-laptop.webp"), box: { l: 0.2153, t: 0.0957, r: 0.4705, b: 0.303 } },
-  { key: "tv", src: require("@assets/images/onboarding/capture-tv.webp"), box: { l: 0.5821, t: 0.1156, r: 0.8373, b: 0.3589 } },
-  { key: "play", src: require("@assets/images/onboarding/capture-play.webp"), box: { l: 0.7456, t: 0.3828, r: 0.949, b: 0.5423 } },
+  { key: "laptop", src: require("@assets/images/onboarding/capture-laptop.webp"), box: { l: 0.2185, t: 0.1005, r: 0.4673, b: 0.3046 } },
+  { key: "tv", src: require("@assets/images/onboarding/capture-tv.webp"), box: { l: 0.5845, t: 0.1188, r: 0.8317, b: 0.3604 } },
+  { key: "play", src: require("@assets/images/onboarding/capture-play.webp"), box: { l: 0.7488, t: 0.3876, r: 0.9458, b: 0.5407 } },
 ];
 // De dónde sale cada tarjeta: los tres objetos y el libro.
 const SOURCES = [
@@ -239,9 +239,9 @@ function FlyingCard({ index, from, size, p, color }: { index: number; from: { x:
 
 const SPEAK_FLOATERS: { key: string; src: number; box: Box; amp: number }[] = [
   { key: "controller", src: require("@assets/images/onboarding/speak-controller.webp"), box: { l: 0.0431, t: 0.1388, r: 0.2504, b: 0.3038 }, amp: 5 },
-  { key: "star", src: require("@assets/images/onboarding/speak-star.webp"), box: { l: 0.2241, t: 0.0662, r: 0.3437, b: 0.1826 }, amp: 7 },
+  { key: "star", src: require("@assets/images/onboarding/speak-star.webp"), box: { l: 0.2241, t: 0.0662, r: 0.3445, b: 0.1834 }, amp: 7 },
 ];
-const SPARKS_BOX: Box = { l: 0.5558, t: 0.2344, r: 0.6778, b: 0.3557 };
+const SPARKS_BOX: Box = { l: 0.5566, t: 0.2344, r: 0.6794, b: 0.3565 };
 const MOUTH = { x: 0.72, y: 0.52 }; // donde nacen las ondas, junto al teléfono
 
 export function ScenePractice({ size }: { size: number }) {
