@@ -3,6 +3,7 @@ import { Colors } from "@constants/Colors";
 import { useTheme } from "@hooks/useThemeColor";
 import { ApiError, apiFetch } from "@services/ApiClient";
 import { useStore } from "@store/useStore";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -136,6 +137,7 @@ function useConnectExtension() {
 export default function ConnectExtensionScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const goLogin = useGoLogin();
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const s = useConnectExtension();
@@ -190,7 +192,7 @@ export default function ConnectExtensionScreen() {
         );
       case "no_session":
         return renderMessage(t("extension.noSessionTitle"), t("extension.noSessionBody"), [
-          { label: t("extension.goLogin"), onPress: () => router.push("/(auth)/login") },
+          { label: t("extension.goLogin"), onPress: goLogin },
         ]);
       case "ready":
         return renderMessage(

@@ -6,6 +6,7 @@ import { useTheme } from "@hooks/useThemeColor";
 import { changeLanguage } from "@i18n";
 import { useStore } from "@store/useStore";
 import { Image } from "expo-image";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Link, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -64,6 +65,7 @@ const SettingItem = React.memo(({ icon, label, value, color, onPress, isDestruct
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const goLogin = useGoLogin();
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const {
@@ -111,7 +113,7 @@ export default function SettingsScreen() {
             </View>
             <TouchableOpacity
               style={styles.signInButton}
-              onPress={() => router.push("/(auth)/login")}
+              onPress={goLogin}
             >
               <Text style={styles.signInButtonText}>
                 {t("settings.signIn")}

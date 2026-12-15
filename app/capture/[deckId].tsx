@@ -5,6 +5,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { CaptureErrorCode, usePhotoCapture } from "@hooks/usePhotoCapture";
 import { useTheme } from "@hooks/useThemeColor";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -30,7 +31,7 @@ export default function CaptureScreen() {
   const s = usePhotoCapture(deckId);
 
   const goBack = () => router.back();
-  const goLogin = () => router.push("/(auth)/login");
+  const goLogin = useGoLogin();
   const goDeck = () => (router.canGoBack() ? router.back() : router.replace(`/deck/${deckId}` as never));
   const readText = async () => {
     const id = await s.saveReading();

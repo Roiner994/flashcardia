@@ -12,6 +12,7 @@ import { useTheme } from "@hooks/useThemeColor";
 import { useWatchLookup, WatchSelection } from "@hooks/useWatchLookup";
 import { compare, CompareResult } from "@lib/compare";
 import { extractYouTubeId, youtubeLinkAt } from "@lib/youtube";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -66,7 +67,7 @@ export default function YouTubeScreen() {
     }
   };
 
-  const goLogin = () => router.push("/(auth)/login");
+  const goLogin = useGoLogin();
 
   // Modo dictado: al terminar la línea el video se pausa y se espera lo que escribas.
   const handleTime = s.onTime;

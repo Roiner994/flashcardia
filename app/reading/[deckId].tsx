@@ -7,6 +7,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { CreateErrorCode, useReadingList } from "@hooks/useReadingList";
 import { useTheme } from "@hooks/useThemeColor";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -33,7 +34,7 @@ export default function ReadingListScreen() {
   const [panel, setPanel] = useState<Panel>(null);
 
   const goBack = () => router.back();
-  const goLogin = () => router.push("/(auth)/login");
+  const goLogin = useGoLogin();
   const openReading = (id: string) => router.push(`/reading/view/${id}` as never);
 
   const togglePanel = (next: Exclude<Panel, null>) => {

@@ -1,20 +1,24 @@
 import { LogoWithBackground } from "@components/LogoWithBackground";
 import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input";
+import { goalRoute, isGoal } from "@components/onboarding/goals";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { signInWithPassword, signUp, signInWithGoogleIdToken, startGoogleWeb } from "@lib/auth";
+import { safeNext, savePendingReturn } from "@lib/authReturn";
+import { useStore } from "@store/useStore";
 import {
   GoogleSignin,
   isErrorWithCode,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import { useRouter } from "expo-router";
-import React, { useEffect, useMemo, useState } from "react";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
+  BackHandler,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -24,6 +28,9 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+// Apple 4.8: el botón «Continuar con Apple» entra aquí (solo iOS) cuando se active; proyecto aparte.
+const APPLE_SIGN_IN_ENABLED = false;
 
 export default function LoginScreen() {
   const { t } = useTranslation();
@@ -49,6 +56,41 @@ export default function LoginScreen() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
+  const [emailOpen, setEmailOpen] = useState(false);
+
+  const { mode, goal: g, next } = useLocalSearchParams<{ mode?: string; goal?: string; next?: string }>();
+  const welcome = mode === "welcome";
+  const goal = isGoal(g) ? g : null;
+
+  const explore = () => router.replace("/(tabs)/explore");
+  const goBack = () =>
+    router.canGoBack() ? router.back() : router.replace((safeNext(next) ?? "/(tabs)") as never);
+  const leave = () => {
+    if (!welcome) return goBack();
+    router.replace("/(tabs)");
+    const r = goal ? goalRoute(goal) : null;
+    if (r) setTimeout(() => router.push(r as never), 0);
+  };
+
+  // La salida tras entrar la decide esta pantalla (correo, Google nativo o «ya tenía sesión»).
+  const session = useStore((st) => st.session);
+  const left = useRef(false);
+  useEffect(() => {
+    if (session && !left.current) {
+      left.current = true;
+      leave();
+    }
+  }, [session]);
+
+  // Android: en la bienvenida, Atrás es «Explorar sin cuenta».
+  useEffect(() => {
+    if (!welcome) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      explore();
+      return true;
+    });
+    return () => sub.remove();
+  }, [welcome]);
 
   async function handleAuth() {
     if (!email || !password) {
@@ -58,12 +100,8 @@ export default function LoginScreen() {
 
     setLoading(true);
     try {
-      if (isLogin) {
-        await signInWithPassword(email, password);
-      } else {
-        await signUp(email, password);
-        Alert.alert(t("common.success"), t("auth.checkEmail"));
-      }
+      const sess = isLogin ? await signInWithPassword(email, password) : await signUp(email, password);
+      if (!isLogin && !sess) Alert.alert(t("common.success"), t("auth.checkEmail"));
     } catch (error: any) {
       Alert.alert(t("common.error"), error.message);
     } finally {
@@ -74,6 +112,9 @@ export default function LoginScreen() {
   async function handleGoogleLogin() {
     if (Platform.OS === "web") {
       try {
+        savePendingReturn(
+          welcome ? { welcome: true, goal: goal ?? undefined } : { next: safeNext(next) ?? undefined },
+        );
         await startGoogleWeb();
       } catch (error: any) {
         Alert.alert(t("common.error"), error.message);
@@ -119,99 +160,127 @@ export default function LoginScreen() {
     }
   }
 
-  const googleLogout = async () => {
-    if (Platform.OS !== "web") {
-      await GoogleSignin.signOut();
-    }
-  }
-
   return (
     <SafeAreaView style={styles.container}>
+      <Stack.Screen options={{ gestureEnabled: !welcome }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={Platform.OS === "android" ? 10 : 0}
         style={{ flex: 1 }}
       >
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <View style={styles.header}>
-            <TouchableOpacity
-              onPress={() => router.replace("/(tabs)")}
-              style={styles.backButton}
-            >
-              <Ionicons name="close" size={24} color={colors.textSecondary} />
-            </TouchableOpacity>
-          </View>
+        <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+          <View style={styles.column}>
+            {!welcome && (
+              <View style={styles.header}>
+                <TouchableOpacity
+                  onPress={goBack}
+                  style={styles.backButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={t("common.back")}
+                  testID="auth-close"
+                >
+                  <Ionicons name="close" size={24} color={colors.textSecondary} />
+                </TouchableOpacity>
+              </View>
+            )}
 
-          <View style={styles.authHeader}>
-            <LogoWithBackground style={{ marginBottom: 20 }} />
-            <Text style={styles.authTitle}>
-              {isLogin ? t("auth.welcomeBack") : t("auth.join")}
-            </Text>
-            <Text style={styles.authSubtitle}>
-              {isLogin ? t("auth.signInSubtitle") : t("auth.signUpSubtitle")}
-            </Text>
-          </View>
-
-          <View style={styles.authForm}>
-            <Button
-              variant="google"
-              title={t("auth.continueGoogle")}
-              icon="logo-google"
-              onPress={handleGoogleLogin}
-              style={{ marginBottom: 24 }}
-            />
-
-            <View style={styles.dividerRow}>
-              <View style={styles.smallDivider} />
-              <Text style={styles.dividerText}>{t("auth.orEmail")}</Text>
-              <View style={styles.smallDivider} />
+            <View style={styles.authHeader}>
+              <LogoWithBackground style={{ marginBottom: 20 }} />
+              <Text style={styles.authTitle}>{t("auth.account.title")}</Text>
+              <Text style={styles.authSubtitle}>
+                {t(`auth.account.body.${welcome && goal ? goal : "home"}`)}
+              </Text>
             </View>
 
-            <Input
-              label={t("auth.email")}
-              placeholder="email@example.com"
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              leftIcon="mail-outline"
-            />
+            <View style={styles.authForm}>
+              <Button
+                variant="google"
+                title={t("auth.continueGoogle")}
+                icon="logo-google"
+                size="lg"
+                onPress={handleGoogleLogin}
+                style={{ marginBottom: 12 }}
+                testID="auth-google"
+              />
 
-            <Input
-              label={t("auth.password")}
-              placeholder="••••••••"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              leftIcon="lock-closed-outline"
-            />
+              {APPLE_SIGN_IN_ENABLED && null}
 
-            <Button
-              title={isLogin ? t("auth.signIn") : t("auth.createAccount")}
-              onPress={handleAuth}
-              loading={loading}
-              style={{ marginTop: 12 }}
-            />
+              <Button
+                variant="outline"
+                title={t("auth.account.continueEmail")}
+                icon="mail-outline"
+                size="lg"
+                onPress={() => {
+                  setEmailOpen(true);
+                  setIsLogin(false);
+                }}
+                testID="auth-email"
+              />
 
-            <TouchableOpacity
-              style={styles.toggleButton}
-              onPress={() => setIsLogin(!isLogin)}
-            >
-              <Text style={styles.toggleText}>
-                {isLogin ? t("auth.signUpPrompt") : t("auth.signInPrompt")}
-                <Text style={styles.toggleHighlight}>
-                  {isLogin ? t("auth.signUpLink") : t("auth.logInLink")}
+              {emailOpen && (
+                <View style={{ marginTop: 20 }}>
+                  <Input
+                    label={t("auth.email")}
+                    placeholder="email@example.com"
+                    value={email}
+                    onChangeText={setEmail}
+                    autoCapitalize="none"
+                    keyboardType="email-address"
+                    leftIcon="mail-outline"
+                  />
+
+                  <Input
+                    label={t("auth.password")}
+                    placeholder="••••••••"
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry
+                    leftIcon="lock-closed-outline"
+                  />
+
+                  <Button
+                    title={isLogin ? t("auth.signIn") : t("auth.createAccount")}
+                    onPress={handleAuth}
+                    loading={loading}
+                    style={{ marginTop: 12 }}
+                  />
+
+                  <TouchableOpacity style={styles.toggleButton} onPress={() => setIsLogin(!isLogin)}>
+                    <Text style={styles.toggleText}>
+                      {isLogin ? t("auth.signUpPrompt") : t("auth.signInPrompt")}
+                      <Text style={styles.toggleHighlight}>
+                        {isLogin ? t("auth.signUpLink") : t("auth.logInLink")}
+                      </Text>
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
+              {!(emailOpen && isLogin) && (
+                <TouchableOpacity
+                  style={styles.linkButton}
+                  onPress={() => {
+                    setEmailOpen(true);
+                    setIsLogin(true);
+                  }}
+                  hitSlop={12}
+                  testID="auth-have-account"
+                >
+                  <Text style={styles.linkText}>{t("auth.account.haveAccount")}</Text>
+                </TouchableOpacity>
+              )}
+
+              <TouchableOpacity
+                style={styles.linkButton}
+                onPress={welcome ? explore : goBack}
+                hitSlop={12}
+                testID="auth-explore"
+              >
+                <Text style={[styles.linkText, styles.linkStrong]}>
+                  {welcome ? t("auth.account.explore") : t("auth.account.notNow")}
                 </Text>
-              </Text>
-            </TouchableOpacity>
-
-            <Button
-              variant="ghost"
-              title={t("auth.continueGuest")}
-              onPress={() => router.replace("/(tabs)")}
-              style={{ marginTop: 32 }}
-              textStyle={styles.guestButtonText}
-            />
+              </TouchableOpacity>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -227,8 +296,14 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     scrollContent: {
       flexGrow: 1,
+      justifyContent: "center",
       padding: 24,
-      paddingBottom: 150,
+      paddingBottom: 48,
+    },
+    column: {
+      width: "100%",
+      maxWidth: 420,
+      alignSelf: "center",
     },
     header: {
       alignItems: "flex-end",
@@ -241,41 +316,27 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     authHeader: {
       alignItems: "center",
-      marginBottom: 40,
+      marginBottom: 28,
     },
     authTitle: {
+      fontFamily: "Outfit_700Bold",
       fontSize: 28,
-      fontWeight: "800",
+      lineHeight: 34,
+      letterSpacing: -0.6,
       color: colors.text,
       textAlign: "center",
       marginBottom: 8,
     },
     authSubtitle: {
+      fontFamily: "Outfit_400Regular",
       fontSize: 16,
       color: colors.textSecondary,
       textAlign: "center",
-      lineHeight: 24,
-      paddingHorizontal: 20,
+      lineHeight: 23,
+      paddingHorizontal: 8,
     },
     authForm: {
       width: "100%",
-    },
-    dividerRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      marginBottom: 24,
-    },
-    smallDivider: {
-      flex: 1,
-      height: 1,
-      backgroundColor: colors.border,
-    },
-    dividerText: {
-      fontSize: 12,
-      fontWeight: "600",
-      color: colors.textSecondary,
-      marginHorizontal: 12,
-      textTransform: "uppercase",
     },
     toggleButton: {
       marginTop: 24,
@@ -290,9 +351,17 @@ const createStyles = (colors: typeof Colors.light) =>
       color: colors.info,
       fontWeight: "700",
     },
-    guestButtonText: {
-      fontSize: 14,
-      color: colors.textSecondary,
+    linkButton: {
+      marginTop: 20,
+      alignItems: "center",
+      paddingVertical: 4,
+    },
+    linkText: {
+      fontSize: 16,
+      color: colors.text,
+      textDecorationLine: "underline",
+    },
+    linkStrong: {
       fontWeight: "600",
     },
   });

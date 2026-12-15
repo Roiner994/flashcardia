@@ -7,6 +7,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { MAX_RECORD_MS, PracticeErrorCode, usePronunciationSession } from "@hooks/usePronunciationSession";
 import { useTheme } from "@hooks/useThemeColor";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -35,7 +36,7 @@ export default function PracticeScreen() {
   const s = usePronunciationSession(deckId, cardId);
 
   const goBack = () => router.back();
-  const goLogin = () => router.push("/(auth)/login");
+  const goLogin = useGoLogin();
 
   const renderMessage = (
     title: string,

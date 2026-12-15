@@ -7,6 +7,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useReader } from "@hooks/useReader";
 import { useTheme } from "@hooks/useThemeColor";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,7 +23,7 @@ export default function ReaderScreen() {
   const r = useReader(readingId);
 
   const goBack = () => router.back();
-  const goLogin = () => router.push("/(auth)/login");
+  const goLogin = useGoLogin();
 
   const renderMessage = (title: string, body: string, actions: { label: string; onPress: () => void; outline?: boolean }[]) => (
     <View style={styles.message}>

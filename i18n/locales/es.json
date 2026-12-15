@@ -229,7 +229,20 @@
     "logInLink": "Inicia Sesión",
     "continueGuest": "Continuar como Invitado",
     "fillAll": "Por favor completa todos los campos",
-    "checkEmail": "¡Revisa tu correo para confirmar!"
+    "checkEmail": "¡Revisa tu correo para confirmar!",
+    "account": {
+      "title": "Crea tu cuenta para guardar tus palabras",
+      "body": {
+        "series": "Así las palabras de tu serie quedan guardadas y las practicas en el teléfono, la web o la extensión.",
+        "youtube": "Así las palabras de tus videos de YouTube quedan guardadas y las practicas en el teléfono, la web o la extensión.",
+        "deck": "Así guardas lo que practicas con tus libros y mazos, y sigues desde cualquier aparato.",
+        "home": "Tus palabras quedan guardadas y las practicas en el teléfono, la web o la extensión."
+      },
+      "continueEmail": "Continuar con correo",
+      "haveAccount": "Ya tengo cuenta",
+      "explore": "Explorar sin cuenta",
+      "notNow": "Ahora no"
+    }
   },
   "challenge": {
     "setupTitle": "Configuración del Reto",

@@ -5,7 +5,7 @@ import {
     DefaultTheme,
     ThemeProvider,
 } from "expo-router/react-navigation";
-import { SplashScreen, Stack, useRouter, useSegments } from "expo-router";
+import { SplashScreen, Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -28,9 +28,8 @@ export const unstable_settings = {
 };
 
 export default function RootLayout() {
-  const { session, checkSession, initAuthListener, loadSettings, themeMode, hasSeenOnboarding } = useStore();
+  const { checkSession, initAuthListener, loadSettings, themeMode, hasSeenOnboarding } = useStore();
   const systemColorScheme = useColorScheme();
-  const segments = useSegments();
   const router = useRouter();
   const [isAppReady, setIsAppReady] = useState(false);
   const [fontsLoaded] = useFonts({
@@ -73,14 +72,7 @@ export default function RootLayout() {
         return;
     }
 
-    if (!session) return;
-    const inAuthGroup = (segments[0] as string) === "(auth)";
-
-    // Redirect authenticated users away from the auth screens (login)
-    if (session && inAuthGroup) {
-      router.replace("/(tabs)");
-    }
-  }, [session, segments, router, isAppReady, fontsLoaded, hasSeenOnboarding]);
+  }, [router, isAppReady, fontsLoaded, hasSeenOnboarding]);
 
   if (!isAppReady || !fontsLoaded) {
     return null;
