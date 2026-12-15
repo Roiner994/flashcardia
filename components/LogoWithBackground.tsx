@@ -48,10 +48,5 @@ const createStyles = (colors: typeof Colors.light) =>
       backgroundColor: colors.brandInk,
       alignItems: "center",
       justifyContent: "center",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.18,
-      shadowRadius: 12,
-      elevation: 5,
     },
   });

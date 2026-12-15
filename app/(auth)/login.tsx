@@ -186,9 +186,9 @@ export default function LoginScreen() {
 
             <View style={styles.authHeader}>
               <LogoWithBackground style={{ marginBottom: 20 }} />
-              <Text style={styles.authTitle}>{t("auth.account.title")}</Text>
+              <Text style={styles.authTitle}>{emailOpen && isLogin ? t("auth.welcomeBack") : t("auth.account.title")}</Text>
               <Text style={styles.authSubtitle}>
-                {t(`auth.account.body.${welcome && goal ? goal : "home"}`)}
+                {emailOpen && isLogin ? t("auth.signInSubtitle") : t(`auth.account.body.${welcome && goal ? goal : "home"}`)}
               </Text>
             </View>
 
@@ -242,7 +242,7 @@ export default function LoginScreen() {
                     title={isLogin ? t("auth.signIn") : t("auth.createAccount")}
                     onPress={handleAuth}
                     loading={loading}
-                    style={{ marginTop: 12 }}
+                    style={{ marginTop: 12, shadowOpacity: 0, elevation: 0, boxShadow: "none" } as any}
                   />
 
                   <TouchableOpacity style={styles.toggleButton} onPress={() => setIsLogin(!isLogin)}>

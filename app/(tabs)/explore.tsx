@@ -143,6 +143,10 @@ export default function ExploreScreen() {
   };
 
   const handleFork = async (deckId: string) => {
+    if (!session?.user?.id) {
+      goLogin();
+      return;
+    }
     router.push({
       pathname: "/community-import/[deckId]",
       params: { deckId },
