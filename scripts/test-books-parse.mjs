@@ -9,12 +9,13 @@ const src = new URL('../lib/books/', import.meta.url);
 const cache = new URL('../node_modules/.cache/books-test/', import.meta.url);
 mkdirSync(cache, { recursive: true });
 for (const file of readdirSync(src).filter((f) => f.endsWith('.ts'))) {
-  if (file === 'pdf.ts') continue; // la versión nativa solo lanza «pdf_web_only»
-  const name = file === 'pdf.web.ts' ? 'pdf' : file.replace(/\.ts$/, '');
+  if (file === 'pdf.ts' || file === 'cover.ts') continue; // las versiones nativas (pdf_web_only; portada sin lienzo)
+  const name = file === 'pdf.web.ts' ? 'pdf' : file === 'cover.web.ts' ? 'cover' : file.replace(/\.ts$/, '');
   const js = ts.transpileModule(readFileSync(new URL(file, src), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   writeFileSync(new URL(`${name}.mjs`, cache), js.replace(/from ["']\.\/(\w+)["']/g, 'from "./$1.mjs"'));
 }
 const { parseBook } = await import(new URL('parseBook.mjs', cache));
+const { parseEpub } = await import(new URL('epub.mjs', cache));
 const { finalizeChapters, MAX_FILE_BYTES } = await import(new URL('splitText.mjs', cache));
 const fx = (name) => {
   const buf = readFileSync(new URL(`./fixtures/books/${name}`, import.meta.url));
@@ -29,6 +30,9 @@ check('tiny.epub → 2 capítulos con título, autor y sin la navegación', epub
 check('tiny.epub decodifica entidades y quita el título repetido', epub.chapters[0].body.includes('Café & “quotes” — done.') && !epub.chapters[0].body.startsWith('Chapter One'));
 check('drm.epub → drm', (await code(parseBook(fx('drm.epub')))) === 'drm');
 check('notabook.epub → bad_format', (await code(parseBook(fx('notabook.epub')))) === 'bad_format');
+const withCover = parseEpub(new Uint8Array(readFileSync(new URL('./fixtures/books/cover.epub', import.meta.url))));
+check('cover.epub → trae la portada (png) aunque el href tenga espacios', withCover.cover?.mime === 'image/png' && withCover.cover.bytes.length > 50 && withCover.cover.bytes[1] === 0x50 && withCover.chapters.length === 2);
+check('tiny.epub sin portada → sin imagen', parseEpub(new Uint8Array(readFileSync(new URL('./fixtures/books/tiny.epub', import.meta.url)))).cover === undefined);
 const txt = await parseBook(fx('tiny.txt'));
 check('tiny.txt → 3 capítulos por encabezados', txt.chapters.length === 3 && txt.chapters[1].title === 'Chapter 2' && txt.format === 'txt', JSON.stringify(txt.chapters.map((c) => c.title)));
 const flat = await parseBook(fx('noheadings.txt'));

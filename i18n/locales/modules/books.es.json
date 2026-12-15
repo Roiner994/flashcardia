@@ -158,6 +158,7 @@
       "book_limit": "Llegaste a 20 libros; borra alguno.",
       "network": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
-    }
+    },
+    "coverFound": "Portada encontrada en el archivo"
   }
 }

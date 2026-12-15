@@ -23,7 +23,8 @@ const paragraph = (n, len = 420) => {
 
 // ---- EPUB ----
 const xhtml = (title, paragraphs) => `<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>${title}</title></head><body><h2>${title}</h2>${paragraphs.map((p) => `<p>${p}</p>`).join('\n')}</body></html>`;
-function epub({ drm = false } = {}) {
+const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+function epub({ drm = false, cover = false } = {}) {
   const files = {
     mimetype: [strToU8('application/epub+zip'), { level: 0 }],
     'META-INF/container.xml': strToU8('<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'),
@@ -32,11 +33,16 @@ function epub({ drm = false } = {}) {
     'OEBPS/ch1.xhtml': strToU8(xhtml('Chapter One', [paragraph(0), paragraph(1), 'Caf&eacute; &amp; &#8220;quotes&#8221; &mdash; done.'])),
     'OEBPS/ch2.xhtml': strToU8(xhtml('Chapter Two', [paragraph(2), paragraph(3)])),
   };
+  if (cover) {
+    files['OEBPS/content.opf'] = strToU8(`<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Tiny Tale</dc:title><dc:creator>A. Writer</dc:creator><meta name="cover" content="cover-img"/></metadata><manifest><item id="cover-img" href="images/cover%20art.png" media-type="image/png"/><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="c1" href="ch1.xhtml" media-type="application/xhtml+xml"/><item id="c2" href="ch2.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="nav"/><itemref idref="c1"/><itemref idref="c2"/></spine></package>`);
+    files['OEBPS/images/cover art.png'] = [new Uint8Array(PNG_1X1), { level: 0 }];
+  }
   if (drm) files['META-INF/encryption.xml'] = strToU8('<encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container"/>');
   return zipSync(files);
 }
 save('tiny.epub', epub());
 save('drm.epub', epub({ drm: true }));
+save('cover.epub', epub({ cover: true }));
 save('notabook.epub', Buffer.from('This is plain text that only pretends to be an EPUB file. '.repeat(10)));
 
 // ---- TXT ----

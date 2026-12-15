@@ -15,6 +15,7 @@ export interface BookSummary {
     description: string;
     level: BookLevel | null;
     cover: BookCoverTone;
+    has_cover?: boolean;
     origin: 'default' | 'user';
     status: BookStatus;
     chapter_count: number;
@@ -79,6 +80,7 @@ export interface UploadPayload {
     level: BookLevel | null;
     source_format: 'epub' | 'txt' | 'pdf';
     chapters: { title: string; body: string }[];
+    cover_image?: string;
 }
 
 /** Rutas públicas: con sesión va el token (para ver tu progreso); sin sesión, la lectura anónima. */
@@ -118,6 +120,10 @@ export const BooksService = {
     reviewQueue: () => apiFetch<ReviewBook[]>('/api/books/review'),
     review: (id: string, decision: 'approve' | 'reject', note = '') => post<{ status: BookStatus }>(`/api/books/${encodeURIComponent(id)}/review`, { decision, note }),
 };
+
+/** Dirección de la imagen de portada (pública), o null si el libro no tiene. */
+export const bookCoverUrl = (book: { id: string; has_cover?: boolean }): string | null =>
+    book.has_cover && API_URL ? `${API_URL}/api/books/${encodeURIComponent(book.id)}/cover` : null;
 
 /** ~900 caracteres por minuto de lectura (inglés para quien aprende). */
 export const readingMinutes = (chars: number) => Math.max(1, Math.round(chars / 900));

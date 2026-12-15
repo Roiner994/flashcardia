@@ -158,6 +158,7 @@
       "book_limit": "You've reached 20 books; delete one.",
       "network": "No connection. Check your internet and try again.",
       "unknown": "Something went wrong. Try again."
-    }
+    },
+    "coverFound": "Cover found in the file"
   }
 }

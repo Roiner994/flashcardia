@@ -1,3 +1,4 @@
+import { prepareCover } from './cover';
 import { parseEpub } from './epub';
 import { extractPdfText } from './pdf';
 import { BookParseFailure, checkText, finalizeChapters, MAX_FILE_BYTES, normalizeText, ParsedChapter, splitChapters } from './splitText';
@@ -13,6 +14,8 @@ export interface ParsedBook {
     author: string;
     format: 'epub' | 'txt' | 'pdf';
     chapters: ParsedChapter[];
+    /** Portada del EPUB ya reducida (JPEG/PNG en base64), si la trae. */
+    cover?: string | null;
 }
 
 const baseName = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').trim().slice(0, 120);
@@ -52,7 +55,8 @@ export async function parseBook(file: BookFile): Promise<ParsedBook> {
     if (ext === 'epub') {
         const epub = parseEpub(bytes);
         checkText(epub.chapters.map((c) => c.body).join('\n\n'));
-        return { title: epub.title || baseName(file.name), author: epub.author ?? '', format: 'epub', chapters: epub.chapters };
+        const cover = epub.cover ? await prepareCover(epub.cover.bytes, epub.cover.mime) : null;
+        return { title: epub.title || baseName(file.name), author: epub.author ?? '', format: 'epub', chapters: epub.chapters, cover };
     }
 
     let raw: string;

@@ -37,7 +37,28 @@ const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}\\s*=\\
 const SKIP_NAME = /(^|\/)(toc|nav|cover|titlepage|title|copyright|colophon|imprint|licen[cs]e|footnotes?|pg-header|pg-footer)[^/]*$/i;
 
 /** Lee un EPUB: título, autor y los capítulos del spine en orden. */
-export function parseEpub(bytes: Uint8Array): { title?: string; author?: string; chapters: ParsedChapter[] } {
+export interface EpubCover {
+    bytes: Uint8Array;
+    mime: 'image/jpeg' | 'image/png';
+}
+
+/** Busca la imagen de portada en el manifiesto (EPUB 3: properties="cover-image"; EPUB 2: <meta name="cover">). */
+function findCover(opf: string, manifest: Map<string, { href: string; type: string; props: string }>, base: string, bytes: Uint8Array): EpubCover | undefined {
+    const metaId = (opf.match(/<meta\b[^>]*>/gi) ?? []).map((t) => (attr(t, 'name')?.toLowerCase() === 'cover' ? attr(t, 'content') : null)).find(Boolean);
+    const item = [...manifest.values()].find((i) => /\bcover-image\b/.test(i.props)) ?? (metaId ? manifest.get(metaId) : undefined);
+    if (!item || !/^image\/(jpeg|png)$/i.test(item.type)) return undefined;
+    const names = new Set([base + item.href, item.href]);
+    try {
+        const found = unzipSync(bytes, { filter: (f) => names.has(f.name) && f.originalSize <= 6_000_000 });
+        const data = found[base + item.href] ?? found[item.href];
+        if (!data) return undefined;
+        return { bytes: data, mime: /png/i.test(item.type) ? 'image/png' : 'image/jpeg' };
+    } catch {
+        return undefined;
+    }
+}
+
+export function parseEpub(bytes: Uint8Array): { title?: string; author?: string; cover?: EpubCover; chapters: ParsedChapter[] } {
     let files: Record<string, Uint8Array>;
     try {
         files = unzipSync(bytes, { filter: (f) => !/\.(jpe?g|png|gif|svg|webp|ttf|otf|woff2?|mp3|mp4)$/i.test(f.name) });
@@ -79,5 +100,5 @@ export function parseEpub(bytes: Uint8Array): { title?: string; author?: string;
         const body = heading && text.startsWith(heading) ? text.slice(heading.length).replace(/^\s+/, '') : text;
         chapters.push({ title: heading || `Chapter ${chapters.length + 1}`, body });
     }
-    return { title: meta('title'), author: meta('creator'), chapters: finalizeChapters(chapters) };
+    return { title: meta('title'), author: meta('creator'), cover: findCover(opf, manifest, base, bytes), chapters: finalizeChapters(chapters) };
 }

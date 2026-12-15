@@ -5,7 +5,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { ApiError } from "@services/ApiClient";
-import { BookDetail, BooksService, readingMinutes, ReportReason } from "@services/BooksService";
+import { BookDetail, BooksService, bookCoverUrl, readingMinutes, ReportReason } from "@services/BooksService";
 import { DataService } from "@services/DataService";
 import { useStore } from "@store/useStore";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -181,7 +181,7 @@ export default function BookScreen() {
     return (
       <View style={styles.article}>
         <View style={styles.hero}>
-          <BookCover title={b.title} tone={b.cover} level={b.level} size="lg" />
+          <BookCover title={b.title} tone={b.cover} level={b.level} size="lg" imageUrl={bookCoverUrl(b)} />
           <View style={styles.heroInfo}>
             <Text style={styles.title} accessibilityRole="header">
               {b.title}

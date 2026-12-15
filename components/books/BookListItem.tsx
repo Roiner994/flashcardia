@@ -1,7 +1,7 @@
 import { BookCover } from "@components/books/BookCover";
 import { Colors } from "@constants/Colors";
 import { useTheme } from "@hooks/useThemeColor";
-import { BookSummary, readingMinutes } from "@services/BooksService";
+import { BookSummary, bookCoverUrl, readingMinutes } from "@services/BooksService";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -35,7 +35,7 @@ export function BookListItem({ book, onPress, extra, footer }: Props) {
         accessibilityRole="button"
         accessibilityLabel={`${book.title}. ${book.author}. ${meta}`}
       >
-        <BookCover title={book.title} tone={book.cover} level={book.level} />
+        <BookCover title={book.title} tone={book.cover} level={book.level} imageUrl={bookCoverUrl(book)} />
         <View style={styles.info}>
           <Text style={styles.title} numberOfLines={2}>
             {book.title}

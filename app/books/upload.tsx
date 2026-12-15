@@ -12,7 +12,7 @@ import * as DocumentPicker from "expo-document-picker";
 import { Stack, useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Image, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 type Phase = "idle" | "reading" | "preview" | "uploading" | "error";
@@ -81,7 +81,7 @@ export default function UploadBookScreen() {
     setPhase("uploading");
     setError(null);
     try {
-      const out = await BooksService.upload({ title: title.trim(), author: author.trim(), level, source_format: parsed.format, chapters: parsed.chapters });
+      const out = await BooksService.upload({ title: title.trim(), author: author.trim(), level, source_format: parsed.format, chapters: parsed.chapters, ...(parsed.cover ? { cover_image: parsed.cover } : {}) });
       router.replace(`/books/${out.id}` as never);
     } catch (e) {
       console.error("Failed to upload book", e);
@@ -131,6 +131,14 @@ export default function UploadBookScreen() {
               </TouchableOpacity>
             ))}
           </View>
+          {parsed.cover ? (
+            <Image
+              source={{ uri: `data:image/${parsed.cover.startsWith("iVBOR") ? "png" : "jpeg"};base64,${parsed.cover}` }}
+              style={styles.coverPreview}
+              resizeMode="cover"
+              accessibilityLabel={t("books.upload.coverFound")}
+            />
+          ) : null}
           <Text style={styles.heading}>{t("books.chapters", { count: parsed.chapters.length })}</Text>
           <View style={styles.list}>
             {parsed.chapters.slice(0, 5).map((c, i) => (
@@ -199,6 +207,7 @@ const createStyles = (colors: typeof Colors.light) =>
     chipTextActive: { color: colors.white },
     list: { backgroundColor: colors.surface, borderRadius: 14, padding: 14, gap: 6 },
     chapterLine: { color: colors.text, fontSize: 14 },
+    coverPreview: { width: 88, height: 132, borderRadius: 12, alignSelf: "flex-start" },
     errorText: { color: colors.error, fontSize: 14 },
     errorBox: { flexDirection: "row", alignItems: "flex-start", gap: 10, backgroundColor: colors.surface, borderRadius: 14, padding: 14 },
     errorBoxText: { flex: 1, color: colors.text, fontSize: 15, lineHeight: 22 },
