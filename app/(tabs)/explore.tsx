@@ -2,6 +2,7 @@ import { Colors } from "@constants/Colors";
 import { CENTERED_COLUMN } from "@constants/AppConstants";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { useRouter } from "expo-router";
 import { SocialService } from "@services/SocialService";
 import { useStore } from "@store/useStore";
@@ -24,6 +25,7 @@ const PAGE_SIZE = 20;
 
 export default function ExploreScreen() {
   const router = useRouter();
+  const goLogin = useGoLogin();
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useTranslation();
@@ -87,7 +89,7 @@ export default function ExploreScreen() {
 
   const handleLike = async (deckId: string) => {
     if (!session?.user?.id) {
-      router.push("/(auth)/login");
+      goLogin();
       return;
     }
 
@@ -141,6 +143,10 @@ export default function ExploreScreen() {
   };
 
   const handleFork = async (deckId: string) => {
+    if (!session?.user?.id) {
+      goLogin();
+      return;
+    }
     router.push({
       pathname: "/community-import/[deckId]",
       params: { deckId },

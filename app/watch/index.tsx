@@ -9,6 +9,7 @@ import { CompanionMode, Heard, useCompanion } from "@hooks/useCompanion";
 import { useTheme } from "@hooks/useThemeColor";
 import { useWatchLookup } from "@hooks/useWatchLookup";
 import { getSession } from "@lib/auth";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -39,7 +40,7 @@ export default function CompanionScreen() {
       .catch(() => setLoggedIn(false));
   }, []);
 
-  const goLogin = () => router.push("/(auth)/login");
+  const goLogin = useGoLogin();
 
   const begin = useCallback(async () => {
     setPhase("watching");

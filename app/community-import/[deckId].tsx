@@ -7,6 +7,7 @@ import { useTheme } from "@hooks/useThemeColor";
 import { SocialService } from "@services/SocialService";
 import { useStore } from "@store/useStore";
 import { PublicDeckPreviewCard, PublicDeckPreviewResponse } from "@types";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { memo, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -113,6 +114,7 @@ const PreviewCardRow = memo(function PreviewCardRow({
 export default function CommunityImportScreen() {
   const { deckId } = useLocalSearchParams<{ deckId: string }>();
   const router = useRouter();
+  const goLogin = useGoLogin();
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useTranslation();
@@ -189,7 +191,7 @@ export default function CommunityImportScreen() {
     if (!preview) return;
 
     if (!session?.user?.id) {
-      router.push("/(auth)/login");
+      goLogin();
       return;
     }
 

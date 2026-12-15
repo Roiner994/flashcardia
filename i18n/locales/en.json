@@ -229,7 +229,20 @@
     "logInLink": "Log In",
     "continueGuest": "Continue as Guest",
     "fillAll": "Please fill in all fields",
-    "checkEmail": "Check your email for the confirmation link!"
+    "checkEmail": "Check your email for the confirmation link!",
+    "account": {
+      "title": "Create your account to save your words",
+      "body": {
+        "series": "So the words from your show stay saved and you can practice them on your phone, the web or the extension.",
+        "youtube": "So the words from your YouTube videos stay saved and you can practice them on your phone, the web or the extension.",
+        "deck": "So what you practice with your books and decks stays saved, on any device.",
+        "home": "Your words stay saved and you can practice them on your phone, the web or the extension."
+      },
+      "continueEmail": "Continue with email",
+      "haveAccount": "I already have an account",
+      "explore": "Explore without an account",
+      "notNow": "Not now"
+    }
   },
   "challenge": {
     "setupTitle": "Challenge Setup",

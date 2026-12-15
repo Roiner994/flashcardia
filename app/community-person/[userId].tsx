@@ -2,6 +2,7 @@ import { Button } from "@components/ui/Button";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SocialService } from "@services/SocialService";
 import { useStore } from "@store/useStore";
@@ -96,6 +97,7 @@ function PersonDeckCard({
 export default function CommunityPersonScreen() {
   const { userId } = useLocalSearchParams<{ userId: string }>();
   const router = useRouter();
+  const goLogin = useGoLogin();
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useTranslation();
@@ -140,7 +142,7 @@ export default function CommunityPersonScreen() {
 
   const handleLike = async (deckId: string) => {
     if (!session?.user?.id) {
-      router.push("/(auth)/login");
+      goLogin();
       return;
     }
 

@@ -9,6 +9,7 @@ import { useMagicCard } from "@hooks/useMagicCard";
 import { useSpeechRecognition } from "@hooks/useSpeechRecognition";
 import { useTheme } from "@hooks/useThemeColor";
 import { useStore } from "@store/useStore";
+import { useGoLogin } from "@hooks/useGoLogin";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import LottieView from "lottie-react-native";
 
@@ -39,6 +40,7 @@ export default function DeckDetailScreen() {
     initialMagicWord?: string;
   }>();
   const router = useRouter();
+  const goLogin = useGoLogin();
   // Custom Hook for Magic Logic
   const {
     magicWord,
@@ -501,7 +503,7 @@ export default function DeckDetailScreen() {
           alertConfig.login
             ? () => {
                 setAlertVisible(false);
-                router.push("/(auth)/login");
+                goLogin();
               }
             : undefined
         }

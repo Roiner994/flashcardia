@@ -26,3 +26,7 @@ export function goalRoute(goal: OnboardingGoal): string | null {
       return null;
   }
 }
+
+export function isGoal(v: unknown): v is OnboardingGoal {
+  return ONBOARDING_GOALS.some((g) => g.goal === v);
+}

@@ -44,6 +44,13 @@ export default function OnboardingScreen() {
 
   const finish = useCallback(async (chosen: OnboardingGoal | null) => {
     await completeOnboarding(chosen ?? undefined);
+    if (!useStore.getState().session) {
+      router.replace({
+        pathname: "/(auth)/login",
+        params: chosen ? { mode: "welcome", goal: chosen } : { mode: "welcome" },
+      });
+      return;
+    }
     router.replace("/(tabs)");
     const route = chosen ? goalRoute(chosen) : null;
     if (route) setTimeout(() => router.push(route as never), 0);

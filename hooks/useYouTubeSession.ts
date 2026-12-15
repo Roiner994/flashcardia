@@ -1,5 +1,6 @@
 import { buildLines, CaptionLine, isSilentLine } from '@lib/captions';
 import { YouTubeError, YouTubeErrorCode, YouTubeService } from '@services/YouTubeService';
+import { useStore } from '@store/useStore';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type YouTubePhase = 'loading' | 'ready' | 'error';
@@ -28,6 +29,8 @@ export function useYouTubeSession(videoId: string | null) {
     const [es, setEs] = useState<Record<number, string>>({});
     const [translating, setTranslating] = useState(false);
     const [reload, setReload] = useState(0);
+    // Si entra (o sale) una sesión, se vuelve a pedir: un «sesión vencida» anterior ya no vale.
+    const sessionKey = useStore((st) => st.session?.user?.id ?? null);
     const pending = useRef(new Set<number>());
     const failedTranslate = useRef(false);
 
@@ -55,7 +58,7 @@ export function useYouTubeSession(videoId: string | null) {
         return () => {
             cancelled = true;
         };
-    }, [videoId, reload]);
+    }, [videoId, reload, sessionKey]);
 
     const index = useMemo(() => {
         if (!lines.length) return -1;
