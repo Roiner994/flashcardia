@@ -1,27 +1,28 @@
 import type { Ionicons } from "@expo/vector-icons";
 
-/** Dónde se encuentra la persona con el inglés (pantalla 4 de la bienvenida). */
-export type OnboardingGoal = "series" | "youtube" | "reading" | "unsure";
+/** Con qué quiere empezar la persona (pantalla 4 de la bienvenida). */
+export type OnboardingGoal = "series" | "youtube" | "deck" | "home";
 
 export const ONBOARDING_GOALS: { goal: OnboardingGoal; icon: keyof typeof Ionicons.glyphMap }[] = [
   { goal: "series", icon: "tv-outline" },
   { goal: "youtube", icon: "logo-youtube" },
-  { goal: "reading", icon: "book-outline" },
-  { goal: "unsure", icon: "compass-outline" },
+  { goal: "deck", icon: "albums-outline" },
+  { goal: "home", icon: "home-outline" },
 ];
 
 /**
- * Primera acción al terminar la bienvenida.
- * «reading» va a Explorar hasta que el módulo Libros llegue a main; entonces: "/books".
+ * Primera pantalla al terminar la bienvenida; null = quedarse en el inicio.
+ * Cuando el módulo Libros llegue a main se puede sumar «Leer un libro» → "/books".
  */
-export function goalRoute(goal: OnboardingGoal): string {
+export function goalRoute(goal: OnboardingGoal): string | null {
   switch (goal) {
     case "series":
       return "/watch";
     case "youtube":
       return "/watch/youtube";
-    case "reading":
-    case "unsure":
+    case "deck":
       return "/(tabs)/explore";
+    case "home":
+      return null;
   }
 }

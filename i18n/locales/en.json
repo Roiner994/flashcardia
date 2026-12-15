@@ -310,45 +310,35 @@
     "start": "Get started",
     "s1": {
       "title": "Learn English with your own words",
-      "body": "No generic course: every word or phrase you run into becomes a card in your deck.",
-      "meaning": "deshacerse de"
+      "body": "No generic course: every word or phrase you run into becomes a card in your deck."
     },
     "s2": {
       "title": "Capture them wherever they show up",
-      "body": "While you watch your show or YouTube, read a book, snap a photo or browse on your computer with the extension.",
-      "deck": "your deck",
-      "series": "Your show",
-      "youtube": "YouTube",
-      "books": "Books",
-      "photo": "Photo",
-      "extension": "PC extension"
+      "body": "While you watch your show or YouTube, read a book, snap a photo or browse on your computer with the extension."
     },
     "s3": {
       "title": "Practice with what's yours",
       "body": "Your deck turns into practice: say it out loud, play games and write what you hear.",
-      "speak": "Speak",
-      "games": "Games",
-      "dictation": "Dictation",
       "wellSaid": "Well said!"
     },
     "s4": {
-      "title": "Where do you run into English?",
-      "body": "We'll take you straight there so you can capture your first word. You can change it anytime.",
+      "title": "What do you want to start with?",
+      "body": "Pick one and we'll take you there. You'll find everything else in the app later.",
       "series": {
-        "title": "Shows and movies",
-        "body": "Your phone listens to the TV and shows the subtitles"
+        "title": "Watch a show or movie",
+        "body": "Keep your phone next to the TV: it shows what they say and you save what you don't get"
       },
       "youtube": {
-        "title": "YouTube",
-        "body": "Watch with dual subtitles and tap to save"
+        "title": "Watch a YouTube video",
+        "body": "Watch with English and Spanish subtitles, and tap a word to save it"
       },
-      "reading": {
-        "title": "Books and articles",
-        "body": "Read with a one-tap dictionary and save phrases"
+      "deck": {
+        "title": "Practice with a ready-made deck",
+        "body": "Pick a community deck and start practicing today"
       },
-      "unsure": {
-        "title": "Not sure yet",
-        "body": "Start with a ready-made community deck"
+      "home": {
+        "title": "Just show me the app first",
+        "body": "We'll leave you on the home screen"
       }
     }
   },

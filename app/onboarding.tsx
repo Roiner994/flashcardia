@@ -6,7 +6,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { GoalPicker } from "@components/onboarding/GoalPicker";
 import { goalRoute, OnboardingGoal } from "@components/onboarding/goals";
-import { SCENE_HEIGHT, SceneCapture, ScenePractice, SceneYourWords } from "@components/onboarding/Scenes";
+import { SceneCapture, ScenePractice, SceneWatch } from "@components/onboarding/IllustratedScenes";
 import { Button } from "@components/ui/Button";
 import { useTheme } from "@hooks/useThemeColor";
 import { useStore } from "@store/useStore";
@@ -33,9 +33,8 @@ export default function OnboardingScreen() {
   const [goal, setGoal] = useState<OnboardingGoal | null>(null);
 
   const colW = Math.min(winW, MAX_W);
-  const sceneW = Math.min(colW - 48, 340);
-  // En pantallas bajas (iPhone SE) la escena se achica para que los botones no se vayan abajo.
-  const sceneScale = winH < 720 ? Math.max(0.78, (winH - 420) / SCENE_HEIGHT) : 1;
+  // Ilustración cuadrada: se achica en pantallas bajas (iPhone SE) para que los botones no se vayan abajo.
+  const sceneSize = Math.max(200, Math.min(colW - 32, 340, winH - 400));
 
   const go = useCallback((to: number) => {
     if (to < 0 || to >= STEPS) return;
@@ -46,7 +45,8 @@ export default function OnboardingScreen() {
   const finish = useCallback(async (chosen: OnboardingGoal | null) => {
     await completeOnboarding(chosen ?? undefined);
     router.replace("/(tabs)");
-    if (chosen) setTimeout(() => router.push(goalRoute(chosen) as never), 0);
+    const route = chosen ? goalRoute(chosen) : null;
+    if (route) setTimeout(() => router.push(route as never), 0);
   }, [completeOnboarding, router]);
 
   // Android: Atrás retrocede una pantalla en vez de salir.
@@ -72,9 +72,9 @@ export default function OnboardingScreen() {
   const Entering = (dir === 1 ? FadeInRight : FadeInLeft).duration(340);
 
   const scene =
-    step === 0 ? <SceneYourWords width={sceneW} /> :
-    step === 1 ? <SceneCapture width={sceneW} /> :
-    step === 2 ? <ScenePractice width={sceneW} /> : null;
+    step === 0 ? <SceneWatch size={sceneSize} /> :
+    step === 1 ? <SceneCapture size={sceneSize} /> :
+    step === 2 ? <ScenePractice size={sceneSize} /> : null;
 
   return (
     <SafeAreaView style={[s.safe, { backgroundColor: colors.background }]}>
@@ -101,8 +101,8 @@ export default function OnboardingScreen() {
             <Animated.View key={step} entering={Entering} style={s.stage}>
               {scene ? (
                 <>
-                  <View style={[s.sceneBox, { height: SCENE_HEIGHT * sceneScale }]}>
-                    <View style={{ transform: [{ scale: sceneScale }] }}>{scene}</View>
+                  <View style={[s.sceneBox, { height: sceneSize }]}>
+                    {scene}
                   </View>
                   <Text style={[s.title, { color: colors.text }]}>{t(`onboarding.s${step + 1}.title`)}</Text>
                   <Text style={[s.desc, { color: colors.textSecondary }]}>{t(`onboarding.s${step + 1}.body`)}</Text>
@@ -154,7 +154,7 @@ const s = StyleSheet.create({
   skip: { fontFamily: "Outfit_500Medium", fontSize: 15 },
   body: { flex: 1, justifyContent: "center" },
   stage: { alignItems: "center" },
-  sceneBox: { justifyContent: "center", alignItems: "center", marginBottom: 32 },
+  sceneBox: { justifyContent: "center", alignItems: "center", marginBottom: 20 },
   goalStage: { alignSelf: "stretch" },
   title: {
     fontFamily: "Outfit_700Bold",

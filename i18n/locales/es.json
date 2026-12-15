@@ -310,45 +310,35 @@
     "start": "Empezar",
     "s1": {
       "title": "Aprende inglés con tus palabras",
-      "body": "Nada de curso genérico: cada palabra o frase que te encuentras se vuelve una tarjeta de tu mazo.",
-      "meaning": "deshacerse de"
+      "body": "Nada de curso genérico: cada palabra o frase que te encuentras se vuelve una tarjeta de tu mazo."
     },
     "s2": {
       "title": "Captúralas donde aparezcan",
-      "body": "Mientras ves tu serie o YouTube, lees un libro, tomas una foto o navegas en la PC con la extensión.",
-      "deck": "tu mazo",
-      "series": "Tu serie",
-      "youtube": "YouTube",
-      "books": "Libros",
-      "photo": "Foto",
-      "extension": "Extensión de PC"
+      "body": "Mientras ves tu serie o YouTube, lees un libro, tomas una foto o navegas en la PC con la extensión."
     },
     "s3": {
       "title": "Practica con lo tuyo",
       "body": "Tu mazo se convierte en práctica: pronuncia en voz alta, juega y escribe lo que escuchas.",
-      "speak": "Pronunciar",
-      "games": "Juegos",
-      "dictation": "Dictado",
       "wellSaid": "¡Bien dicho!"
     },
     "s4": {
-      "title": "¿Dónde te encuentras con el inglés?",
-      "body": "Te llevamos directo ahí para que captures tu primera palabra. Lo puedes cambiar cuando quieras.",
+      "title": "¿Con qué quieres empezar?",
+      "body": "Elige una y te llevamos ahí. Todo lo demás lo encuentras después en la app.",
       "series": {
-        "title": "Series y películas",
-        "body": "El teléfono escucha la tele y te muestra los subtítulos"
+        "title": "Ver una serie o película",
+        "body": "Deja el teléfono junto a la tele: te muestra lo que dicen y guardas lo que no entiendas"
       },
       "youtube": {
-        "title": "YouTube",
-        "body": "Ve videos con subtítulos dobles y toca para guardar"
+        "title": "Ver un video de YouTube",
+        "body": "Míralo con subtítulos en inglés y español, y toca una palabra para guardarla"
       },
-      "reading": {
-        "title": "Libros y textos",
-        "body": "Lee con diccionario al toque y guarda frases"
+      "deck": {
+        "title": "Practicar con un mazo listo",
+        "body": "Elige un mazo de la comunidad y practica hoy mismo"
       },
-      "unsure": {
-        "title": "Todavía no sé",
-        "body": "Empieza con un mazo listo de la comunidad"
+      "home": {
+        "title": "Primero quiero ver la app",
+        "body": "Te dejamos en el inicio"
       }
     }
   },
