@@ -62,7 +62,7 @@ export function SceneWatch({ size }: { size: number }) {
 
   const FROM = { x: 0.795, y: 0.49 }; // centro de la pantalla de la tele
   const TO = { x: 0.56, y: 0.19 }; // sobre la mano levantada
-  const CW = Math.max(72, size * 0.25); // ancho mínimo para que «get rid of» quepa en una línea
+  const CW = Math.max(72, size * 0.25); // ancho mínimo para que «figure out» quepa en una línea
   const CH = CW * 1.3;
 
   const card = useAnimatedStyle(() => {
@@ -119,7 +119,7 @@ export function SceneWatch({ size }: { size: number }) {
 
       <Animated.View pointerEvents="none" style={[s.card, { width: CW, height: CH, backgroundColor: colors.brandMint }, card]}>
         <Text style={[s.cardWord, { color: colors.brandInk, fontSize: Math.max(11, Math.min(15, size * 0.045)) }]} numberOfLines={1}>
-          get rid of
+          figure out
         </Text>
       </Animated.View>
     </View>
