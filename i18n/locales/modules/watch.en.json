@@ -133,6 +133,11 @@
     },
     "useCompanion": "Use the companion",
     "extensionHint": "On a computer you can also use the Flashcardia extension.",
-    "webNoNative": "To play the video here I need to open it inside the app."
+    "webNoNative": "To play the video here I need to open it inside the app.",
+    "howToTitle": "How it works",
+    "step1": "Copy the link of an English YouTube video (in the YouTube app: Share → Copy link).",
+    "step2": "Paste it above and tap “Load video”. You'll see English and Spanish subtitles under the video.",
+    "step3": "Tap any word in the subtitles to see what it means and save it to your deck.",
+    "tryExample": "Try a sample video"
   }
 }

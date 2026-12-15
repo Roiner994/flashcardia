@@ -305,14 +305,42 @@
     "continueButton": "Keep Going"
   },
   "onboarding": {
-    "slide1Title": "Create a Deck",
-    "slide1Desc": "Organize your learning into custom decks. Add cards with words, definitions, and examples.",
-    "slide2Title": "Review Smartly",
-    "slide2Desc": "Our Spaced Repetition System (SRS) ensures you review cards at the perfect time to maximize retention.",
-    "slide3Title": "Take a Challenge",
-    "slide3Desc": "Test your knowledge with interactive challenges. Fill in the blanks and get instant feedback.",
+    "progress": "Step {{current}} of {{total}}",
     "next": "Next",
-    "getStarted": "Get Started"
+    "start": "Get started",
+    "s1": {
+      "title": "Learn English with your own words",
+      "body": "No generic course: every word or phrase you run into becomes a card in your deck."
+    },
+    "s2": {
+      "title": "Capture them wherever they show up",
+      "body": "While you watch your show or YouTube, read a book, snap a photo or browse on your computer with the extension."
+    },
+    "s3": {
+      "title": "Practice with what's yours",
+      "body": "Your deck turns into practice: say it out loud, play games and write what you hear.",
+      "wellSaid": "Well said!"
+    },
+    "s4": {
+      "title": "What do you want to start with?",
+      "body": "Pick one and we'll take you there. You'll find everything else in the app later.",
+      "series": {
+        "title": "Watch a show or movie",
+        "body": "Keep your phone next to the TV: it shows what they say and you save what you don't get"
+      },
+      "youtube": {
+        "title": "Watch a YouTube video",
+        "body": "Watch with English and Spanish subtitles, and tap a word to save it"
+      },
+      "deck": {
+        "title": "Practice with a ready-made deck",
+        "body": "Pick a community deck and start practicing today"
+      },
+      "home": {
+        "title": "Just show me the app first",
+        "body": "We'll leave you on the home screen"
+      }
+    }
   },
   "practice": {
     "deckButton": "Practice pronunciation",

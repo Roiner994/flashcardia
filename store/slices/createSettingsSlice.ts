@@ -23,9 +23,10 @@ export const createSettingsSlice: StateCreator<
         AsyncStorage.setItem('theme_mode', mode);
     },
 
-    completeOnboarding: async () => {
+    completeOnboarding: async (goal?: string) => {
         set({ hasSeenOnboarding: true });
         await AsyncStorage.setItem('has_seen_onboarding', 'true');
+        if (goal) await AsyncStorage.setItem('onboarding_goal', goal);
     },
 
     loadSettings: async () => {

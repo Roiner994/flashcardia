@@ -305,14 +305,42 @@
     "continueButton": "Continuar"
   },
   "onboarding": {
-    "slide1Title": "Crear un Mazo",
-    "slide1Desc": "Organiza tu aprendizaje en mazos personalizados. Agrega tarjetas con palabras, definiciones y ejemplos.",
-    "slide2Title": "Repasa Inteligentemente",
-    "slide2Desc": "Nuestro Sistema de Repetición Espaciada (SRS) asegura que repases las tarjetas en el momento perfecto para maximizar la retención.",
-    "slide3Title": "Acepta un Reto",
-    "slide3Desc": "Pon a prueba tus conocimientos con retos interactivos. Completa los espacios en blanco y obtén retroalimentación instantánea.",
+    "progress": "Paso {{current}} de {{total}}",
     "next": "Siguiente",
-    "getStarted": "Empezar"
+    "start": "Empezar",
+    "s1": {
+      "title": "Aprende inglés con tus palabras",
+      "body": "Nada de curso genérico: cada palabra o frase que te encuentras se vuelve una tarjeta de tu mazo."
+    },
+    "s2": {
+      "title": "Captúralas donde aparezcan",
+      "body": "Mientras ves tu serie o YouTube, lees un libro, tomas una foto o navegas en la PC con la extensión."
+    },
+    "s3": {
+      "title": "Practica con lo tuyo",
+      "body": "Tu mazo se convierte en práctica: pronuncia en voz alta, juega y escribe lo que escuchas.",
+      "wellSaid": "¡Bien dicho!"
+    },
+    "s4": {
+      "title": "¿Con qué quieres empezar?",
+      "body": "Elige una y te llevamos ahí. Todo lo demás lo encuentras después en la app.",
+      "series": {
+        "title": "Ver una serie o película",
+        "body": "Deja el teléfono junto a la tele: te muestra lo que dicen y guardas lo que no entiendas"
+      },
+      "youtube": {
+        "title": "Ver un video de YouTube",
+        "body": "Míralo con subtítulos en inglés y español, y toca una palabra para guardarla"
+      },
+      "deck": {
+        "title": "Practicar con un mazo listo",
+        "body": "Elige un mazo de la comunidad y practica hoy mismo"
+      },
+      "home": {
+        "title": "Primero quiero ver la app",
+        "body": "Te dejamos en el inicio"
+      }
+    }
   },
   "practice": {
     "deckButton": "Practicar pronunciación",

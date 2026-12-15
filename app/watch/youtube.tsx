@@ -18,6 +18,9 @@ import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+/** Video de ejemplo con subtítulos en inglés (charla TED de Tim Urban). */
+const EXAMPLE_VIDEO = "https://www.youtube.com/watch?v=arj7oStGLkU";
+
 type DictationPhase = "off" | "listening" | "typing" | "result";
 
 export default function YouTubeScreen() {
@@ -255,6 +258,32 @@ export default function YouTubeScreen() {
             <Button title={t("watch.yt.load")} icon="play" onPress={load} style={styles.flat} testID="yt-load" />
           </View>
 
+          {!videoId ? (
+            <View style={styles.howTo} testID="yt-howto">
+              <Text style={styles.howToTitle}>{t("watch.yt.howToTitle")}</Text>
+              {(["step1", "step2", "step3"] as const).map((k, i) => (
+                <View key={k} style={styles.howToRow}>
+                  <View style={styles.howToNum}>
+                    <Text style={styles.howToNumText}>{i + 1}</Text>
+                  </View>
+                  <Text style={styles.howToText}>{t(`watch.yt.${k}`)}</Text>
+                </View>
+              ))}
+              <Button
+                title={t("watch.yt.tryExample")}
+                variant="outline"
+                icon="sparkles-outline"
+                onPress={() => {
+                  setLink(EXAMPLE_VIDEO);
+                  setBadLink(false);
+                  setVideoId(extractYouTubeId(EXAMPLE_VIDEO));
+                }}
+                style={styles.flat}
+                testID="yt-example"
+              />
+            </View>
+          ) : null}
+
           {videoId && s.phase === "loading" ? <Text style={styles.hint} accessibilityLiveRegion="polite">{t("watch.yt.loading")}</Text> : null}
           {videoId && s.phase === "error" ? renderError() : null}
 
@@ -326,6 +355,12 @@ const createStyles = (colors: typeof Colors.light) =>
     scroll: { padding: 20, paddingBottom: 48 },
     column: { width: "100%", maxWidth: CONTENT_MAX_WIDTH, alignSelf: "center", gap: 16 },
     field: { gap: 8 },
+    howTo: { marginTop: 28, gap: 14, padding: 18, borderRadius: 16, backgroundColor: colors.surface },
+    howToTitle: { color: colors.text, fontSize: 17, fontWeight: "700" },
+    howToRow: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
+    howToNum: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.surfaceMuted, alignItems: "center", justifyContent: "center" },
+    howToNumText: { color: colors.text, fontSize: 13, fontWeight: "700" },
+    howToText: { flex: 1, color: colors.textSecondary, fontSize: 15, lineHeight: 21 },
     label: { color: colors.textSecondary, fontSize: 13, fontWeight: "600" },
     hint: { color: colors.textSecondary, fontSize: 14, lineHeight: 20 },
     errorText: { color: colors.error, fontSize: 14 },

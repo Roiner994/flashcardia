@@ -133,6 +133,11 @@
     },
     "useCompanion": "Usar el acompañante",
     "extensionHint": "En la compu también puedes usar la extensión de Flashcardia.",
-    "webNoNative": "Para ver el video aquí necesito abrirlo dentro de la app."
+    "webNoNative": "Para ver el video aquí necesito abrirlo dentro de la app.",
+    "howToTitle": "Así funciona",
+    "step1": "Copia el enlace de un video de YouTube en inglés (en la app de YouTube: Compartir → Copiar enlace).",
+    "step2": "Pégalo arriba y toca «Cargar video». Verás los subtítulos en inglés y en español debajo del video.",
+    "step3": "Toca cualquier palabra del subtítulo para ver qué significa y guardarla en tu mazo.",
+    "tryExample": "Probar con un video de ejemplo"
   }
 }
