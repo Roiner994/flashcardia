@@ -43,6 +43,14 @@
     "plugins": [
       "expo-router",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Flashcardia lets you choose an image to pick out words from, add to a card or use as your profile picture.",
+          "cameraPermission": "Flashcardia uses the camera so you can take a photo of a page and it can pick out words for your flashcards.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-speech-recognition",
         {
           "microphonePermission": "Flashcardia uses the microphone to check your pronunciation and to listen to the series you are watching. Your voice is processed and not stored unless you save a recording to a card.",
@@ -85,15 +93,7 @@
           ]
         }
       ],
-      "expo-video",
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Flashcardia lets you choose an image to pick out words from, add to a card or use as your profile picture.",
-          "cameraPermission": "Flashcardia uses the camera so you can take a photo of a page and it can pick out words for your flashcards.",
-          "microphonePermission": false
-        }
-      ]
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -57,6 +57,7 @@ API_URL="http://localhost:$API_PORT" node scripts/seed-local.js
 
 # Expo lee esta dirección local por encima de la configuración habitual.
 printf 'EXPO_PUBLIC_FLASHCARD_API_URL=http://localhost:%s\n' "$API_PORT" > "$ENV_LOCAL"
+printf 'EXPO_PUBLIC_WEB_URL=http://localhost:%s\n' "$WEB_PORT" >> "$ENV_LOCAL"
 ENV_CREATED=1
 
 echo "API en http://localhost:$API_PORT · app en http://localhost:$WEB_PORT"

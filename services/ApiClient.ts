@@ -49,7 +49,7 @@ const codeFor = (status: number, apiError: string): ApiErrorCode => {
  */
 export async function apiFetch<T>(
     path: string,
-    options: { method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'; body?: Record<string, unknown> | FormData | ArrayBuffer; headers?: Record<string, string>; ai?: boolean } = {},
+    options: { method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: Record<string, unknown> | FormData | ArrayBuffer; headers?: Record<string, string>; ai?: boolean } = {},
 ): Promise<T> {
     const session = await getSession();
     if (!session?.access_token) throw new ApiError('not_logged_in', 401);
@@ -83,4 +83,10 @@ export async function apiFetch<T>(
         throw new ApiError(codeFor(response.status, apiError), response.status, json, apiError || `HTTP ${response.status}`);
     }
     return json as T;
+}
+
+/** Cabecera de sesión si la hay; las llamadas públicas la mandan para que la API oculte lo bloqueado. */
+export async function authHeaders(): Promise<Record<string, string>> {
+    const session = await getSession();
+    return session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {};
 }
