@@ -62,7 +62,7 @@ const SettingItem = React.memo(({ icon, label, value, color, onPress, isDestruct
   </TouchableOpacity>
 ));
 
-export default function SettingsScreen() {
+export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const goLogin = useGoLogin();
@@ -89,7 +89,7 @@ export default function SettingsScreen() {
     return (
       <SafeAreaView edges={["top"]} style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>{t("settings.title")}</Text>
+          <Text style={styles.headerTitle}>{t("tabs.profile")}</Text>
         </View>
 
         <ScrollView
@@ -198,7 +198,7 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>{t("settings.title")}</Text>
+        <Text style={styles.headerTitle}>{t("tabs.profile")}</Text>
       </View>
 
       <ScrollView

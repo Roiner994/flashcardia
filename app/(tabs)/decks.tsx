@@ -1,17 +1,14 @@
 import { CreateDeckSheet } from "@components/home/CreateDeckSheet";
 import { DeckListItem } from "@components/home/DeckListItem";
 import { DeckListSkeleton } from "@components/home/DeckListSkeleton";
-import { StatsDashboard } from "@components/home/StatsDashboard";
-import { StreakHeader } from "@components/home/StreakHeader";
-import { WatchEntry } from "@components/home/WatchEntry";
+import { CommunityView } from "@components/community/CommunityView";
 import { StreakCelebration } from "@components/modals/StreakCelebration";
 import { CARD_STATUS, CONTENT_MAX_WIDTH, ROUTES } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { useStore } from "@store/useStore";
-import { Image } from "expo-image";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -28,8 +25,12 @@ import {
 } from "react-native-safe-area-context";
 import "../../global.css";
 
-export default function HomeScreen() {
+export default function DecksScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [segment, setSegment] = useState<"mine" | "community">(
+    params.tab === "community" ? "community" : "mine",
+  );
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -115,56 +116,32 @@ export default function HomeScreen() {
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.content}>
-        {/* Header */}
         <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <Image
-              source={require("@assets/images/only-icon.png")}
-              style={styles.brandMark}
-              contentFit="contain"
-            />
-            <Text style={[styles.headerTitle, styles.brandWordmark]}>
-              {t("home.brandPart1")}
-              {t("home.brandPart2")}
-            </Text>
-          </View>
-          <View style={styles.headerRight}>
-            <View style={styles.avatar}>
-              {session?.user?.user_metadata?.avatar_url ? (
-                <Image
-                  source={{ uri: session.user.user_metadata.avatar_url }}
-                  style={styles.avatarImage}
-                />
-              ) : (
-                <View
-                  style={styles.avatarPlaceholder}
-                >
-                  <Ionicons
-                    name="person"
-                    size={24}
-                    color={colors.textSecondary}
-                  />
-                </View>
-              )}
-            </View>
-
-            {/* Streak Indicator */}
-            {profile && (
-              <StreakHeader 
-                streak={profile.current_streak} 
-                shields={profile.streak_shields_count} 
-              />
-            )}
-          </View>
+          <Text style={styles.headerTitle}>{t("tabs.decks")}</Text>
         </View>
 
+        <View style={styles.segmentedWrap}>
+          {(["mine", "community"] as const).map((key) => (
+            <TouchableOpacity
+              key={key}
+              style={[styles.segmentButton, segment === key && styles.segmentButtonActive]}
+              onPress={() => setSegment(key)}
+            >
+              <Text style={[styles.segmentText, segment === key && styles.segmentTextActive]}>
+                {t(key === "mine" ? "menu.decks.mine" : "menu.decks.community")}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {segment === "community" ? (
+          <CommunityView />
+        ) : (
         <FlatList
           data={decks}
           keyExtractor={(item) => item.id}
           ListHeaderComponent={
             <>
-              <StatsDashboard dueToday={dueToday} learnedWords={learnedWords} />
-              <WatchEntry />
               <Text style={styles.sectionTitle}>{t("home.yourDecks")}</Text>
             </>
           }
@@ -198,18 +175,21 @@ export default function HomeScreen() {
             Promise.all([loadDecks(), loadAllCards()]);
           }}
         />
+        )}
       </View>
 
       {/* Floating Add Button */}
-      <View style={styles.fabContainer} pointerEvents="box-none">
-        <TouchableOpacity
-          activeOpacity={0.9}
-          onPress={() => setBottomSheetVisible(true)}
-          style={styles.fab}
-        >
-          <Ionicons name="add" size={32} color="white" />
-        </TouchableOpacity>
-      </View>
+      {segment === "mine" && (
+        <View style={styles.fabContainer} pointerEvents="box-none">
+          <TouchableOpacity
+            activeOpacity={0.9}
+            onPress={() => setBottomSheetVisible(true)}
+            style={styles.fab}
+          >
+            <Ionicons name="add" size={32} color="white" />
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* Create Deck Bottom Sheet */}
       <CreateDeckSheet
@@ -253,22 +233,38 @@ const createStyles = (
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      marginBottom: 24,
-    },
-    headerLeft: {
-      flexDirection: "row",
-      alignItems: "center",
-    },
-    headerRight: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: 12,
+      marginBottom: 16,
     },
     headerTitle: {
       fontSize: 28,
       fontWeight: "800",
       color: colors.text,
-      marginLeft: 8,
+    },
+    segmentedWrap: {
+      flexDirection: "row",
+      backgroundColor: colors.surfaceMuted,
+      borderRadius: 16,
+      padding: 4,
+      gap: 4,
+      marginBottom: 16,
+    },
+    segmentButton: {
+      flex: 1,
+      borderRadius: 12,
+      paddingVertical: 10,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    segmentButtonActive: {
+      backgroundColor: colors.surface,
+    },
+    segmentText: {
+      color: colors.textSecondary,
+      fontSize: 15,
+      fontWeight: "700",
+    },
+    segmentTextActive: {
+      color: colors.text,
     },
     authButton: {
       padding: 8,
