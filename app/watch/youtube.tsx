@@ -30,7 +30,7 @@ export default function YouTubeScreen() {
   const router = useRouter();
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const params = useLocalSearchParams<{ url?: string }>();
+  const params = useLocalSearchParams<{ url?: string; dictation?: string }>();
 
   const [link, setLink] = useState(params.url ?? "");
   const [videoId, setVideoId] = useState<string | null>(() => (params.url ? extractYouTubeId(params.url) : null));
@@ -102,6 +102,16 @@ export default function YouTubeScreen() {
     player.current?.seekTo(line.start);
     player.current?.play();
   };
+  const autoDictation = useRef(false);
+  useEffect(() => {
+    // Practicar › Dictado: al cargar las líneas del video, el dictado ya queda encendido.
+    if (params.dictation !== "1" || autoDictation.current || dictation !== "off" || s.lines.length === 0) return;
+    const timer = setTimeout(() => {
+      autoDictation.current = true;
+      toggleDictation();
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [params.dictation, s.lines.length, dictation]);
   const toggleDictation = () => {
     if (dictation !== "off") {
       setDictation("off");
