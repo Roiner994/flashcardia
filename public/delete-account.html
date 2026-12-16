@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete account - Flashcardia</title>
+<style>
+:root{--bg:#f9f9fb;--card:#fff;--text:#2e2e3a;--muted:#62627a;--primary:#4f46e5;--border:#e5e7eb;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f15;--card:#181824;--text:#e2e8f0;--muted:#94a3b8;--primary:#a5b4fc;--border:#2d2d3d}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;margin:0;padding:32px 16px;display:flex;justify-content:center}
+.container{max-width:720px;width:100%;background:var(--card);padding:32px;border-radius:12px;border:1px solid var(--border)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.brand{font-weight:700;font-size:1.05rem;color:var(--text)}
+.lang{display:flex;gap:4px}
+.lang button{font:inherit;font-size:.85rem;padding:4px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--card);border-color:var(--text)}
+h1{font-size:1.8rem;margin:16px 0 4px}
+h2{font-size:1.2rem;margin:28px 0 8px}
+.meta{color:var(--muted);font-size:.9rem;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:20px}
+p,ul,ol{margin:0 0 14px}ul,ol{padding-left:22px}li{margin-bottom:6px}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+.contact{margin-top:28px;padding:16px;background:var(--bg);border-radius:8px}
+.contact h2{margin-top:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem}
+@media (max-width:520px){.container{padding:20px}}
+</style>
+</head>
+<body data-title-es="Eliminar cuenta" data-title-en="Delete account">
+<div class="container">
+<header class="top"><span class="brand">Flashcardia</span><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="es" aria-pressed="false">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></header>
+<section lang="es" hidden><h1>Eliminar tu cuenta</h1><div class="meta">Versión 2026-12-16</div><p>Puedes eliminar tu cuenta de <strong>Flashcardia</strong> y todos tus datos de dos formas.</p><h2>Desde la app</h2><ol><li>Abre Perfil.</li><li>Toca «Eliminar cuenta».</li><li>Escribe tu contraseña, o vuelve a entrar con Google si la app te lo pide.</li><li>Confirma.</li></ol><h2>Sin la app, por correo</h2><p>Escribe a <a href="mailto:team.flashcardia@gmail.com">team.flashcardia@gmail.com</a> desde el correo de tu cuenta, con el asunto «Eliminar mi cuenta / Delete my account». Borramos tu cuenta y tus datos en un plazo de 7 días hábiles.</p><h2>Qué se borra</h2><ul><li>Tus mazos (también los públicos) y tarjetas.</li><li>Tus lecturas, resultados de juegos y de pronunciación.</li><li>Tus me gusta, tu uso de IA y tus créditos.</li><li>La conexión de la extensión y del conector.</li><li>Tus bloqueos y reportes.</li><li>Tu foto de perfil y las fotos y audios guardados.</li><li>En el teléfono, la clave propia de IA (la app la borra al eliminar la cuenta).</li></ul><p>Después no guardamos nada tuyo. Una excepción: quien importó tus tarjetas conserva su copia de texto.</p><p>Más información en la <a href="privacy.html?lang=es" data-page="privacy.html">Política de privacidad</a>.</p><div class="contact"><h2>Contacto</h2><p>Escríbenos a <a href="mailto:team.flashcardia@gmail.com">team.flashcardia@gmail.com</a>.</p></div></section><section lang="en" hidden><h1>Delete your account</h1><div class="meta">Version 2026-12-16</div><p>You can delete your <strong>Flashcardia</strong> account and all your data in two ways.</p><h2>In the app</h2><ol><li>Open Profile.</li><li>Tap “Delete account”.</li><li>Enter your password, or sign in with Google again if the app asks.</li><li>Confirm.</li></ol><h2>Without the app, by email</h2><p>Write to <a href="mailto:team.flashcardia@gmail.com">team.flashcardia@gmail.com</a> from your account email, with the subject “Eliminar mi cuenta / Delete my account”. We delete your account and data within 7 business days.</p><h2>What is deleted</h2><ul><li>Your decks (public ones too) and cards.</li><li>Your readings and your game and pronunciation results.</li><li>Your likes, AI usage and credits.</li><li>The extension and connector link.</li><li>Your blocks and reports.</li><li>Your profile photo and saved photos and audio.</li><li>On your phone, your own AI key (the app removes it when you delete the account).</li></ul><p>After that we keep nothing of yours. One exception: people who imported your cards keep their own text copy.</p><p>More in the <a href="privacy.html?lang=en" data-page="privacy.html">Privacy Policy</a>.</p><div class="contact"><h2>Contact</h2><p>Write to us at <a href="mailto:team.flashcardia@gmail.com">team.flashcardia@gmail.com</a>.</p></div></section>
+<footer><a data-page="privacy.html" href="privacy.html">Privacidad<span> / </span>Privacy</a><a data-page="terms.html" href="terms.html">Condiciones<span> / </span>Terms</a><a data-page="delete-account.html" href="delete-account.html">Eliminar cuenta<span> / </span>Delete account</a></footer>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('lang');
+  var lang=(q==='es'||q==='en')?q:((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en');
+  function set(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('section[lang]').forEach(function(s){s.hidden=s.lang!==l;});
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l));});
+    document.querySelectorAll('a[data-page]').forEach(function(a){a.href=a.dataset.page+'?lang='+l;});
+    document.title=(document.body.dataset['title'+l.toUpperCase()])+' - Flashcardia';
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+  set(lang);
+})();
+</script>
+</body>
+</html>
