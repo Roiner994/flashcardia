@@ -9,7 +9,8 @@ import { useReader } from "@hooks/useReader";
 import { useTheme } from "@hooks/useThemeColor";
 import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import React, { useMemo } from "react";
+import { useStore } from "@store/useStore";
+import React, { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -21,6 +22,18 @@ export default function ReaderScreen() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { readingId } = useLocalSearchParams<{ readingId: string }>();
   const r = useReader(readingId);
+  const setLastOpened = useStore((st) => st.setLastOpened);
+  const readingTitle = r.reading?.title;
+
+  useEffect(() => {
+    if (!readingTitle) return;
+    setLastOpened({
+      kind: "reading",
+      title: readingTitle,
+      href: `/reading/view/${readingId}`,
+      at: new Date().toISOString(),
+    });
+  }, [readingTitle, readingId, setLastOpened]);
 
   const goBack = () => router.back();
   const goLogin = useGoLogin();

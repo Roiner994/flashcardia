@@ -51,4 +51,19 @@ export interface ReviewSlice {
     updateCardSRS: (id: string, rating: 'again' | 'hard' | 'good' | 'easy') => Promise<void>;
 }
 
-export type StoreState = AuthSlice & SettingsSlice & DecksSlice & CardsSlice & ReviewSlice & StreakSlice;
+export type ResumeItem = {
+    kind: 'reading' | 'video' | 'book';
+    title: string;
+    href: string;
+    at: string;
+};
+
+export interface MenuSlice {
+    lastOpened: ResumeItem | null;
+    lastCaptureDeckId: string | null;
+    setLastOpened: (item: ResumeItem) => void;
+    setLastCaptureDeckId: (id: string) => void;
+    loadMenuState: () => Promise<void>;
+}
+
+export type StoreState = AuthSlice & SettingsSlice & DecksSlice & CardsSlice & ReviewSlice & StreakSlice & MenuSlice;

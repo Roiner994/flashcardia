@@ -7,6 +7,7 @@ import type { YouTubePlayerHandle } from "@components/watch/youtubePlayerTypes";
 import { CONTENT_MAX_WIDTH } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
+import { useStore } from "@store/useStore";
 import { SubMode, useYouTubeSession } from "@hooks/useYouTubeSession";
 import { useTheme } from "@hooks/useThemeColor";
 import { useWatchLookup, WatchSelection } from "@hooks/useWatchLookup";
@@ -44,6 +45,17 @@ export default function YouTubeScreen() {
 
   const player = useRef<YouTubePlayerHandle>(null);
   const s = useYouTubeSession(videoId);
+  const setLastOpened = useStore((st) => st.setLastOpened);
+
+  useEffect(() => {
+    if (!videoId || !s.title) return;
+    setLastOpened({
+      kind: "video",
+      title: s.title,
+      href: `/watch/youtube?url=${encodeURIComponent(youtubeLinkAt(videoId, 0))}`,
+      at: new Date().toISOString(),
+    });
+  }, [videoId, s.title, setLastOpened]);
   const lookup = useWatchLookup({
     title: s.title,
     sourceUrl: (sel: WatchSelection) => (videoId ? youtubeLinkAt(videoId, sel.at ?? 0) : null),
