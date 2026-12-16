@@ -7,7 +7,7 @@ import { useTheme } from "@hooks/useThemeColor";
 import { ApiError } from "@services/ApiClient";
 import { BookSummary, BooksService, CommunityBook, MyBooks, ReviewBook } from "@services/BooksService";
 import { useStore } from "@store/useStore";
-import { useFocusEffect, useRouter } from "expo-router";
+import { Stack, useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
@@ -325,6 +325,7 @@ export default function BooksScreen() {
 
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
+      <Stack.Screen options={{ headerShown: false }} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.column}>
           <View style={styles.header}>
