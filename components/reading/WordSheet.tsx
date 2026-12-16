@@ -37,6 +37,9 @@ interface Props {
   onClose: () => void;
   /** Phrasal verb o modismo de la frase donde apareció la palabra (acompañante y YouTube). */
   phrase?: { text: string; state: AddState; onAdd: () => void } | null;
+  /** Libros: ofrece crear un mazo nuevo («Libro: <título>») como primera opción al elegir mazo. */
+  newDeckLabel?: string;
+  onPickNewDeck?: () => void;
 }
 
 export function WordSheet({
@@ -57,6 +60,8 @@ export function WordSheet({
   onOpenAi,
   onClose,
   phrase,
+  newDeckLabel,
+  onPickNewDeck,
 }: Props) {
   const { t } = useTranslation();
   const colors = useTheme();
@@ -69,8 +74,20 @@ export function WordSheet({
     if (needsDeckPick && !deckId) {
       return (
         <View style={styles.block}>
-          <Text style={styles.label}>{decks.length > 0 ? t("reading.sheet.pickDeck") : t("reading.sheet.noDecks")}</Text>
+          <Text style={styles.label}>{decks.length > 0 || onPickNewDeck ? t("reading.sheet.pickDeck") : t("reading.sheet.noDecks")}</Text>
           <View style={styles.chips}>
+            {onPickNewDeck ? (
+              <TouchableOpacity
+                style={styles.chip}
+                onPress={onPickNewDeck}
+                accessibilityRole="button"
+                accessibilityLabel={newDeckLabel}
+              >
+                <Text style={styles.chipText} numberOfLines={1}>
+                  + {newDeckLabel}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
             {decks.map((deck) => (
               <TouchableOpacity
                 key={deck.id}

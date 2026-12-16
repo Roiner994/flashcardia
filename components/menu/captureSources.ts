@@ -19,6 +19,7 @@ export const CAPTURE_SOURCES: MenuEntry[] = [
   { key: "series", icon: "mic-outline", titleKey: "menu.capture.series", bodyKey: "menu.capture.seriesBody", href: "/watch", testID: "watch-entry-companion" },
   { key: "youtube", icon: "logo-youtube", titleKey: "menu.capture.youtube", bodyKey: "menu.capture.youtubeBody", href: "/watch/youtube", testID: "watch-entry-youtube" },
   { key: "readings", icon: "book-outline", titleKey: "menu.capture.readings", bodyKey: "menu.capture.readingsBody", needsDeck: (d) => `/reading/${d}`, needsSession: true, testID: "capture-entry-readings" },
+  { key: "books", icon: "library-outline", titleKey: "menu.capture.books", bodyKey: "menu.capture.booksBody", href: "/books", testID: "capture-entry-books" },
   { key: "photo", icon: "camera-outline", titleKey: "menu.capture.photo", bodyKey: "menu.capture.photoBody", needsDeck: (d) => `/capture/${d}`, needsSession: true, testID: "capture-entry-photo" },
   { key: "word", icon: "sparkles-outline", titleKey: "menu.capture.word", bodyKey: "menu.capture.wordBody", needsDeck: (d) => `/deck/${d}?compose=1`, testID: "capture-entry-word" },
   { key: "extension", icon: "desktop-outline", titleKey: "menu.capture.extension", bodyKey: "menu.capture.extensionBody", href: "/connect-extension", testID: "capture-entry-extension" },

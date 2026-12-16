@@ -23,6 +23,8 @@
     "youtubeBody": "Paste a link and tap the words in the subtitles.",
     "readings": "Readings",
     "readingsBody": "Read a short text and save what you don't know.",
+    "books": "Books",
+    "booksBody": "Read a catalog book or upload your own and save words.",
     "photo": "Photo",
     "photoBody": "Take a photo of a text and save its words.",
     "word": "Write a word",

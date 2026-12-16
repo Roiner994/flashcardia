@@ -30,6 +30,7 @@ fi
 (cd "$API_DIR" && exec npx --no-install wrangler dev --port "$API_PORT" --persist-to .wrangler/state \
   --var BETTER_AUTH_SECRET:local-dev-only-not-a-secret \
   --var BETTER_AUTH_URL:http://localhost:3055 \
+  --var ADMIN_EMAILS:prueba@flashcardia.test \
   --var APP_ORIGINS:http://localhost:8083) &
 API_PID=$!
 ENV_CREATED=0
