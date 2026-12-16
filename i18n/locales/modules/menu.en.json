@@ -1,0 +1,53 @@
+{
+  "today": {
+    "practiceToday": "Practice today's cards",
+    "nothingDue": "You have no cards for today",
+    "capture": "Capture something new",
+    "resume": "Pick up where you left off",
+    "resumeReading": "Reading",
+    "resumeVideo": "YouTube video",
+    "resumeBook": "Book",
+    "captureNew": "Capture something new",
+    "recentWords": "Latest words"
+  },
+  "decks": {
+    "mine": "Mine",
+    "community": "Community"
+  },
+  "capture": {
+    "title": "Capture",
+    "intro": "Choose where you want to get new words from.",
+    "series": "Watch your series",
+    "seriesBody": "Learn while you watch your series in another tab.",
+    "youtube": "YouTube video",
+    "youtubeBody": "Paste a link and tap the words in the subtitles.",
+    "readings": "Readings",
+    "readingsBody": "Read a short text and save what you don't know.",
+    "photo": "Photo",
+    "photoBody": "Take a photo of a text and save its words.",
+    "word": "Write a word",
+    "wordBody": "Type a word and the AI builds the card.",
+    "extension": "Browser extension",
+    "extensionBody": "Save words while you browse."
+  },
+  "practice": {
+    "title": "Practice",
+    "with": "With",
+    "allDecks": "All decks",
+    "review": "Review",
+    "pending_one": "{{count}} due",
+    "pending_other": "{{count}} due",
+    "pronunciation": "Pronunciation",
+    "games": "Games",
+    "challenge": "Challenge",
+    "dictation": "Dictation",
+    "dictationBody": "Write what you hear in a YouTube video.",
+    "pickDeck": "Pick a deck"
+  },
+  "picker": {
+    "title": "Pick a deck",
+    "lastUsed": "Last used",
+    "noDecks": "You have no decks yet. Create one to start.",
+    "goDecks": "Go to Decks"
+  }
+}
