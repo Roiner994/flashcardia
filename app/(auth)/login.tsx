@@ -62,7 +62,7 @@ export default function LoginScreen() {
   const welcome = mode === "welcome";
   const goal = isGoal(g) ? g : null;
 
-  const explore = () => router.replace("/(tabs)/explore");
+  const explore = () => router.replace({ pathname: "/(tabs)/decks", params: { tab: "community" } });
   const goBack = () =>
     router.canGoBack() ? router.back() : router.replace((safeNext(next) ?? "/(tabs)") as never);
   const leave = () => {
