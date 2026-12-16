@@ -31,6 +31,10 @@ export default function DecksScreen() {
   const [segment, setSegment] = useState<"mine" | "community">(
     params.tab === "community" ? "community" : "mine",
   );
+  useEffect(() => {
+    // Las pestañas siguen montadas: /decks?tab=community debe cambiar el segmento aunque ya esté abierta.
+    if (params.tab === "community") setSegment("community");
+  }, [params.tab]);
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
