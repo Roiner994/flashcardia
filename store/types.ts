@@ -42,6 +42,7 @@ export interface CardsSlice {
     allCards: Card[];
     isCardsLoading: boolean;
     loadCards: (deckId: string) => Promise<void>;
+    loadDueAllDecks: () => Promise<Card[]>;
     loadAllCards: () => Promise<void>;
     addCard: (card: Omit<Card, 'id' | 'created_at'>) => Promise<void>;
     updateCard: (id: string, updates: Partial<Omit<Card, 'id' | 'created_at'>>) => Promise<void>;

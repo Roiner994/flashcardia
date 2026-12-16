@@ -3,11 +3,8 @@ import { Card } from '@types';
 import { StateCreator } from 'zustand';
 import { CardsSlice, StoreState } from '../types';
 
-const selectCurrentCards = (
-    allDeckCards: Card[],
-    deckId: string,
-    get: () => StoreState,
-) => {
+/** Qué tarjetas toca repasar hoy: las vencidas más las nuevas hasta el límite diario. */
+export const selectDueCards = (allDeckCards: Card[], newCardsLimit: number): Card[] => {
     const now = new Date();
 
     const dueCards = allDeckCards.filter((card) => {
@@ -16,13 +13,20 @@ const selectCurrentCards = (
         return new Date(card.next_review_at) <= now;
     });
 
-    const deck = get().decks.find((item) => item.id === deckId);
-    const newCardsLimit = deck?.daily_new_limit ?? get().dailyNewLimit;
     const newCards = allDeckCards
         .filter((card) => card.status === 'new')
         .slice(0, newCardsLimit);
 
     return [...dueCards, ...newCards];
+};
+
+const selectCurrentCards = (
+    allDeckCards: Card[],
+    deckId: string,
+    get: () => StoreState,
+) => {
+    const deck = get().decks.find((item) => item.id === deckId);
+    return selectDueCards(allDeckCards, deck?.daily_new_limit ?? get().dailyNewLimit);
 };
 
 export const createCardsSlice: StateCreator<
@@ -44,6 +48,28 @@ export const createCardsSlice: StateCreator<
             console.error('Failed to load cards', error);
         } finally {
             set({ isCardsLoading: false });
+        }
+    },
+
+    loadDueAllDecks: async () => {
+        try {
+            const cards = await DataService.getAllCards();
+            const byDeck = new Map<string, Card[]>();
+            for (const card of cards) {
+                const list = byDeck.get(card.deck_id) ?? [];
+                list.push(card);
+                byDeck.set(card.deck_id, list);
+            }
+            const decks = get().decks;
+            const due: Card[] = [];
+            byDeck.forEach((deckCards, deckId) => {
+                const deck = decks.find((item) => item.id === deckId);
+                due.push(...selectDueCards(deckCards, deck?.daily_new_limit ?? get().dailyNewLimit));
+            });
+            return due;
+        } catch (error) {
+            console.error('Failed to load due cards of all decks', error);
+            return [];
         }
     },
 

@@ -6,6 +6,9 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 
+/** Id especial de la ruta /review/all: repaso con lo pendiente de todos los mazos. */
+export const ALL_DECKS = 'all';
+
 export function useReviewSession(deckId: string | undefined) {
     const { currentCards, loadCards, updateCardSRS } = useStore();
     const [cards, setCards] = useState<Card[]>([]);
@@ -17,7 +20,13 @@ export function useReviewSession(deckId: string | undefined) {
             if (!deckId) return;
             setLoading(true);
             try {
-                await loadCards(deckId);
+                if (deckId === ALL_DECKS) {
+                    const store = useStore.getState();
+                    if (store.decks.length === 0) await store.loadDecks();
+                    setCards(await useStore.getState().loadDueAllDecks());
+                } else {
+                    await loadCards(deckId);
+                }
             } catch (error) {
                 console.error(error);
             } finally {
@@ -28,7 +37,7 @@ export function useReviewSession(deckId: string | undefined) {
     }, [deckId]);
 
     useEffect(() => {
-        if (cards.length === 0 && currentCards.length > 0) {
+        if (deckId !== ALL_DECKS && cards.length === 0 && currentCards.length > 0) {
             setCards(currentCards);
         }
     }, [currentCards]);

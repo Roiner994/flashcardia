@@ -152,7 +152,17 @@ export default function ReviewScreen() {
   if (cards.length === 0) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>{t("review.noCards")}</Text>
+        <Text style={styles.loadingText}>
+          {id === "all" ? t("menu.today.nothingDue") : t("review.noCards")}
+        </Text>
+        {id === "all" ? (
+          <TouchableOpacity
+            onPress={() => router.replace("/(tabs)/add")}
+            style={styles.goBackButton}
+          >
+            <Text style={styles.goBackButtonText}>{t("menu.today.capture")}</Text>
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity
           onPress={() => router.back()}
           style={styles.goBackButton}
@@ -212,7 +222,7 @@ export default function ReviewScreen() {
         isFlipped={isFlipped}
         onFlip={flipCard}
         onSpeak={speak}
-        onPractice={() => router.push(`/practice/${id}?cardId=${currentCard.id}`)}
+        onPractice={() => router.push(`/practice/${currentCard.deck_id}?cardId=${currentCard.id}`)}
         frontStyle={{
           transform: [{ rotateY: frontInterpolate }],
           opacity: frontOpacity,
