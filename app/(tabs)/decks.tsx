@@ -117,6 +117,22 @@ export default function DecksScreen() {
     return { dueToday: due, learnedWords: learned, deckStats: stats };
   }, [decks, allCards, dailyNewLimit]);
 
+  // Fuera del JSX: al cambiar de segmento la lista se desmonta y los hooks deben seguir siendo los mismos.
+  const renderDeck = useCallback(({ item, index }: { item: typeof decks[0]; index: number }) => {
+            const stats = deckStats[item.id] || { new: 0, learning: 0, mastered: 0, total: 0 };
+            return (
+              <DeckListItem
+                deck={item}
+                index={index}
+                totalCards={stats.total}
+                newCards={stats.new}
+                learningCards={stats.learning}
+                masteredCards={stats.mastered}
+                onPress={(id) => router.push(ROUTES.DECK_DETAILS(id) as any)}
+              />
+            );
+          }, [deckStats, router]);
+
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.content}>
@@ -149,20 +165,7 @@ export default function DecksScreen() {
               <Text style={styles.sectionTitle}>{t("home.yourDecks")}</Text>
             </>
           }
-          renderItem={useCallback(({ item, index }: { item: typeof decks[0]; index: number }) => {
-            const stats = deckStats[item.id] || { new: 0, learning: 0, mastered: 0, total: 0 };
-            return (
-              <DeckListItem
-                deck={item}
-                index={index}
-                totalCards={stats.total}
-                newCards={stats.new}
-                learningCards={stats.learning}
-                masteredCards={stats.mastered}
-                onPress={(id) => router.push(ROUTES.DECK_DETAILS(id) as any)}
-              />
-            );
-          }, [deckStats, router])}
+          renderItem={renderDeck}
           ListEmptyComponent={
             isDecksLoading || isCardsLoading ? (
               <DeckListSkeleton />
