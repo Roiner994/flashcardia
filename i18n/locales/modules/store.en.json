@@ -2,9 +2,7 @@
   "account": {
     "deleteTitle": "Delete account",
     "deleteIntro": "If you delete your account, everything of yours is erased for good. This cannot be undone.",
-    "whatDeleted": [
-      "Erased for good:\n• Your decks (public ones too) and cards\n• Your readings and your game and pronunciation results\n• Your likes, AI usage and credits\n• The extension and connector link\n• Your blocks and reports\n• Your profile photo and saved photos and audio\n• On this phone, your own AI key"
-    ],
+    "whatDeleted": "Erased for good:\n• Your decks (public ones too) and cards\n• Your readings and your game and pronunciation results\n• Your likes, AI usage and credits\n• The extension and connector link\n• Your blocks and reports\n• Your profile photo and saved photos and audio\n• On this phone, your own AI key",
     "othersKeepCopy": "People who imported your cards keep their own text copy.",
     "localKey": "Your own AI key is also removed from this phone.",
     "passwordLabel": "Your password",

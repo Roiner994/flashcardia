@@ -115,9 +115,14 @@ export default function DeleteAccountScreen() {
             <Text style={styles.note}>{t("store.account.localKey")}</Text>
             <Text style={styles.note}>{t("store.account.othersKeepCopy")}</Text>
           </View>
-          <TouchableOpacity onPress={() => Linking.openURL(legalUrl("privacy", i18n.language))} accessibilityRole="link">
-            <Text style={styles.link}>{t("store.legal.privacy")}</Text>
-          </TouchableOpacity>
+          <View style={styles.links}>
+            <TouchableOpacity onPress={() => Linking.openURL(legalUrl("privacy", i18n.language))} accessibilityRole="link">
+              <Text style={styles.link}>{t("store.legal.privacy")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => Linking.openURL(legalUrl("terms", i18n.language))} accessibilityRole="link">
+              <Text style={styles.link}>{t("store.legal.terms")}</Text>
+            </TouchableOpacity>
+          </View>
 
           {needRelogin ? (
             <View style={styles.box} testID="account-relogin">
@@ -176,6 +181,7 @@ const createStyles = (colors: typeof Colors.light) =>
     boxTitle: { color: colors.text, fontSize: 16, fontWeight: "700" },
     list: { color: colors.text, fontSize: 15, lineHeight: 24 },
     note: { color: colors.textSecondary, fontSize: 14, lineHeight: 20 },
+    links: { flexDirection: "row", gap: 20 },
     link: { color: colors.primary, fontSize: 15, fontWeight: "600" },
     error: { color: colors.error, fontSize: 14 },
     doneBox: { flex: 1, alignItems: "center", justifyContent: "center", gap: 16, padding: 24 },

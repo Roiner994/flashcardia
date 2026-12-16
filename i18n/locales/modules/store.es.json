@@ -2,9 +2,7 @@
   "account": {
     "deleteTitle": "Eliminar cuenta",
     "deleteIntro": "Si eliminas tu cuenta, se borra todo lo tuyo para siempre. No se puede deshacer.",
-    "whatDeleted": [
-      "Se borra para siempre:\n• Tus mazos (también los públicos) y tarjetas\n• Tus lecturas, resultados de juegos y de pronunciación\n• Tus me gusta y tu uso de IA y créditos\n• La conexión de la extensión y del conector\n• Tus bloqueos y reportes\n• Tu foto de perfil y las fotos y audios guardados\n• En este teléfono, tu clave propia de IA"
-    ],
+    "whatDeleted": "Se borra para siempre:\n• Tus mazos (también los públicos) y tarjetas\n• Tus lecturas, resultados de juegos y de pronunciación\n• Tus me gusta y tu uso de IA y créditos\n• La conexión de la extensión y del conector\n• Tus bloqueos y reportes\n• Tu foto de perfil y las fotos y audios guardados\n• En este teléfono, tu clave propia de IA",
     "othersKeepCopy": "Quien importó tus tarjetas conserva su copia de texto.",
     "localKey": "En este teléfono también se borra tu clave propia de IA.",
     "passwordLabel": "Tu contraseña",

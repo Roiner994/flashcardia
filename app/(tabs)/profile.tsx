@@ -268,7 +268,7 @@ export default function ProfileScreen() {
           )}
           <View style={styles.profileInfo}>
             <Text style={styles.profileName}>
-              {session?.user?.user_metadata?.full_name || session.user.email.split("@")[0]}
+              {(session?.user?.user_metadata?.full_name && !session.user.user_metadata.full_name.includes("@") ? session.user.user_metadata.full_name : session.user.email.split("@")[0])}
             </Text>
             <Text style={styles.profileEmail}>{session.user.email}</Text>
           </View>
