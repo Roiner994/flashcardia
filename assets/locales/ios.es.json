@@ -1,0 +1,6 @@
+{
+  "NSMicrophoneUsageDescription": "Flashcardia usa el micrófono para revisar tu pronunciación y escuchar la serie que estás viendo. Tu voz se procesa y no se guarda, salvo que guardes una grabación en una tarjeta.",
+  "NSSpeechRecognitionUsageDescription": "Flashcardia convierte lo que dices en texto para revisar tu pronunciación.",
+  "NSCameraUsageDescription": "Flashcardia usa la cámara para que tomes una foto de una página y saque palabras para tus tarjetas.",
+  "NSPhotoLibraryUsageDescription": "Flashcardia te deja elegir una imagen para sacar palabras, agregarla a una tarjeta o usarla como foto de perfil."
+}
