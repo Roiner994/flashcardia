@@ -1,4 +1,5 @@
 import { LogoWithBackground } from "@components/LogoWithBackground";
+import { LegalLine } from "@components/legal/LegalLine";
 import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input";
 import { goalRoute, isGoal } from "@components/onboarding/goals";
@@ -280,6 +281,7 @@ export default function LoginScreen() {
                   {welcome ? t("auth.account.explore") : t("auth.account.notNow")}
                 </Text>
               </TouchableOpacity>
+              <LegalLine />
             </View>
           </View>
         </ScrollView>

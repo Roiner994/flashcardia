@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { useGoLogin } from "@hooks/useGoLogin";
 import { useRouter } from "expo-router";
+import { ModerationMenu } from "@components/community/ModerationMenu";
 import { SocialService } from "@services/SocialService";
 import { useStore } from "@store/useStore";
 import { Profile, PublicDeck } from "@types";
@@ -27,7 +28,7 @@ export function CommunityView() {
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useTranslation();
-  const { session } = useStore();
+  const { session, communityVersion } = useStore();
 
   const [activeTab, setActiveTab] = useState<"decks" | "people">("decks");
   const [decks, setDecks] = useState<PublicDeck[]>([]);
@@ -83,7 +84,7 @@ export function CommunityView() {
 
   useEffect(() => {
     fetchInitialData();
-  }, [activeTab, session?.user?.id]);
+  }, [activeTab, session?.user?.id, communityVersion]);
 
   const handleLike = async (deckId: string) => {
     if (!session?.user?.id) {
@@ -192,6 +193,13 @@ export function CommunityView() {
                 <Text style={styles.metricText}>{item.downloads_count || 0}</Text>
               </View>
             </View>
+            {item.user_id ? (
+              <ModerationMenu
+                deck={{ id: item.id, title: item.title }}
+                person={{ id: item.user_id, name: ownerName }}
+                testID={`moderation-menu-${item.id}`}
+              />
+            ) : null}
           </View>
 
           <View style={styles.cardFooter}>

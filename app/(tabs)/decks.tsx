@@ -1,3 +1,4 @@
+import { useTermsGate } from "@hooks/useTermsGate";
 import { CreateDeckSheet } from "@components/home/CreateDeckSheet";
 import { DeckListItem } from "@components/home/DeckListItem";
 import { DeckListSkeleton } from "@components/home/DeckListSkeleton";
@@ -67,7 +68,18 @@ export default function DecksScreen() {
     }
   }, [session]);
 
+  const { ensureAccepted, sheet: termsSheet } = useTermsGate();
+
+  // Comunidad pide aceptar las condiciones la primera vez (con cuenta).
+  useEffect(() => {
+    if (segment !== "community" || !session) return;
+    ensureAccepted().then((ok) => {
+      if (!ok) setSegment("mine");
+    });
+  }, [segment, session?.user?.id]);
+
   const handleCreateDeck = async (title: string, isPublic: boolean) => {
+    if (isPublic && !(await ensureAccepted())) return;
     await createDeck(title, isPublic);
     setBottomSheetVisible(false);
   };
@@ -196,6 +208,7 @@ export default function DecksScreen() {
       )}
 
       {/* Create Deck Bottom Sheet */}
+      {termsSheet}
       <CreateDeckSheet
         visible={isBottomSheetVisible}
         onClose={() => setBottomSheetVisible(false)}

@@ -1,10 +1,13 @@
 import { LanguageModal } from "@components/modals/LanguageModal";
-import { CENTERED_COLUMN } from "@constants/AppConstants";
+import { CENTERED_COLUMN, PLAY_PACKAGE, SUPPORT_EMAIL, legalUrl } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { changeLanguage } from "@i18n";
 import { useStore } from "@store/useStore";
+import { AccountService } from "@services/AccountService";
+import * as Application from "expo-application";
+import Constants from "expo-constants";
 import { Image } from "expo-image";
 import { useGoLogin } from "@hooks/useGoLogin";
 import { Link, useRouter } from "expo-router";
@@ -17,6 +20,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -79,10 +83,70 @@ export default function ProfileScreen() {
   } = useStore();
 
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
+  const [hasPassword, setHasPassword] = useState(true);
 
   useEffect(() => {
     checkSession();
   }, [checkSession]);
+
+  useEffect(() => {
+    // Quien entró solo con Google no tiene contraseña que cambiar.
+    if (!session) return;
+    AccountService.getAccount().then((a) => setHasPassword(a.has_password)).catch(() => {});
+  }, [session?.user?.id]);
+
+  const versionLabel =
+    Platform.OS === "web"
+      ? Constants.expoConfig?.version ?? ""
+      : `${Application.nativeApplicationVersion} (${Application.nativeBuildVersion})`;
+  const rateApp = () =>
+    Linking.openURL(`market://details?id=${PLAY_PACKAGE}`).catch(() =>
+      Linking.openURL(`https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`),
+    );
+
+  const supportItems = (
+    <>
+      <SettingItem
+        icon="help-circle-outline"
+        label={t("settings.helpCenter")}
+        color={colors.textSecondary}
+        colors={colors}
+        styles={styles}
+        onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Flashcardia%20Support`)}
+      />
+      <View style={styles.divider} />
+      <SettingItem
+        icon="shield-checkmark-outline"
+        label={t("store.legal.privacy")}
+        color={colors.textSecondary}
+        colors={colors}
+        styles={styles}
+        onPress={() => Linking.openURL(legalUrl("privacy", i18n.language))}
+      />
+      <View style={styles.divider} />
+      <SettingItem
+        icon="document-text-outline"
+        label={t("store.legal.terms")}
+        color={colors.textSecondary}
+        colors={colors}
+        styles={styles}
+        onPress={() => Linking.openURL(legalUrl("terms", i18n.language))}
+      />
+      {Platform.OS === "android" ? (
+        <>
+          <View style={styles.divider} />
+          <SettingItem
+            icon="star-outline"
+            label={t("settings.rateApp")}
+            color={colors.warning}
+            colors={colors}
+            styles={styles}
+            onPress={rateApp}
+          />
+        </>
+      ) : null}
+    </>
+  );
 
 
   if (!session) {
@@ -159,28 +223,13 @@ export default function ProfileScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t("settings.support")}</Text>
             <View style={styles.card}>
-              <SettingItem
-                icon="help-circle-outline"
-                label={t("settings.helpCenter")}
-                color={colors.textSecondary}
-                colors={colors}
-                styles={styles}
-                onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=Flashcardia%20Support')}
-              />
-              <View style={styles.divider} />
-              <SettingItem
-                icon="star-outline"
-                label={t("settings.rateApp")}
-                color={colors.warning}
-                colors={colors}
-                styles={styles}
-              />
+            {supportItems}
             </View>
           </View>
 
           <View style={styles.footer}>
             <Text style={styles.versionText}>
-              {t("settings.version")} 1.2.4 (Build 42)
+              {t("settings.version")} {versionLabel}
             </Text>
             <Text style={styles.madeWith}>{t("settings.madeWith")}</Text>
           </View>
@@ -219,7 +268,7 @@ export default function ProfileScreen() {
           )}
           <View style={styles.profileInfo}>
             <Text style={styles.profileName}>
-              {session?.user?.user_metadata?.full_name || t("community.premiumMember")}
+              {session?.user?.user_metadata?.full_name || session.user.email.split("@")[0]}
             </Text>
             <Text style={styles.profileEmail}>{session.user.email}</Text>
           </View>
@@ -331,14 +380,36 @@ export default function ProfileScreen() {
               colors={colors}
               styles={styles}
             />
+            {hasPassword ? (
+              <>
+                <View style={styles.divider} />
+                <SettingItem
+                  icon="lock-closed-outline"
+                  label={t("settings.changePassword")}
+                  color={colors.textSecondary}
+                  colors={colors}
+                  styles={styles}
+                  onPress={() => router.push("/change-password")}
+                />
+              </>
+            ) : null}
             <View style={styles.divider} />
             <SettingItem
-              icon="lock-closed-outline"
-              label={t("settings.changePassword")}
+              icon="ban-outline"
+              label={t("store.account.blockedItem")}
               color={colors.textSecondary}
               colors={colors}
               styles={styles}
-              onPress={() => router.push("/change-password")}
+              onPress={() => router.push("/account/blocked" as never)}
+            />
+            <View style={styles.divider} />
+            <SettingItem
+              icon="trash-outline"
+              label={t("store.account.deleteItem")}
+              isDestructive
+              colors={colors}
+              styles={styles}
+              onPress={() => router.push("/account/delete" as never)}
             />
           </View>
         </View>
@@ -346,22 +417,7 @@ export default function ProfileScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t("settings.support")}</Text>
           <View style={styles.card}>
-            <SettingItem
-              icon="help-circle-outline"
-              label={t("settings.helpCenter")}
-              color={colors.textSecondary}
-              colors={colors}
-              styles={styles}
-              onPress={() => Linking.openURL('mailto:team.flashcardia@gmail.com?subject=Flashcardia%20Support')}
-            />
-            <View style={styles.divider} />
-            <SettingItem
-              icon="star-outline"
-              label={t("settings.rateApp")}
-              color={colors.warning}
-              colors={colors}
-              styles={styles}
-            />
+            {supportItems}
           </View>
         </View>
 
@@ -381,7 +437,7 @@ export default function ProfileScreen() {
 
         <View style={styles.footer}>
           <Text style={styles.versionText}>
-            {t("settings.version")} 1.2.4 (Build 42)
+            {t("settings.version")} {versionLabel}
           </Text>
           <Text style={styles.madeWith}>{t("settings.madeWith")}</Text>
         </View>

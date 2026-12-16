@@ -1,3 +1,4 @@
+import { STORE_BUILD } from "@constants/AppConstants";
 import { Button } from "@components/ui/Button";
 import { Colors } from "@constants/Colors";
 import { useTheme } from "@hooks/useThemeColor";
@@ -65,7 +66,7 @@ export function UsageCard({ state, status, keyProvider, onRetry }: Props) {
               <Text style={styles.label}>{t("ai.credits.label")}</Text>
               <Text style={styles.count}>{status.credits}</Text>
             </View>
-            <Text style={styles.note}>{t("ai.usage.resets")} {t("ai.credits.note")}</Text>
+            <Text style={styles.note}>{t("ai.usage.resets")} {(STORE_BUILD ? t("ai.credits.noteStore") : t("ai.credits.note"))}</Text>
           </View>
         );
     }

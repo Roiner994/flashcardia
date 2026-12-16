@@ -3,6 +3,8 @@ import { StateCreator } from 'zustand';
 import { MenuSlice, ResumeItem, StoreState } from '../types';
 
 export const createMenuSlice: StateCreator<StoreState, [], [], MenuSlice> = (set) => ({
+    communityVersion: 0,
+    bumpCommunity: () => set((state) => ({ communityVersion: state.communityVersion + 1 })),
     lastOpened: null,
     lastCaptureDeckId: null,
 

@@ -1,14 +1,17 @@
+import { HIDE_YOUTUBE } from "@constants/AppConstants";
 import type { Ionicons } from "@expo/vector-icons";
 
 /** Con qué quiere empezar la persona (pantalla 4 de la bienvenida). */
 export type OnboardingGoal = "series" | "youtube" | "deck" | "home";
 
-export const ONBOARDING_GOALS: { goal: OnboardingGoal; icon: keyof typeof Ionicons.glyphMap }[] = [
+const ALL_GOALS: { goal: OnboardingGoal; icon: keyof typeof Ionicons.glyphMap }[] = [
   { goal: "series", icon: "tv-outline" },
   { goal: "youtube", icon: "logo-youtube" },
   { goal: "deck", icon: "albums-outline" },
   { goal: "home", icon: "home-outline" },
 ];
+
+export const ONBOARDING_GOALS = ALL_GOALS.filter((g) => !(HIDE_YOUTUBE && g.goal === "youtube"));
 
 /**
  * Primera pantalla al terminar la bienvenida; null = quedarse en el inicio.
