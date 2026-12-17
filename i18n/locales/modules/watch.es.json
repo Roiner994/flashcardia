@@ -190,5 +190,47 @@
         "body": "Vuelve a intentar. Si sigue, toma otra foto."
       }
     }
-  }
+  },
+  "subs": {
+    "have": "Tengo los subtítulos",
+    "hint": "Sube un archivo .srt o .vtt de lo que ves. Se queda en tu teléfono: no se envía a ningún lado. El teléfono solo escucha para ubicar en qué parte vas.",
+    "lines_one": "{{count}} línea",
+    "lines_other": "{{count}} líneas",
+    "remove": "Quitar",
+    "recentTitle": "Usados hace poco",
+    "use": "Usar",
+    "delete": "Borrar",
+    "loaded": "Subtítulos listos",
+    "modeHint": "Con subtítulos, la escucha es gratis. Solo se usa el modo preciso al empezar o si pierdo el hilo.",
+    "searching": "Buscando en qué parte vas…",
+    "synced": "Sincronizado",
+    "clock": "Sin señal: sigo por reloj",
+    "paused": "¿Pausaste? Toca para seguir",
+    "noSession": "Sin sesión no puedo reenganchar con el modo preciso: sigo por reloj. Usa «voy aquí» o ±2 s.",
+    "limit": "Llegaste al tope del modo preciso hoy: sigo por reloj. Usa «voy aquí» o ±2 s.",
+    "noMic": "Sin micrófono: toca la línea donde vas en la lista completa y ajusta con ±2 s.",
+    "waiting": "Toca «Lista completa» para decirme dónde vas.",
+    "back2": "−2 s",
+    "fwd2": "+2 s",
+    "list": "Lista completa",
+    "listTitle": "Subtítulos",
+    "here": "voy aquí",
+    "translate": "Ver traducción",
+    "translating": "Traduciendo…",
+    "translateLimit": "Llegaste al tope de traducciones de hoy.",
+    "translateError": "No pude traducir. Vuelve a intentar.",
+    "photoJump": "Con la foto encontré dónde vas.",
+    "noLines": "Todavía no hay líneas para mostrar.",
+    "errors": {
+      "empty": "El archivo está vacío.",
+      "no_timing": "No encontré tiempos en el archivo. Sirve un .srt o .vtt.",
+      "too_large": "El archivo pesa más de 2 MB.",
+      "not_english": "No parece estar en inglés. Sube los subtítulos en inglés.",
+      "unreadable": "No pude leer el archivo. Prueba con otro.",
+      "storage": "No pude guardarlo para la próxima vez, pero puedes usarlo ahora."
+    }
+  },
+  "doubtful": "No lo oí bien. Acerca el teléfono al parlante",
+  "nearSpeakerTip": "Funciona mejor cerca del parlante y sin conversación.",
+  "tipOk": "Entendido"
 }
