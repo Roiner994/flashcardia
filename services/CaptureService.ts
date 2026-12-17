@@ -45,4 +45,22 @@ export const CaptureService = {
             })),
         };
     },
+
+    /**
+     * Lee solo el subtítulo de una foto de la pantalla (`mode=subtitle`: una sola llamada de IA, sin sugerencias).
+     * Cuenta una foto del tope diario. La foto no se guarda. Lanza ApiError (no_text, too_large, network, daily_limit...).
+     */
+    async readSubtitle(uri: string, mimeType: string): Promise<string> {
+        const form = new FormData();
+        const name = `photo.${extensionFor(mimeType)}`;
+        if (Platform.OS === 'web') {
+            const blob = await (await fetch(uri)).blob();
+            form.append('image', blob, name);
+        } else {
+            form.append('image', { uri, name, type: mimeType } as unknown as Blob);
+        }
+        form.append('mode', 'subtitle');
+        const data = await apiFetch<{ text?: unknown }>('/api/capture/photo', { body: form, ai: true });
+        return typeof data.text === 'string' ? data.text.trim() : '';
+    },
 };

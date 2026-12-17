@@ -7,13 +7,14 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { CompanionMode, Heard, useCompanion } from "@hooks/useCompanion";
 import { useTheme } from "@hooks/useThemeColor";
+import { useSubtitlePhoto } from "@hooks/useSubtitlePhoto";
 import { useWatchLookup } from "@hooks/useWatchLookup";
 import { getSession } from "@lib/auth";
 import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 type Phase = "setup" | "watching" | "summary";
@@ -33,6 +34,7 @@ export default function CompanionScreen() {
 
   const c = useCompanion();
   const lookup = useWatchLookup({ title });
+  const photo = useSubtitlePhoto();
 
   useEffect(() => {
     getSession()
@@ -51,9 +53,10 @@ export default function CompanionScreen() {
   const finish = useCallback(async () => {
     await c.stop();
     lookup.close();
+    photo.close();
     setRecent(null);
     setPhase("summary");
-  }, [c, lookup]);
+  }, [c, lookup, photo]);
 
   const askWhat = useCallback(() => {
     const lines = [...c.heard];
@@ -74,6 +77,61 @@ export default function CompanionScreen() {
       <View style={styles.iconButton} />
     </View>
   );
+
+  const photoButton = (
+    <Button title={t("watch.photo.button")} icon="camera-outline" variant="outline" onPress={photo.start} disabled={photo.stage === "reading"} style={styles.flat} testID="subtitle-photo" />
+  );
+
+  /** La frase de la foto va en la misma pantalla y no toca la escucha: al cerrarla todo sigue como estaba (S-32). */
+  const renderPhoto = () => {
+    if (photo.stage === "idle") return null;
+    if (photo.stage === "reading") {
+      return (
+        <View style={styles.notice} accessibilityLiveRegion="polite" testID="photo-reading">
+          <View style={styles.row}>
+            <ActivityIndicator color={colors.primary} />
+            <Text style={styles.noticeText}>{t("watch.photo.reading")}</Text>
+          </View>
+        </View>
+      );
+    }
+    if (photo.stage === "error" && photo.error) {
+      const code = photo.error;
+      return (
+        <View style={styles.notice} accessibilityLiveRegion="assertive" testID="photo-error">
+          <View style={styles.row}>
+            <Ionicons name="alert-circle-outline" size={22} color={colors.error} />
+            <Text style={styles.noticeTitle}>{t(`watch.photo.errors.${code}.title`)}</Text>
+          </View>
+          <Text style={styles.noticeText}>{t(`watch.photo.errors.${code}.body`)}</Text>
+          <View style={styles.actions}>
+            {code === "not_logged_in" ? <Button title={t("watch.goLogin")} onPress={goLogin} style={styles.flat} /> : null}
+            {code === "daily_limit" || code === "user_key_failed" ? <Button title={t(code === "daily_limit" ? "ai.limit.cta" : "ai.keyFailed.cta")} onPress={() => router.push("/ai-usage" as never)} style={styles.flat} /> : null}
+            {code === "network" && photo.canRetry ? <Button title={t("watch.photo.retry")} icon="refresh" onPress={photo.retry} style={styles.flat} /> : null}
+            {code === "camera_denied" ? <Button title={t("watch.photo.gallery")} icon="image-outline" onPress={photo.fromLibrary} style={styles.flat} /> : null}
+            {code === "no_text" || code === "too_large" || code === "unknown" ? <Button title={t("watch.photo.again")} icon="camera-outline" onPress={photo.start} style={styles.flat} /> : null}
+            <Button title={t("watch.photo.close")} variant="outline" onPress={photo.close} style={styles.flat} />
+          </View>
+        </View>
+      );
+    }
+    return (
+      <View style={styles.recent} testID="photo-result">
+        <Text style={styles.recentTitle}>{t("watch.photo.title")}</Text>
+        <SentenceText
+          text={photo.text}
+          selectedWord={lookup.selection?.sentence === photo.text ? lookup.selection.word : null}
+          onSelect={(word, phrase) => lookup.select({ word, sentence: photo.text, phrase })}
+        />
+        {photo.isolated ? <Text style={styles.hint}>{t("watch.photo.only")}</Text> : null}
+        <Text style={styles.hint}>{t("watch.photo.tap")}</Text>
+        <View style={styles.actions}>
+          <Button title={t("watch.photo.again")} icon="camera-outline" variant="outline" onPress={photo.start} style={styles.flat} />
+          <Button title={t("watch.photo.close")} variant="outline" onPress={photo.close} style={styles.flat} testID="photo-close" />
+        </View>
+      </View>
+    );
+  };
 
   const renderSetup = () => (
     <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
@@ -121,6 +179,12 @@ export default function CompanionScreen() {
 
         <Button title={startMode === "precise" ? t("watch.startPrecise") : t("watch.start")} icon="mic" onPress={begin} disabled={loggedIn === false} style={styles.flat} />
         <Text style={styles.hint}>{t("watch.privacy")}</Text>
+
+        <View style={styles.field}>
+          {photoButton}
+          <Text style={styles.hint}>{t("watch.photo.hint")}</Text>
+        </View>
+        {renderPhoto()}
       </View>
     </ScrollView>
   );
@@ -225,7 +289,10 @@ export default function CompanionScreen() {
           </View>
         ) : null}
 
+        {renderPhoto()}
+
         <View style={styles.actions}>
+          {photoButton}
           {c.status !== "error" ? (
             <Button
               title={c.mode === "device" ? t("watch.switchPrecise") : t("watch.switchDevice")}

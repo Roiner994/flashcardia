@@ -5,6 +5,7 @@
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
     "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "paths": {
       "@app/*": ["./app/*"],
@@ -28,5 +29,6 @@
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "nativewind-env.d.ts"
-  ]
+  ],
+  "exclude": ["node_modules", "**/*.test.ts"]
 }

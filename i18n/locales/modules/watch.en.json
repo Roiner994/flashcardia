@@ -143,5 +143,52 @@
     "step2": "Paste it above and tap “Load video”. You'll see English and Spanish subtitles under the video.",
     "step3": "Tap any word in the subtitles to see what it means and save it to your deck.",
     "tryExample": "Try a sample video"
+  },
+  "photo": {
+    "button": "Subtitle photo",
+    "hint": "Subtitle on the screen? Take a photo and tap its words.",
+    "reading": "Reading the subtitle…",
+    "title": "The subtitle says",
+    "only": "I showed only the subtitle and left the rest of the text out.",
+    "tap": "Tap a word to see what it means. Underlined text is a phrasal verb or an expression.",
+    "close": "Close",
+    "again": "Another photo",
+    "retry": "Try again",
+    "gallery": "Choose from gallery",
+    "back": "Close",
+    "errors": {
+      "no_text": {
+        "title": "I couldn't find an English subtitle",
+        "body": "Get closer, avoid glare, and keep the subtitle centered and sharp. Then take another photo."
+      },
+      "too_large": {
+        "title": "The photo is too big",
+        "body": "Take another photo or pick a smaller one (up to 4 MB)."
+      },
+      "network": {
+        "title": "No connection",
+        "body": "Check your internet and try again with the same photo."
+      },
+      "daily_limit": {
+        "title": "You reached today's photo limit",
+        "body": "You'll get new photos tomorrow. Meanwhile you can keep listening with \"What did they say?\"."
+      },
+      "not_logged_in": {
+        "title": "Your session expired",
+        "body": "Sign in again to read photos."
+      },
+      "user_key_failed": {
+        "title": "Your AI key didn't respond",
+        "body": "Check your key in \"AI & usage\" or use Flashcardia's."
+      },
+      "camera_denied": {
+        "title": "Camera permission is missing",
+        "body": "Turn it on in your phone's Settings or choose a photo from your gallery."
+      },
+      "unknown": {
+        "title": "I couldn't read the photo",
+        "body": "Try again. If it keeps failing, take another photo."
+      }
+    }
   }
 }

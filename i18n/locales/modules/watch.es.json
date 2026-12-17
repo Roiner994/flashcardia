@@ -143,5 +143,52 @@
     "step2": "Pégalo arriba y toca «Cargar video». Verás los subtítulos en inglés y en español debajo del video.",
     "step3": "Toca cualquier palabra del subtítulo para ver qué significa y guardarla en tu mazo.",
     "tryExample": "Probar con un video de ejemplo"
+  },
+  "photo": {
+    "button": "Foto del subtítulo",
+    "hint": "¿Un subtítulo en la pantalla? Hazle una foto y toca sus palabras.",
+    "reading": "Leyendo el subtítulo…",
+    "title": "Esto dice el subtítulo",
+    "only": "Mostré solo el subtítulo; el resto del texto lo dejé fuera.",
+    "tap": "Toca una palabra para ver su significado. Lo subrayado es un phrasal verb o una expresión.",
+    "close": "Cerrar",
+    "again": "Otra foto",
+    "retry": "Volver a intentar",
+    "gallery": "Elegir de la galería",
+    "back": "Cerrar",
+    "errors": {
+      "no_text": {
+        "title": "No encontré un subtítulo en inglés",
+        "body": "Acércate, evita el reflejo y que el subtítulo quede centrado y nítido. Luego toma otra foto."
+      },
+      "too_large": {
+        "title": "La foto pesa demasiado",
+        "body": "Toma otra foto o elige una más chica (hasta 4 MB)."
+      },
+      "network": {
+        "title": "Sin conexión",
+        "body": "Revisa tu internet y vuelve a intentar con la misma foto."
+      },
+      "daily_limit": {
+        "title": "Llegaste al tope de fotos de hoy",
+        "body": "Mañana tendrás fotos nuevas. Mientras tanto puedes seguir escuchando con «¿Qué dijo?»."
+      },
+      "not_logged_in": {
+        "title": "Tu sesión venció",
+        "body": "Inicia sesión otra vez para leer fotos."
+      },
+      "user_key_failed": {
+        "title": "Tu clave de IA no respondió",
+        "body": "Revisa tu clave en «IA y uso» o usa la de Flashcardia."
+      },
+      "camera_denied": {
+        "title": "Falta el permiso de la cámara",
+        "body": "Actívalo en los Ajustes del teléfono o elige una foto de tu galería."
+      },
+      "unknown": {
+        "title": "No pude leer la foto",
+        "body": "Vuelve a intentar. Si sigue, toma otra foto."
+      }
+    }
   }
 }
