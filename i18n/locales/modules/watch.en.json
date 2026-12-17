@@ -190,5 +190,47 @@
         "body": "Try again. If it keeps failing, take another photo."
       }
     }
-  }
+  },
+  "subs": {
+    "have": "I have the subtitles",
+    "hint": "Upload a .srt or .vtt file of what you're watching. It stays on your phone: it's not sent anywhere. The phone only listens to find where you are.",
+    "lines_one": "{{count}} line",
+    "lines_other": "{{count}} lines",
+    "remove": "Remove",
+    "recentTitle": "Recently used",
+    "use": "Use",
+    "delete": "Delete",
+    "loaded": "Subtitles ready",
+    "modeHint": "With subtitles, listening is free. The precise mode is only used at the start or if I lose track.",
+    "searching": "Finding where you are…",
+    "synced": "Synced",
+    "clock": "No signal: following the clock",
+    "paused": "Paused? Tap to continue",
+    "noSession": "Without an account I can't re-sync with the precise mode: following the clock. Use \"I'm here\" or ±2 s.",
+    "limit": "You reached today's precise-mode limit: following the clock. Use \"I'm here\" or ±2 s.",
+    "noMic": "No microphone: tap the line you're at in the full list and adjust with ±2 s.",
+    "waiting": "Tap \"Full list\" to tell me where you are.",
+    "back2": "−2 s",
+    "fwd2": "+2 s",
+    "list": "Full list",
+    "listTitle": "Subtitles",
+    "here": "I'm here",
+    "translate": "Show translation",
+    "translating": "Translating…",
+    "translateLimit": "You reached today's translation limit.",
+    "translateError": "I couldn't translate. Try again.",
+    "photoJump": "The photo told me where you are.",
+    "noLines": "No lines to show yet.",
+    "errors": {
+      "empty": "The file is empty.",
+      "no_timing": "I found no timings in the file. Use a .srt or .vtt.",
+      "too_large": "The file is larger than 2 MB.",
+      "not_english": "It doesn't look English. Upload the English subtitles.",
+      "unreadable": "I couldn't read the file. Try another.",
+      "storage": "I couldn't save it for next time, but you can use it now."
+    }
+  },
+  "doubtful": "I didn't hear that well. Move the phone closer to the speaker",
+  "nearSpeakerTip": "Works best close to the speaker and without people talking.",
+  "tipOk": "Got it"
 }

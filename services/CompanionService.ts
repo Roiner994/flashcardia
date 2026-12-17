@@ -19,7 +19,7 @@ const extensionFor = (mime: string) => (mime.includes('mp4') || mime.includes('m
 
 export const CompanionService = {
     /** Modo preciso: Whisper sobre un tramo de hasta ~12 s. El audio no se guarda. Cuenta en el tope diario de pronunciación. */
-    async transcribe(audioUri: string): Promise<string> {
+    async transcribe(audioUri: string): Promise<{ text: string; doubtful: boolean }> {
         const session = await getSession();
         if (!session?.access_token) throw new TranscribeError('not_logged_in');
         const form = new FormData();
@@ -53,7 +53,7 @@ export const CompanionService = {
         }
         try {
             const data = await response.json();
-            return typeof data.text === 'string' ? data.text.trim() : '';
+            return { text: typeof data.text === 'string' ? data.text.trim() : '', doubtful: data.doubtful === true };
         } catch {
             throw new TranscribeError('unknown');
         }

@@ -1,13 +1,19 @@
 import { SentenceText } from "@components/watch/SentenceText";
+import { SubtitleFilePicker } from "@components/watch/SubtitleFilePicker";
+import { SubtitleListSheet } from "@components/watch/SubtitleListSheet";
+import { SyncedLines } from "@components/watch/SyncedLines";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { WordSheet } from "@components/reading/WordSheet";
 import { AnimatedBottomSheet } from "@components/ui/AnimatedBottomSheet";
 import { Button } from "@components/ui/Button";
 import { CONTENT_MAX_WIDTH } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
-import { CompanionMode, Heard, useCompanion } from "@hooks/useCompanion";
+import { CompanionMode, useCompanion } from "@hooks/useCompanion";
 import { useTheme } from "@hooks/useThemeColor";
+import { useSubtitleLibrary } from "@hooks/useSubtitleLibrary";
 import { useSubtitlePhoto } from "@hooks/useSubtitlePhoto";
+import { useSyncedSubtitles } from "@hooks/useSyncedSubtitles";
 import { useWatchLookup } from "@hooks/useWatchLookup";
 import { getSession } from "@lib/auth";
 import { useGoLogin } from "@hooks/useGoLogin";
@@ -29,17 +35,34 @@ export default function CompanionScreen() {
   const [title, setTitle] = useState("");
   const [startMode, setStartMode] = useState<CompanionMode>("device");
   const [showLive, setShowLive] = useState(true);
-  const [recent, setRecent] = useState<Heard[] | null>(null);
-  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+  const [recent, setRecent] = useState<{ id: number; text: string; doubtful?: boolean }[] | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+  const [photoJumped, setPhotoJumped] = useState(false);
+  const [tipSeen, setTipSeen] = useState(true);
 
   const c = useCompanion();
+  const library = useSubtitleLibrary();
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+  const sync = useSyncedSubtitles({ companion: c, file: library.current, loggedIn });
   const lookup = useWatchLookup({ title });
-  const photo = useSubtitlePhoto();
+  const photo = useSubtitlePhoto({
+    // S-29: con archivo cargado, la frase de la foto también sirve para ubicarse.
+    onText: (text) => {
+      if (library.current && sync.locateText(text)) {
+        setPhotoJumped(true);
+        setTimeout(() => setPhotoJumped(false), 4000);
+      }
+    },
+  });
+  const withFile = !!library.current;
 
   useEffect(() => {
     getSession()
       .then((s) => setLoggedIn(!!s?.access_token))
       .catch(() => setLoggedIn(false));
+    AsyncStorage.getItem("watch:nearSpeakerTipSeen")
+      .then((v) => setTipSeen(v === "1"))
+      .catch(() => setTipSeen(true));
   }, []);
 
   const goLogin = useGoLogin();
@@ -47,22 +70,30 @@ export default function CompanionScreen() {
   const begin = useCallback(async () => {
     setPhase("watching");
     setRecent(null);
-    await c.start(startMode);
-  }, [c, startMode]);
+    if (library.current) await sync.start();
+    else await c.start(startMode);
+  }, [c, startMode, library, sync]);
 
   const finish = useCallback(async () => {
+    sync.stop();
     await c.stop();
     lookup.close();
     photo.close();
     setRecent(null);
     setPhase("summary");
-  }, [c, lookup, photo]);
+  }, [c, lookup, photo, sync]);
 
   const askWhat = useCallback(() => {
-    const lines = [...c.heard];
-    if (c.interim.trim() && c.mode === "device") lines.push({ id: -1, text: c.interim.trim(), at: Date.now() });
+    // Con archivo: nunca texto oído, solo las últimas 3 líneas del archivo (S-10).
+    if (library.current) {
+      const upto = sync.lineIndex >= 0 ? sync.lineIndex + 1 : 0;
+      setRecent(sync.lines.slice(Math.max(0, upto - 3), upto).map((l, i) => ({ id: i, text: l.text })));
+      return;
+    }
+    const lines: { id: number; text: string; doubtful?: boolean }[] = c.heard.map((h) => ({ id: h.id, text: h.text, doubtful: h.doubtful }));
+    if (c.interim.trim() && c.mode === "device") lines.push({ id: -1, text: c.interim.trim() });
     setRecent(lines.slice(-3));
-  }, [c.heard, c.interim, c.mode]);
+  }, [c.heard, c.interim, c.mode, library, sync.lineIndex, sync.lines]);
 
   const deckName = `Viendo: ${title.trim() || "mi serie"}`;
 
@@ -162,13 +193,21 @@ export default function CompanionScreen() {
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>{t("watch.modeTitle")}</Text>
-          <View style={styles.chips}>
-            <Chip styles={styles} selected={startMode === "device"} label={t("watch.modeDevice")} onPress={() => setStartMode("device")} />
-            <Chip styles={styles} selected={startMode === "precise"} label={t("watch.modePrecise")} onPress={() => setStartMode("precise")} />
-          </View>
-          <Text style={styles.hint}>{startMode === "device" ? t("watch.modeDeviceHint") : t("watch.modePreciseHint")}</Text>
+          <SubtitleFilePicker library={library} onPicked={(f) => setTitle((cur) => (cur.trim() ? cur : f.title))} />
         </View>
+
+        {withFile ? (
+          <Text style={styles.hint}>{t("watch.subs.modeHint")}</Text>
+        ) : (
+          <View style={styles.field}>
+            <Text style={styles.label}>{t("watch.modeTitle")}</Text>
+            <View style={styles.chips}>
+              <Chip styles={styles} selected={startMode === "device"} label={t("watch.modeDevice")} onPress={() => setStartMode("device")} />
+              <Chip styles={styles} selected={startMode === "precise"} label={t("watch.modePrecise")} onPress={() => setStartMode("precise")} />
+            </View>
+            <Text style={styles.hint}>{startMode === "device" ? t("watch.modeDeviceHint") : t("watch.modePreciseHint")}</Text>
+          </View>
+        )}
 
         {loggedIn === false ? (
           <View style={styles.notice}>
@@ -177,7 +216,7 @@ export default function CompanionScreen() {
           </View>
         ) : null}
 
-        <Button title={startMode === "precise" ? t("watch.startPrecise") : t("watch.start")} icon="mic" onPress={begin} disabled={loggedIn === false} style={styles.flat} />
+        <Button title={!withFile && startMode === "precise" ? t("watch.startPrecise") : t("watch.start")} icon="mic" onPress={begin} disabled={loggedIn === false} style={styles.flat} />
         <Text style={styles.hint}>{t("watch.privacy")}</Text>
 
         <View style={styles.field}>
@@ -233,7 +272,30 @@ export default function CompanionScreen() {
   const renderWatching = () => (
     <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
       <View style={styles.column}>
-        {c.status === "error" ? (
+        {!tipSeen ? (
+          <View style={styles.notice} testID="near-speaker-tip">
+            <Text style={styles.noticeText}>{t("watch.nearSpeakerTip")}</Text>
+            <Button
+              title={t("watch.tipOk")}
+              variant="outline"
+              size="sm"
+              onPress={() => {
+                setTipSeen(true);
+                AsyncStorage.setItem("watch:nearSpeakerTipSeen", "1").catch(() => undefined);
+              }}
+              style={styles.flat}
+            />
+          </View>
+        ) : null}
+        {withFile && !(c.status === "error" && c.error !== "denied" && c.error !== "unsupported" && c.error !== "service") ? (
+          <SyncedLines
+            sync={sync}
+            selectedSentence={lookup.selection?.sentence ?? null}
+            selectedWord={lookup.selection?.word ?? null}
+            onSelect={(word, phrase, sentence) => lookup.select({ word, sentence, phrase })}
+            onOpenList={() => setListOpen(true)}
+          />
+        ) : c.status === "error" ? (
           renderError()
         ) : (
           <View style={styles.statusRow} accessibilityLiveRegion="polite">
@@ -244,8 +306,13 @@ export default function CompanionScreen() {
           </View>
         )}
 
-        {c.status !== "error" ? (
+        {withFile && photoJumped ? <Text style={styles.hint}>{t("watch.subs.photoJump")}</Text> : null}
+
+        {withFile && c.status === "error" && c.error !== "denied" && c.error !== "unsupported" && c.error !== "service" ? renderError() : null}
+
+        {c.status !== "error" || withFile ? (
           <>
+            {!withFile ? (
             <View style={styles.liveBox} testID="companion-live">
               <View style={styles.liveHeader}>
                 <Text style={styles.label}>{t("watch.live")}</Text>
@@ -258,7 +325,9 @@ export default function CompanionScreen() {
               ) : (
                 <Text style={styles.hint}>{t("watch.liveOff")}</Text>
               )}
+              {showLive && !c.interim && lastHeard?.doubtful ? <Text style={styles.hint} testID="doubtful-live">{t("watch.doubtful")}</Text> : null}
             </View>
+            ) : null}
 
             <TouchableOpacity style={styles.bigButton} onPress={askWhat} accessibilityRole="button" accessibilityLabel={t("watch.whatSaid")} testID="what-said">
               <Ionicons name="chatbubble-ellipses" size={28} color={colors.white} />
@@ -274,14 +343,18 @@ export default function CompanionScreen() {
               <Text style={styles.hint}>{t("watch.whatSaidEmpty")}</Text>
             ) : (
               <>
-                {recent.map((line) => (
+                {recent.map((line) =>
+                  line.doubtful ? (
+                    <Text key={line.id} style={styles.hint} testID="doubtful-line">{t("watch.doubtful")}</Text>
+                  ) : (
                   <SentenceText
                     key={line.id}
                     text={line.text}
                     selectedWord={lookup.selection?.sentence === line.text ? lookup.selection.word : null}
                     onSelect={(word, phrase) => lookup.select({ word, sentence: line.text, phrase })}
                   />
-                ))}
+                  ),
+                )}
                 <Text style={styles.hint}>{t("watch.tapHint")}</Text>
               </>
             )}
@@ -293,7 +366,7 @@ export default function CompanionScreen() {
 
         <View style={styles.actions}>
           {photoButton}
-          {c.status !== "error" ? (
+          {c.status !== "error" && !withFile ? (
             <Button
               title={c.mode === "device" ? t("watch.switchPrecise") : t("watch.switchDevice")}
               variant="outline"
@@ -349,6 +422,8 @@ export default function CompanionScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       {renderHeader(phase === "summary" ? t("watch.summaryTitle") : t("watch.title"))}
       {phase === "setup" ? renderSetup() : phase === "watching" ? renderWatching() : renderSummary()}
+
+      <SubtitleListSheet visible={listOpen} lines={sync.lines} currentIndex={sync.lineIndex} onPick={sync.jumpToLine} onClose={() => setListOpen(false)} />
 
       <AnimatedBottomSheet visible={!!lookup.selection} onClose={lookup.close}>
         {() =>

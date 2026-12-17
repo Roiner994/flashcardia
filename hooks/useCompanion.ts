@@ -13,6 +13,18 @@ export interface Heard {
     id: number;
     text: string;
     at: number;
+    /** Quién la oyó y cuándo terminó su audio (ms); sirven para ubicarse en un archivo de subtítulos. */
+    source: 'device' | 'precise';
+    audioEnd: number;
+    /** La API dudó de este tramo (solo modo preciso): no se muestra ni se guarda. */
+    doubtful?: boolean;
+}
+
+export type BurstResult = 'ok' | 'empty' | 'daily_limit' | 'not_logged_in' | 'failed';
+interface PushMeta {
+    source: 'device' | 'precise';
+    audioEnd: number;
+    doubtful?: boolean;
 }
 
 const KEEP_AWAKE_TAG = 'flashcardia-companion';
@@ -42,10 +54,12 @@ export function useCompanion() {
     const chunkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const restartTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const push = useCallback((text: string) => {
+    const bursting = useRef(false);
+
+    const push = useCallback((text: string, meta: PushMeta) => {
         const clean = text.replace(/\s+/g, ' ').trim();
         if (!clean) return;
-        setHeard((prev) => [...prev, { id: ++idRef.current, text: clean, at: Date.now() }].slice(-MAX_HEARD));
+        setHeard((prev) => [...prev, { id: ++idRef.current, text: clean, at: Date.now(), ...meta }].slice(-MAX_HEARD));
     }, []);
 
     const fail = useCallback((code: CompanionError) => {
@@ -81,7 +95,7 @@ export function useCompanion() {
         quickFails.current = 0;
         if (event.isFinal) {
             setInterim('');
-            push(result.transcript || '');
+            push(result.transcript || '', { source: 'device', audioEnd: Date.now() });
         } else {
             setInterim(result.transcript || '');
         }
@@ -106,7 +120,7 @@ export function useCompanion() {
             if (quickFails.current >= MAX_QUICK_FAILS) return fail('service');
         }
         const final = interim;
-        if (final) push(final);
+        if (final) push(final, { source: 'device', audioEnd: Date.now() });
         setInterim('');
         restartTimer.current = setTimeout(() => {
             if (active.current && modeRef.current === 'device') {
@@ -131,8 +145,10 @@ export function useCompanion() {
         }
         chunkTimer.current = setTimeout(async () => {
             let uri: string | null = null;
+            let endedAt = Date.now();
             try {
                 await recorder.stop();
+                endedAt = Date.now();
                 uri = recorder.uri;
             } catch (e) {
                 console.warn('chunk stop failed', e);
@@ -142,7 +158,8 @@ export function useCompanion() {
             if (!uri) return;
             setBusyChunks((n) => n + 1);
             try {
-                push(await CompanionService.transcribe(uri));
+                const r = await CompanionService.transcribe(uri);
+                push(r.text, { source: 'precise', audioEnd: endedAt, doubtful: r.doubtful });
             } catch (e) {
                 if (e instanceof TranscribeError) {
                     if (e.code === 'daily_limit') fail('daily_limit');
@@ -204,6 +221,64 @@ export function useCompanion() {
         setStatus('idle');
     }, [recorder]);
 
+    /**
+     * Con la escucha del aparato encendida, graba UN tramo y lo manda al modo preciso (para engancharse o reenganchar
+     * con un archivo de subtítulos). Cuenta en el tope diario. No cae en error: devuelve qué pasó.
+     */
+    const preciseBurst = useCallback(async (): Promise<BurstResult> => {
+        if (!active.current || modeRef.current !== 'device' || bursting.current) return 'failed';
+        bursting.current = true;
+        modeRef.current = 'precise'; // los eventos de voz del aparato se ignoran mientras tanto
+        if (restartTimer.current) clearTimeout(restartTimer.current);
+        try {
+            try {
+                ExpoSpeechRecognitionModule.abort();
+            } catch {
+                // ya estaba parado
+            }
+            const perm = await AudioModule.requestRecordingPermissionsAsync();
+            if (!perm.granted) return 'failed';
+            await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+            await recorder.prepareToRecordAsync();
+            recorder.record();
+            await new Promise<void>((resolve) => {
+                chunkTimer.current = setTimeout(resolve, CHUNK_MS);
+            });
+            if (!active.current) {
+                try {
+                    await recorder.stop();
+                } catch {
+                    // nada
+                }
+                return 'failed';
+            }
+            await recorder.stop();
+            const endedAt = Date.now();
+            const uri = recorder.uri;
+            if (!uri) return 'failed';
+            const r = await CompanionService.transcribe(uri);
+            push(r.text, { source: 'precise', audioEnd: endedAt, doubtful: r.doubtful });
+            return r.text.trim() ? 'ok' : 'empty';
+        } catch (e) {
+            if (e instanceof TranscribeError) {
+                if (e.code === 'daily_limit') return 'daily_limit';
+                if (e.code === 'not_logged_in') return 'not_logged_in';
+                if (e.code === 'no_speech') return 'empty';
+            }
+            return 'failed';
+        } finally {
+            modeRef.current = 'device';
+            bursting.current = false;
+            if (active.current) {
+                try {
+                    startDevice();
+                } catch {
+                    // el `end` o el próximo intento lo reabre
+                }
+            }
+        }
+    }, [push, recorder, startDevice]);
+
     /** Cambia de modo sin perder lo oído. */
     const switchMode = useCallback(
         async (next: CompanionMode) => {
@@ -234,5 +309,5 @@ export function useCompanion() {
         [],
     );
 
-    return { status, error, mode, heard, interim, busyChunks, start, stop, switchMode, clearError, isActive: status === 'listening' || status === 'starting' };
+    return { status, error, mode, heard, interim, busyChunks, start, stop, switchMode, clearError, preciseBurst, isActive: status === 'listening' || status === 'starting' };
 }
