@@ -161,7 +161,7 @@ export default function ExploreScreen() {
       t("community.anonymous");
 
     const gradients: [string, string][] = [
-      [colors.primary, "#a78bfa"],
+      [colors.primary, colors.brandViolet],
       [colors.info, "#7dd3fc"],
       [colors.warning, "#f9a8d4"],
     ];
@@ -494,7 +494,7 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     cardShell: {
       borderRadius: 20,
-      shadowColor: "#0f172a",
+      shadowColor: colors.brandInk,
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.06,
       shadowRadius: 16,

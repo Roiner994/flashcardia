@@ -43,7 +43,7 @@ function PersonDeckCard({
       <View style={styles.card}>
         <View style={styles.cardTopRow}>
           <LinearGradient
-            colors={[colors.primary, "#a78bfa"]}
+            colors={[colors.primary, colors.brandViolet]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.deckIcon}
@@ -510,7 +510,7 @@ const createStyles = (colors: typeof Colors.light) =>
     },
     cardShell: {
       borderRadius: 20,
-      shadowColor: "#0f172a",
+      shadowColor: colors.brandInk,
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.06,
       shadowRadius: 16,

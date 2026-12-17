@@ -25,7 +25,7 @@ export function LogoWithBackground({
         {
           width: width*1.33,
           height: height*1.33,
-          borderRadius: width * 0.375, // Maintain the existing ratio (24/64 ≈ 0.375)
+          borderRadius: width * 1.33 * 0.224, // Mismo radio que el ícono de iOS
         },
         style,
       ]}
@@ -45,12 +45,12 @@ export function LogoWithBackground({
 const createStyles = (colors: typeof Colors.light) =>
   StyleSheet.create({
     logoPill: {
-      backgroundColor: colors.brandPurple,
+      backgroundColor: colors.brandInk,
       alignItems: "center",
       justifyContent: "center",
-      shadowColor: colors.primary,
+      shadowColor: colors.brandInk,
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.18,
       shadowRadius: 12,
       elevation: 5,
     },

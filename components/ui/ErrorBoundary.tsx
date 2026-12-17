@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32,
-    backgroundColor: '#f5f3ff',
+    backgroundColor: '#F6F5F8',
   },
   emoji: {
     fontSize: 48,
@@ -68,18 +68,18 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#111827',
+    color: '#17141F',
     marginBottom: 8,
   },
   message: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#5E5A6B',
     textAlign: 'center',
     marginBottom: 24,
     lineHeight: 20,
   },
   button: {
-    backgroundColor: '#8b5cf6',
+    backgroundColor: '#6D3FE0',
     paddingHorizontal: 32,
     paddingVertical: 14,
     borderRadius: 12,

@@ -34,7 +34,7 @@ export default function ChallengeScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={[colors.primary, "#8b5cf6"]} // Deep Purple to Violet
+        colors={[colors.primary, colors.brandViolet]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.heroGradient}
@@ -46,7 +46,7 @@ export default function ChallengeScreen() {
 
           <View style={styles.heroContent}>
             <View style={styles.heroIconCircle}>
-              <Ionicons name="trophy" size={32} color="#8b5cf6" />
+              <Ionicons name="trophy" size={32} color={colors.brandViolet} />
             </View>
             <View style={styles.heroTextContainer}>
               <Text style={styles.heroTitle}>{t("challenge.heroTitle")}</Text>
@@ -103,7 +103,7 @@ const createStyles = (colors: typeof Colors.light) =>
       borderBottomLeftRadius: 32,
       borderBottomRightRadius: 32,
       elevation: 8,
-      shadowColor: "#8b5cf6",
+      shadowColor: colors.brandInk,
       shadowOffset: { width: 0, height: 10 },
       shadowOpacity: 0.3,
       shadowRadius: 20,
