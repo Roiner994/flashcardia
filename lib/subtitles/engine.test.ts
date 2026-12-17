@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { buildIndex, createClock, lineAt, locate, MAX_SUBTITLE_BYTES, parseSubtitles, titleFromName } from './index.ts';
+import { buildIndex, createClock, decideReengage, lineAt, locate, MAX_SUBTITLE_BYTES, parseSubtitles, titleFromName } from './index.ts';
 import { decodeText } from './decode.ts';
 import { cleanCueText } from './normalize.ts';
 
@@ -132,4 +132,32 @@ test('S-5 ancla falsa, salto, pausa, nudge', () => {
     assert.ok(Math.abs((c.now(100_000) as number) - (500 + 5 + 2)) < 0.5);
     c.jumpTo(50, 100_000);
     assert.equal(c.now(101_000), 51);
+});
+
+// ---- S-13 (lógica): reenganche tras 30 s perdido
+test('S-13 reenganche con tramo preciso', () => {
+    const base = { now: 100_000, lastSyncAt: 60_000, startedAt: 0, lastBurstAt: 0, loggedIn: true, limitHit: false, listening: true };
+    assert.equal(decideReengage({ ...base, now: 85_000 }), 'wait'); // 25 s perdido: todavía no
+    assert.equal(decideReengage(base), 'burst'); // 40 s perdido con sesión: pide un tramo
+    assert.equal(decideReengage({ ...base, lastBurstAt: 70_000 }), 'wait'); // hubo una ráfaga hace < 60 s
+    assert.equal(decideReengage({ ...base, loggedIn: false }), 'no_session'); // sin sesión: sigue por reloj y lo dice
+    assert.equal(decideReengage({ ...base, limitHit: true }), 'limit'); // tope agotado: sigue por reloj y lo dice
+    assert.equal(decideReengage({ ...base, listening: false }), 'wait');
+    assert.equal(decideReengage({ ...base, lastSyncAt: 0, startedAt: 70_000, now: 95_000 }), 'wait'); // cuenta desde el inicio
+});
+
+// ---- «voy aquí» en una línea repetida
+test('«voy aquí» sobre la línea correcta mantiene el enganche con la frase repetida', () => {
+    const rep = file.lines.filter((l) => l.text.startsWith("Why don't you just admit"));
+    assert.equal(rep.length, 2); // se dice dos veces en la película
+    const [first, second] = rep;
+    for (const target of [first, second]) {
+        const c = createClock({ durationSec: 700 });
+        c.jumpTo(target.start, 0); // el usuario toca la línea en la lista
+        const prevSec = c.now(5_000) as number;
+        const r = locate(index, "Why don't you just admit that you're freaked out by my robot hand", { prevSec });
+        assert.equal(r.confidence, 'high');
+        assert.ok(Math.abs((r.sec as number) - target.end) < 4, `${r.sec} vs ${target.end}`);
+        assert.equal(c.anchor(r.sec as number, 5_000), 'applied'); // firme: el ancla concuerda
+    }
 });

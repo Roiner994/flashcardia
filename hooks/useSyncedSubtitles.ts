@@ -1,5 +1,5 @@
 import type { useCompanion } from '@hooks/useCompanion';
-import { buildIndex, createClock, lineAt, locate, tokenize } from '@lib/subtitles';
+import { buildIndex, createClock, decideReengage, lineAt, locate, tokenize } from '@lib/subtitles';
 import type { SubtitleFile, SubtitleLine, SyncClock } from '@lib/subtitles';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -8,7 +8,6 @@ export type SyncNote = null | 'no_session' | 'limit' | 'no_mic';
 
 const TICK_MS = 250;
 const LOST_MS = 30_000;
-const BURST_GAP_MS = 60_000;
 const SILENCE_MS = 20_000;
 const WINDOW_MS = 15_000;
 
@@ -186,12 +185,12 @@ export function useSyncedSubtitles({ companion, file, loggedIn }: Options) {
                 c.pause(now);
                 return;
             }
-            const since = now - Math.max(lastSyncAt.current, startedAt.current);
-            if (since >= LOST_MS && now - lastBurstAt.current >= BURST_GAP_MS) {
-                if (loggedInRef.current === false) setNote('no_session');
-                else if (!limitHit.current && comp.current.status === 'listening') void burst();
-                lastBurstAt.current = now;
-            }
+            const action = decideReengage({ now, lastSyncAt: lastSyncAt.current, startedAt: startedAt.current, lastBurstAt: lastBurstAt.current, loggedIn: loggedInRef.current, limitHit: limitHit.current, listening: comp.current.status === 'listening' });
+            if (action === 'wait') return;
+            lastBurstAt.current = now;
+            if (action === 'no_session') setNote('no_session');
+            else if (action === 'limit') setNote('limit');
+            else void burst();
         }, TICK_MS);
         return () => clearInterval(timer);
     }, [burst, lines]);
