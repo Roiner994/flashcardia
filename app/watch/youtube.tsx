@@ -17,13 +17,23 @@ import { useGoLogin } from "@hooks/useGoLogin";
 import { Redirect, Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 /** Video de ejemplo con subtítulos en inglés (charla TED de Tim Urban). */
 const EXAMPLE_VIDEO = "https://www.youtube.com/watch?v=arj7oStGLkU";
 
 type DictationPhase = "off" | "listening" | "typing" | "result";
+
+/** Desde este ancho el video va a la izquierda y los subtítulos a la derecha. */
+const WIDE_BREAKPOINT = 1024;
+/** Alto de la cabecera y de la barra de botones sobre el video (para calcular cuánto cabe). */
+const HEADER_H = 56;
+const TOOLBAR_H = 48;
+const PAGE_PAD = 20;
+const WIDE_GAP = 20;
+const SUBS_PANE_MIN = 340;
+const SUBS_PANE_MAX = 440;
 
 export default function YouTubeGate() {
   if (HIDE_YOUTUBE) return <Redirect href="/" />;
@@ -36,6 +46,11 @@ function YouTubeScreen() {
   const colors = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const params = useLocalSearchParams<{ url?: string; dictation?: string }>();
+  const { width: winW, height: winH } = useWindowDimensions();
+  const wide = winW >= WIDE_BREAKPOINT;
+  // Cine: video a todo el ancho y fijo arriba. Subtítulos: opciones plegadas por defecto.
+  const [cinema, setCinema] = useState(false);
+  const [showSubs, setShowSubs] = useState(false);
 
   const [link, setLink] = useState(params.url ?? "");
   const [videoId, setVideoId] = useState<string | null>(() => (params.url ? extractYouTubeId(params.url) : null));
@@ -157,7 +172,7 @@ function YouTubeScreen() {
     </View>
   );
 
-  const renderSub = (kind: "en" | "es") => {
+  const renderSub = (kind: "en" | "es", row = false) => {
     const mode = kind === "en" ? enMode : esMode;
     const text = kind === "en" ? s.current?.en : s.current ? s.currentEs : "";
     if (mode === "hide") return null;
@@ -166,7 +181,7 @@ function YouTubeScreen() {
     const isRevealed = revealed[kind] === s.index;
     const blurred = mode === "blur" && !isRevealed;
     return (
-      <View style={styles.subBox} testID={`sub-${kind}`}>
+      <View style={[styles.subBox, row && styles.subBoxRow]} testID={`sub-${kind}`}>
         <Text style={styles.subLabel}>{t(kind === "en" ? "watch.yt.english" : "watch.yt.spanish")}</Text>
         {!text ? (
           <Text style={styles.subPlaceholder}>{kind === "es" && s.translating && s.current ? t("watch.yt.translating") : t("watch.yt.noLine")}</Text>
@@ -250,6 +265,104 @@ function YouTubeScreen() {
     );
   };
 
+  const renderLinkField = (label: string) => (
+    <View style={styles.field}>
+      <Text style={styles.label}>{label}</Text>
+      <TextInput
+        value={link}
+        onChangeText={(v) => {
+          setLink(v);
+          setBadLink(false);
+        }}
+        onSubmitEditing={load}
+        placeholder={t("watch.yt.linkPlaceholder")}
+        placeholderTextColor={colors.textSecondary}
+        style={styles.input}
+        autoCapitalize="none"
+        autoCorrect={false}
+        keyboardType="url"
+        accessibilityLabel={label}
+        testID="yt-link"
+      />
+      {badLink ? <Text style={styles.errorText}>{t("watch.yt.badLink")}</Text> : null}
+      <Button title={t("watch.yt.load")} icon="play" onPress={load} style={styles.flat} testID="yt-load" />
+    </View>
+  );
+
+  const toolButton = (icon: React.ComponentProps<typeof Ionicons>["name"], label: string, active: boolean, onPress: () => void, a11y: string, testID: string) => (
+    <TouchableOpacity style={[styles.tool, active && styles.toolActive]} onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: active }} accessibilityLabel={a11y} testID={testID}>
+      <Ionicons name={icon} size={18} color={active ? colors.white : colors.text} />
+      <Text style={[styles.toolText, active && styles.toolTextActive]}>{label}</Text>
+    </TouchableOpacity>
+  );
+
+  // Lo que se ve cuando hay video: el reproductor y la lista de frases no cambian de lugar en el árbol
+  // (así el video no se recarga al activar Cine); solo cambian los estilos.
+  const renderWatch = () => {
+    const split = wide && !cinema;
+    const cap = (winH - HEADER_H - TOOLBAR_H) * (wide ? 0.82 : 0.6);
+    const subsPane = Math.min(SUBS_PANE_MAX, Math.max(SUBS_PANE_MIN, Math.round(winW * 0.28)));
+    let videoW: number;
+    if (split) videoW = Math.min(winW - WIDE_GAP * 3 - subsPane, ((winH - HEADER_H - TOOLBAR_H - 32) * 16) / 9);
+    else if (wide) videoW = Math.min(winW, (cap * 16) / 9);
+    else videoW = Math.min(cinema ? winW : winW - PAGE_PAD * 2, (cap * 16) / 9);
+    videoW = Math.max(240, Math.floor(videoW));
+    // Sin Cine y fuera de escritorio, frases y botones siguen el ancho del video (que puede ser menor por el alto).
+    const columnW = !wide && !cinema ? videoW : undefined;
+    const rowSubs = wide && cinema;
+    return (
+      <View style={[styles.body, split && styles.bodySplit]}>
+        <View style={split ? { width: videoW } : styles.videoPane}>
+          <View style={[styles.toolbar, !split && styles.toolbarPadded, !split && { maxWidth: videoW + PAGE_PAD * 2 }]}>
+            {split ? (
+              <Text style={styles.videoTitle} numberOfLines={1}>
+                {s.title}
+              </Text>
+            ) : (
+              <View style={styles.toolbarSpacer} />
+            )}
+            {toolButton("text-outline", t("watch.yt.subtitles"), showSubs, () => setShowSubs((v) => !v), t("watch.yt.subtitlesA11y"), "yt-subtitles-toggle")}
+            {toolButton(cinema ? "contract-outline" : "expand-outline", t("watch.yt.cinema"), cinema, () => setCinema((v) => !v), t("watch.yt.cinemaA11y"), "yt-cinema-toggle")}
+          </View>
+          <View style={[styles.stage, cinema && styles.stageCinema]} testID="yt-stage">
+            <View style={{ width: videoW }}>
+              <YouTubePlayer ref={player} videoId={videoId as string} onTime={handleTime} radius={cinema ? 0 : 12} />
+            </View>
+          </View>
+        </View>
+        <ScrollView style={styles.subsPane} contentContainerStyle={split ? styles.subsContentSplit : styles.subsContent} keyboardShouldPersistTaps="handled" testID="yt-subs-pane">
+          <View style={[styles.column, split && styles.columnSplit, columnW ? { maxWidth: columnW } : null]}>
+            {!split && !cinema && s.title ? (
+              <Text style={styles.videoTitleBlock} numberOfLines={2}>
+                {s.title}
+              </Text>
+            ) : null}
+            {showSubs ? (
+              <View style={styles.settings} testID="yt-subtitle-options">
+                {modeChips(enMode, setEnMode, t("watch.yt.english"))}
+                {modeChips(esMode, setEsMode, t("watch.yt.spanish"))}
+                {enMode === "blur" || esMode === "blur" ? <Text style={styles.hint}>{t("watch.yt.revealHint")}</Text> : null}
+                <Text style={styles.hint}>{t("watch.tapHint")}</Text>
+                <Text style={styles.hint}>{t("watch.yt.viewInVideo")}</Text>
+              </View>
+            ) : null}
+            {dictation === "off" ? (
+              <View style={rowSubs ? styles.subsRow : styles.subsStack}>
+                {renderSub("en", rowSubs)}
+                {renderSub("es", rowSubs)}
+              </View>
+            ) : null}
+            <Button title={dictation === "off" ? t("watch.yt.dictation") : t("watch.yt.dictationOff")} variant="outline" icon="create-outline" onPress={toggleDictation} style={styles.flat} testID="dictation-toggle" />
+            {dictation !== "off" ? renderDictation() : null}
+            {renderLinkField(t("watch.yt.otherVideo"))}
+          </View>
+        </ScrollView>
+      </View>
+    );
+  };
+
+  const ready = !!videoId && s.phase === "ready";
+
   return (
     <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -262,83 +375,44 @@ function YouTubeScreen() {
         </Text>
         <View style={styles.iconButton} />
       </View>
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <View style={styles.column}>
-          <View style={styles.field}>
-            <Text style={styles.label}>{t("watch.yt.linkLabel")}</Text>
-            <TextInput
-              value={link}
-              onChangeText={(v) => {
-                setLink(v);
-                setBadLink(false);
-              }}
-              onSubmitEditing={load}
-              placeholder={t("watch.yt.linkPlaceholder")}
-              placeholderTextColor={colors.textSecondary}
-              style={styles.input}
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="url"
-              accessibilityLabel={t("watch.yt.linkLabel")}
-              testID="yt-link"
-            />
-            {badLink ? <Text style={styles.errorText}>{t("watch.yt.badLink")}</Text> : null}
-            <Button title={t("watch.yt.load")} icon="play" onPress={load} style={styles.flat} testID="yt-load" />
-          </View>
+      {ready ? (
+        renderWatch()
+      ) : (
+        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+          <View style={styles.column}>
+            {renderLinkField(t("watch.yt.linkLabel"))}
 
-          {!videoId ? (
-            <View style={styles.howTo} testID="yt-howto">
-              <Text style={styles.howToTitle}>{t("watch.yt.howToTitle")}</Text>
-              {(["step1", "step2", "step3"] as const).map((k, i) => (
-                <View key={k} style={styles.howToRow}>
-                  <View style={styles.howToNum}>
-                    <Text style={styles.howToNumText}>{i + 1}</Text>
+            {!videoId ? (
+              <View style={styles.howTo} testID="yt-howto">
+                <Text style={styles.howToTitle}>{t("watch.yt.howToTitle")}</Text>
+                {(["step1", "step2", "step3"] as const).map((k, i) => (
+                  <View key={k} style={styles.howToRow}>
+                    <View style={styles.howToNum}>
+                      <Text style={styles.howToNumText}>{i + 1}</Text>
+                    </View>
+                    <Text style={styles.howToText}>{t(`watch.yt.${k}`)}</Text>
                   </View>
-                  <Text style={styles.howToText}>{t(`watch.yt.${k}`)}</Text>
-                </View>
-              ))}
-              <Button
-                title={t("watch.yt.tryExample")}
-                variant="outline"
-                icon="sparkles-outline"
-                onPress={() => {
-                  setLink(EXAMPLE_VIDEO);
-                  setBadLink(false);
-                  setVideoId(extractYouTubeId(EXAMPLE_VIDEO));
-                }}
-                style={styles.flat}
-                testID="yt-example"
-              />
-            </View>
-          ) : null}
-
-          {videoId && s.phase === "loading" ? <Text style={styles.hint} accessibilityLiveRegion="polite">{t("watch.yt.loading")}</Text> : null}
-          {videoId && s.phase === "error" ? renderError() : null}
-
-          {videoId && s.phase === "ready" ? (
-            <>
-              {s.title ? (
-                <Text style={styles.videoTitle} numberOfLines={2}>
-                  {s.title}
-                </Text>
-              ) : null}
-              <YouTubePlayer ref={player} videoId={videoId} onTime={handleTime} />
-              {renderSub("en")}
-              {renderSub("es")}
-              <View style={styles.settings}>
-                <Text style={styles.label}>{t("watch.yt.subtitles")}</Text>
-                {modeChips(enMode, setEnMode, t("watch.yt.english"))}
-                {modeChips(esMode, setEsMode, t("watch.yt.spanish"))}
-                {enMode === "blur" || esMode === "blur" ? <Text style={styles.hint}>{t("watch.yt.revealHint")}</Text> : null}
+                ))}
+                <Button
+                  title={t("watch.yt.tryExample")}
+                  variant="outline"
+                  icon="sparkles-outline"
+                  onPress={() => {
+                    setLink(EXAMPLE_VIDEO);
+                    setBadLink(false);
+                    setVideoId(extractYouTubeId(EXAMPLE_VIDEO));
+                  }}
+                  style={styles.flat}
+                  testID="yt-example"
+                />
               </View>
-              <Button title={dictation === "off" ? t("watch.yt.dictation") : t("watch.yt.dictationOff")} variant="outline" icon="create-outline" onPress={toggleDictation} style={styles.flat} testID="dictation-toggle" />
-              {dictation !== "off" ? renderDictation() : null}
-              <Text style={styles.hint}>{t("watch.tapHint")}</Text>
-              <Text style={styles.hint}>{t("watch.yt.viewInVideo")}</Text>
-            </>
-          ) : null}
-        </View>
-      </ScrollView>
+            ) : null}
+
+            {videoId && s.phase === "loading" ? <Text style={styles.hint} accessibilityLiveRegion="polite">{t("watch.yt.loading")}</Text> : null}
+            {videoId && s.phase === "error" ? renderError() : null}
+          </View>
+        </ScrollView>
+      )}
 
       <AnimatedBottomSheet visible={!!lookup.selection} onClose={lookup.close}>
         {() =>
@@ -380,8 +454,27 @@ const createStyles = (colors: typeof Colors.light) =>
     header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, minHeight: 56 },
     headerTitle: { flex: 1, textAlign: "center", color: colors.text, fontSize: 18, fontWeight: "700" },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-    scroll: { padding: 20, paddingBottom: 48 },
+    scroll: { padding: PAGE_PAD, paddingBottom: 48 },
     column: { width: "100%", maxWidth: CONTENT_MAX_WIDTH, alignSelf: "center", gap: 16 },
+    columnSplit: { maxWidth: "100%" },
+    body: { flex: 1 },
+    bodySplit: { flexDirection: "row", gap: WIDE_GAP, padding: WIDE_GAP, paddingTop: 0 },
+    videoPane: { width: "100%" },
+    toolbar: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: TOOLBAR_H, width: "100%", alignSelf: "center" },
+    toolbarSpacer: { flex: 1 },
+    toolbarPadded: { paddingHorizontal: PAGE_PAD },
+    stage: { alignItems: "center", justifyContent: "center" },
+    stageCinema: { backgroundColor: "#000" },
+    subsPane: { flex: 1 },
+    subsContent: { padding: PAGE_PAD, paddingBottom: 48 },
+    subsContentSplit: { paddingTop: TOOLBAR_H, paddingBottom: 24 },
+    subsStack: { gap: 16 },
+    subsRow: { flexDirection: "row", gap: 16 },
+    subBoxRow: { flex: 1 },
+    tool: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    toolActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+    toolText: { color: colors.text, fontSize: 14, fontWeight: "600" },
+    toolTextActive: { color: colors.white },
     field: { gap: 8 },
     howTo: { marginTop: 28, gap: 14, padding: 18, borderRadius: 16, backgroundColor: colors.surface },
     howToTitle: { color: colors.text, fontSize: 17, fontWeight: "700" },
@@ -394,7 +487,8 @@ const createStyles = (colors: typeof Colors.light) =>
     errorText: { color: colors.error, fontSize: 14 },
     input: { minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 14, paddingVertical: 10, fontSize: 16 },
     flat: { shadowOpacity: 0, elevation: 0 },
-    videoTitle: { color: colors.text, fontSize: 17, fontWeight: "700" },
+    videoTitleBlock: { color: colors.text, fontSize: 17, fontWeight: "700" },
+    videoTitle: { flex: 1, color: colors.text, fontSize: 15, fontWeight: "700" },
     subBox: { gap: 4, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, minHeight: 84 },
     subLabel: { color: colors.textSecondary, fontSize: 12, fontWeight: "700" },
     sub: { color: colors.text, fontSize: 20, lineHeight: 30 },
@@ -403,7 +497,7 @@ const createStyles = (colors: typeof Colors.light) =>
       ? { color: "transparent", textShadowColor: colors.text, textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } }
       : // Nativo: con color totalmente transparente iOS no dibuja la sombra; un alfa casi nulo sí.
         { color: "rgba(128,128,128,0.02)", textShadowColor: colors.text, textShadowRadius: 9, textShadowOffset: { width: 0, height: 0 } },
-    settings: { gap: 10 },
+    settings: { gap: 12, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
     modeRow: { gap: 6 },
     chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     chip: { minHeight: 40, justifyContent: "center", paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
