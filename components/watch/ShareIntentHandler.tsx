@@ -1,4 +1,5 @@
 import { extractYouTubeId } from "@lib/youtube";
+import { HIDE_YOUTUBE } from "@constants/AppConstants";
 import { useRouter } from "expo-router";
 import { useShareIntent } from "expo-share-intent";
 import { useEffect } from "react";
@@ -11,7 +12,7 @@ export function ShareIntentHandler() {
   useEffect(() => {
     if (!hasShareIntent) return;
     const shared = shareIntent.webUrl || shareIntent.text || "";
-    if (extractYouTubeId(shared)) {
+    if (!HIDE_YOUTUBE && extractYouTubeId(shared)) {
       router.push({ pathname: "/watch/youtube", params: { url: shared.trim() } } as never);
     }
     resetShareIntent();

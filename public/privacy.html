@@ -1,154 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Flashcardia</title>
-    <style>
-        :root {
-            --bg-color: #f9f9fb;
-            --card-bg: #ffffff;
-            --text-color: #2e2e3a;
-            --text-muted: #62627a;
-            --primary-color: #6366f1;
-            --border-color: #e5e7eb;
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #0f0f15;
-                --card-bg: #181824;
-                --text-color: #e2e8f0;
-                --text-muted: #94a3b8;
-                --primary-color: #818cf8;
-                --border-color: #2d2d3d;
-            }
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-family);
-            line-height: 1.6;
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .container {
-            max-width: 700px;
-            width: 100%;
-            background-color: var(--card-bg);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            border: 1px solid var(--border-color);
-        }
-
-        h1 {
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-top: 0;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 20px;
-        }
-
-        h2 {
-            font-size: 1.4rem;
-            margin-top: 30px;
-            margin-bottom: 12px;
-            color: var(--text-color);
-        }
-
-        p, ul {
-            font-size: 1rem;
-            color: var(--text-color);
-            margin-bottom: 16px;
-        }
-
-        ul {
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-box {
-            margin-top: 40px;
-            padding: 20px;
-            background-color: var(--bg-color);
-            border-radius: 8px;
-            border-left: 4px solid var(--primary-color);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - Flashcardia</title>
+<style>
+:root{--bg:#f9f9fb;--card:#fff;--text:#2e2e3a;--muted:#62627a;--primary:#4f46e5;--border:#e5e7eb;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f15;--card:#181824;--text:#e2e8f0;--muted:#94a3b8;--primary:#a5b4fc;--border:#2d2d3d}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;margin:0;padding:32px 16px;display:flex;justify-content:center}
+.container{max-width:720px;width:100%;background:var(--card);padding:32px;border-radius:12px;border:1px solid var(--border)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.brand{font-weight:700;font-size:1.05rem;color:var(--text)}
+.lang{display:flex;gap:4px}
+.lang button{font:inherit;font-size:.85rem;padding:4px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--card);border-color:var(--text)}
+h1{font-size:1.8rem;margin:16px 0 4px}
+h2{font-size:1.2rem;margin:28px 0 8px}
+.meta{color:var(--muted);font-size:.9rem;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:20px}
+p,ul,ol{margin:0 0 14px}ul,ol{padding-left:22px}li{margin-bottom:6px}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+.contact{margin-top:28px;padding:16px;background:var(--bg);border-radius:8px}
+.contact h2{margin-top:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem}
+@media (max-width:520px){.container{padding:20px}}
+</style>
 </head>
-<body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <div class="subtitle">Last Updated: June 8, 2026</div>
-
-        <p>This Privacy Policy describes how <strong>Flashcardia</strong> ("we", "our", or "the App") collects, uses, and discloses your information when you use our mobile application.</p>
-
-        <h2>1. Information We Collect</h2>
-        <p>To provide and improve our services, we collect the following types of information:</p>
-        <ul>
-            <li><strong>Authentication Information:</strong> When you sign up or log in (using email/password or Google Sign-In), we collect your name, email address, and profile picture. This is facilitated securely through Supabase Auth and Google OAuth.</li>
-            <li><strong>User Content:</strong> We store the flashcards, categories, learning history, and progress you create within the app to sync them across your devices.</li>
-            <li><strong>Audio Permissions:</strong> The app requests permission to record audio to support features like speech recognition. Voice recordings are processed locally or via Google's speech recognition APIs and are not stored permanently on our servers.</li>
-        </ul>
-
-        <h2>2. How We Use Your Information</h2>
-        <p>We use your information to:</p>
-        <ul>
-            <li>Authenticate your identity and manage your account.</li>
-            <li>Sync your flashcard decks, study sessions, and progress data.</li>
-            <li>Maintain, personalize, and improve the features of the App.</li>
-        </ul>
-
-        <h2>3. Information Sharing and Disclosure</h2>
-        <p>We do not sell, rent, or trade your personal information. We only share information with third-party service providers essential to the app's functionality:</p>
-        <ul>
-            <li><strong>Supabase:</strong> For backend database services, hosting, and user authentication.</li>
-            <li><strong>Google Sign-In:</strong> To authenticate your Google account.</li>
-        </ul>
-
-        <h2>4. Data Retention and Deletion</h2>
-        <p>We retain your data as long as your account is active. You have full control over your data:</p>
-        <ul>
-            <li>You can delete your account and all associated data directly from the settings page inside the app.</li>
-            <li>Alternatively, you can request complete account and data deletion at any time by emailing us at <a href="mailto:roiner.hernandez.dev@gmail.com">roiner.hernandez.dev@gmail.com</a>. Upon request, we will delete all your personal data and flashcard information within 7 business days.</li>
-        </ul>
-
-        <h2>5. Security of Your Data</h2>
-        <p>The security of your personal data is important to us. We use industry-standard encryption and security services provided by Supabase to protect your authentication and database credentials.</p>
-
-        <h2>6. Changes to This Privacy Policy</h2>
-        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
-
-        <div class="contact-box">
-            <h2>Contact Us & Data Deletion Requests</h2>
-            <p>If you have any questions about this Privacy Policy or wish to request the deletion of your account and personal data, please contact us at:</p>
-            <p><strong>Email:</strong> <a href="mailto:roiner.hernandez.dev@gmail.com">roiner.hernandez.dev@gmail.com</a></p>
-        </div>
-    </div>
+<body data-title-es="Privacidad" data-title-en="Privacy Policy">
+<div class="container">
+<header class="top"><span class="brand">Flashcardia</span><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="es" aria-pressed="false">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></header>
+<section lang="es" hidden><h1>Política de privacidad</h1><div class="meta">Versión 2026-12-16</div><p>Esta página explica qué datos usa <strong>Flashcardia</strong> y para qué. La escribimos en palabras simples.</p><h2>1. Tu cuenta</h2><p>Puedes crear una cuenta con correo y contraseña, o entrar con Google. Guardamos tu correo y, si entras con Google, tu nombre y tu foto. Tu contraseña no la vemos en texto: se guarda protegida.</p><h2>2. Tus mazos, tarjetas y lecturas</h2><p>Los mazos, las tarjetas, las lecturas, tus resultados de juegos y de pronunciación se guardan en nuestro servidor (alojado en Cloudflare) para que los tengas en todos tus dispositivos.</p><h2>3. Micrófono y voz</h2><ul><li>La app pide el micrófono para revisar tu pronunciación y para escuchar la serie que estás viendo.</li><li>Tu voz se envía para convertirla en texto y evaluarla. <strong>No la guardamos</strong>, salvo la grabación que tú mismo adjuntas a una tarjeta: esa sí se guarda con la tarjeta.</li><li>En el teléfono, el reconocimiento de voz lo hace también el servicio de voz del sistema (Apple o Google).</li></ul><h2>4. Cámara y fotos</h2><ul><li>Si tomas o eliges una foto para sacar palabras, la imagen se envía para extraer el texto.</li><li>Solo se guarda la imagen que tú adjuntas a una tarjeta y tu foto de perfil.</li></ul><h2>5. Inteligencia artificial</h2><ul><li>Cuando usas funciones de IA, el texto, la imagen o el audio se envía a proveedores de IA (por ejemplo Groq, Cloudflare Workers AI, OpenRouter, Mistral o Google Gemini) solo para generar la respuesta.</li><li>Si usas tu propia clave de IA, se guarda únicamente en tu teléfono.</li><li>Medimos cuánto usas la IA para aplicar los límites diarios y los créditos.</li></ul><h2>6. YouTube</h2><p>Si pegas el enlace de un video, enviamos ese enlace para traer sus subtítulos. No accedemos a tu cuenta de YouTube.</p><h2>7. Comunidad</h2><p>Lo que publicas como mazo público lo puede ver cualquiera. También guardamos los me gusta. Puedes reportar mazos o perfiles y bloquear personas; guardamos esos reportes y bloqueos para moderar la comunidad.</p><h2>8. Extensión y conector</h2><p>Si conectas la extensión del navegador o un conector, guardamos esa conexión para que funcione. Se borra cuando la desconectas o eliminas tu cuenta.</p><h2>9. Lo que no hacemos</h2><p>No mostramos publicidad y no vendemos tus datos.</p><h2>10. Eliminar tu cuenta y tus datos</h2><p>Puedes eliminar tu cuenta desde la app (Perfil › Eliminar cuenta) o pedirlo por correo. Los pasos están en <a href="delete-account.html?lang=es" data-page="delete-account.html">Eliminar cuenta</a>.</p><h2>11. Menores</h2><p>Flashcardia no está dirigida a menores de 13 años. Si crees que un menor nos dio datos, escríbenos y los borramos.</p><h2>12. Cambios</h2><p>Si cambiamos esta política, publicaremos una nueva versión aquí y la fecha cambiará. Para las Condiciones, la app te pedirá aceptar la nueva versión.</p><div class="contact"><h2>Contacto</h2><p>Escríbenos a <a href="mailto:team.flashcardia@gmail.com">team.flashcardia@gmail.com</a>.</p></div></section><section lang="en" hidden><h1>Privacy Policy</h1><div class="meta">Version 2026-12-16</div><p>This page explains what data <strong>Flashcardia</strong> uses and why, in plain words.</p><h2>1. Your account</h2><p>You can create an account with email and password, or sign in with Google. We keep your email and, if you use Google, your name and photo. We never see your password in plain text: it is stored protected.</p><h2>2. Your decks, cards and readings</h2><p>Decks, cards, readings, and your game and pronunciation results are kept on our server (hosted on Cloudflare) so you have them on all your devices.</p><h2>3. Microphone and voice</h2><ul><li>The app asks for the microphone to check your pronunciation and to listen to the series you are watching.</li><li>Your voice is sent to be turned into text and evaluated. <strong>We do not store it</strong>, except for a recording you attach to a card yourself: that one is saved with the card.</li><li>On your phone, speech recognition may also be done by the system voice service (Apple or Google).</li></ul><h2>4. Camera and photos</h2><ul><li>If you take or choose a photo to pick out words, the image is sent so the text can be extracted.</li><li>Only the image you attach to a card and your profile photo are saved.</li></ul><h2>5. Artificial intelligence</h2><ul><li>When you use AI features, the text, image or audio is sent to AI providers (for example Groq, Cloudflare Workers AI, OpenRouter, Mistral or Google Gemini) only to produce the answer.</li><li>If you use your own AI key, it is kept only on your phone.</li><li>We measure how much AI you use to apply daily limits and credits.</li></ul><h2>6. YouTube</h2><p>If you paste a video link, we send that link to fetch its subtitles. We do not access your YouTube account.</p><h2>7. Community</h2><p>Anything you publish as a public deck can be seen by anyone. We also keep likes. You can report decks or profiles and block people; we keep those reports and blocks to moderate the community.</p><h2>8. Extension and connector</h2><p>If you connect the browser extension or a connector, we keep that link so it works. It is erased when you disconnect it or delete your account.</p><h2>9. What we do not do</h2><p>We show no ads and we do not sell your data.</p><h2>10. Deleting your account and data</h2><p>You can delete your account in the app (Profile › Delete account) or ask by email. The steps are on <a href="delete-account.html?lang=en" data-page="delete-account.html">Delete account</a>.</p><h2>11. Children</h2><p>Flashcardia is not aimed at children under 13. If you think a child gave us data, write to us and we will delete it.</p><h2>12. Changes</h2><p>If we change this policy, we will post a new version here and the date will change. For the Terms, the app will ask you to accept the new version.</p><div class="contact"><h2>Contact</h2><p>Write to us at <a href="mailto:team.flashcardia@gmail.com">team.flashcardia@gmail.com</a>.</p></div></section>
+<footer><a data-page="privacy.html" href="privacy.html">Privacidad<span> / </span>Privacy</a><a data-page="terms.html" href="terms.html">Condiciones<span> / </span>Terms</a><a data-page="delete-account.html" href="delete-account.html">Eliminar cuenta<span> / </span>Delete account</a></footer>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('lang');
+  var lang=(q==='es'||q==='en')?q:((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en');
+  function set(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('section[lang]').forEach(function(s){s.hidden=s.lang!==l;});
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l));});
+    document.querySelectorAll('a[data-page]').forEach(function(a){a.href=a.dataset.page+'?lang='+l;});
+    document.title=(document.body.dataset['title'+l.toUpperCase()])+' - Flashcardia';
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+  set(lang);
+})();
+</script>
 </body>
 </html>

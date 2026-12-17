@@ -1,7 +1,7 @@
 import { StatsDashboard } from "@components/home/StatsDashboard";
 import { MenuGroup, MenuRow } from "@components/menu/MenuRow";
 import { Button } from "@components/ui/Button";
-import { CARD_STATUS, CENTERED_COLUMN } from "@constants/AppConstants";
+import { CARD_STATUS, CENTERED_COLUMN, HIDE_YOUTUBE } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
@@ -104,7 +104,7 @@ export default function TodayScreen() {
             </View>
           )}
 
-          {lastOpened ? (
+          {lastOpened && !(HIDE_YOUTUBE && lastOpened.kind === "video") ? (
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>{t("menu.today.resume")}</Text>
               <MenuGroup>

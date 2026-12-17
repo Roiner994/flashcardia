@@ -5,6 +5,7 @@ import { useTheme } from "@hooks/useThemeColor";
 import { useGoLogin } from "@hooks/useGoLogin";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SocialService } from "@services/SocialService";
+import { ModerationMenu } from "@components/community/ModerationMenu";
 import { useStore } from "@store/useStore";
 import { CommunityPersonDecksResponse, Profile, PublicDeck } from "@types";
 import { Image } from "expo-image";
@@ -239,6 +240,14 @@ export default function CommunityPersonScreen() {
             >
               <Ionicons name="arrow-back" size={22} color={colors.white} />
             </TouchableOpacity>
+            {person ? (
+              <ModerationMenu
+                person={{ id: person.id, name: person.full_name || person.username || t("community.anonymous") }}
+                onBlocked={() => router.back()}
+                testID="moderation-menu-person"
+                onHero
+              />
+            ) : null}
           </View>
 
           {person && (
@@ -351,6 +360,9 @@ const createStyles = (colors: typeof Colors.light) =>
       paddingHorizontal: 20,
     },
     heroHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       paddingTop: 8,
       paddingBottom: 10,
     },

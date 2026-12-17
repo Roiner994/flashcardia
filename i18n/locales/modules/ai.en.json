@@ -23,7 +23,8 @@
   },
   "credits": {
     "label": "Credits",
-    "note": "Used once you finish today's free usage. Buying credits is coming soon."
+    "note": "Used once you finish today's free usage. Buying credits is coming soon.",
+    "noteStore": "Used once you finish today's free usage."
   },
   "own": {
     "title": "Use my own AI (free)",

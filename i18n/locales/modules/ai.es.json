@@ -23,7 +23,8 @@
   },
   "credits": {
     "label": "Créditos",
-    "note": "Se usan cuando terminas el uso gratis del día. La compra de créditos llega pronto."
+    "note": "Se usan cuando terminas el uso gratis del día. La compra de créditos llega pronto.",
+    "noteStore": "Se usan cuando terminas el uso gratis del día."
   },
   "own": {
     "title": "Usar mi propia IA (gratis)",

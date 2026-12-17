@@ -110,8 +110,9 @@ function localUrl() {
     await request('/api/data/profile', { token: readerToken }); // crea su perfil (el nombre sale en Comunidad)
     const text = (n) => `Chapter ${n} of this short test book. ` + 'The cat sat quietly near the window and watched the people walking in the street. '.repeat(4);
     const shortBook = (title) => ({ title, author: 'Lector de prueba', level: 'A2', source_format: 'txt', chapters: [{ title: 'Chapter 1', body: text(1) }, { title: 'Chapter 2', body: text(2) }] });
-    const mine = await request('/api/books/mine', { token: readerToken });
-    for (const [title, approve] of [['Prueba comunidad', true], ['Prueba revisión', false]]) {
+    let mine = null;
+    try { mine = await request('/api/books/mine', { token: readerToken }); } catch (e) { console.log(`API sin Libros, no se siembran libros de prueba (${e.message})`); }
+    if (mine) for (const [title, approve] of [['Prueba comunidad', true], ['Prueba revisión', false]]) {
       if (mine.uploaded.some((b) => b.title === title)) continue;
       const { id } = await request('/api/books', { method: 'POST', token: readerToken, body: shortBook(title) });
       await request(`/api/books/${id}/share`, { method: 'POST', token: readerToken, body: { rights_declared: true } });

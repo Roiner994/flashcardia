@@ -122,6 +122,8 @@ export async function signOut() {
     await save(null);
   }
 }
+/** Olvida la sesión de este aparato sin avisar a la API (p. ej. tras borrar la cuenta). */
+export const clearLocalSession = () => save(null);
 export const refreshSession = restoreSession;
 export function onAuthChange(cb: (session: AppSession | null) => void): () => void {
   listeners.add(cb);

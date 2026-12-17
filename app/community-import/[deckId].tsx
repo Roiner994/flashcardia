@@ -5,6 +5,7 @@ import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { SocialService } from "@services/SocialService";
+import { ModerationMenu } from "@components/community/ModerationMenu";
 import { useStore } from "@store/useStore";
 import { PublicDeckPreviewCard, PublicDeckPreviewResponse } from "@types";
 import { useGoLogin } from "@hooks/useGoLogin";
@@ -265,7 +266,15 @@ export default function CommunityImportScreen() {
 
         <View style={styles.headerTextWrap} />
 
-        <View style={styles.headerSpacer} />
+        {preview?.deck.user_id ? (
+          <ModerationMenu
+            deck={{ id: preview.deck.id, title: preview.deck.title }}
+            person={{ id: preview.deck.user_id, name: preview.deck.profiles?.full_name || preview.deck.profiles?.username || t("community.anonymous") }}
+            onBlocked={() => router.back()}
+          />
+        ) : (
+          <View style={styles.headerSpacer} />
+        )}
       </View>
 
       {loading ? (

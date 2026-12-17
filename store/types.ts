@@ -65,6 +65,9 @@ export interface MenuSlice {
     setLastOpened: (item: ResumeItem) => void;
     setLastCaptureDeckId: (id: string) => void;
     loadMenuState: () => Promise<void>;
+    /** Sube al bloquear o desbloquear: Comunidad vuelve a pedir su lista. */
+    communityVersion: number;
+    bumpCommunity: () => void;
 }
 
 export type StoreState = AuthSlice & SettingsSlice & DecksSlice & CardsSlice & ReviewSlice & StreakSlice & MenuSlice;

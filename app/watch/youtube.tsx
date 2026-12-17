@@ -4,7 +4,7 @@ import { Button } from "@components/ui/Button";
 import { SentenceText } from "@components/watch/SentenceText";
 import { YouTubePlayer } from "@components/watch/YouTubePlayer";
 import type { YouTubePlayerHandle } from "@components/watch/youtubePlayerTypes";
-import { CONTENT_MAX_WIDTH } from "@constants/AppConstants";
+import { CONTENT_MAX_WIDTH, HIDE_YOUTUBE } from "@constants/AppConstants";
 import { Colors } from "@constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useStore } from "@store/useStore";
@@ -14,7 +14,7 @@ import { useWatchLookup, WatchSelection } from "@hooks/useWatchLookup";
 import { compare, CompareResult } from "@lib/compare";
 import { extractYouTubeId, youtubeLinkAt } from "@lib/youtube";
 import { useGoLogin } from "@hooks/useGoLogin";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
@@ -25,7 +25,12 @@ const EXAMPLE_VIDEO = "https://www.youtube.com/watch?v=arj7oStGLkU";
 
 type DictationPhase = "off" | "listening" | "typing" | "result";
 
-export default function YouTubeScreen() {
+export default function YouTubeGate() {
+  if (HIDE_YOUTUBE) return <Redirect href="/" />;
+  return <YouTubeScreen />;
+}
+
+function YouTubeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const colors = useTheme();
