@@ -22,7 +22,7 @@ function loadApi(): Promise<any> {
   return apiPromise;
 }
 
-export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError }, ref) {
+export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError, radius = 12 }, ref) {
   const host = useRef<HTMLDivElement | null>(null);
   const player = useRef<any>(null);
   const timeCb = useRef(onTime);
@@ -70,7 +70,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
   }, [videoId, onError]);
 
   return (
-    <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: "#000", borderRadius: 12, overflow: "hidden" }}>
+    <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: "#000", borderRadius: radius, overflow: "hidden" }}>
       <div ref={host} style={{ width: "100%", height: "100%" }} />
     </View>
   );

@@ -104,6 +104,10 @@
     "dictationNext": "Siguiente frase",
     "dictationReplay": "Oír otra vez",
     "dictationScore": "Acertaste {{score}}%",
+    "cinema": "Cine",
+    "cinemaA11y": "Modo Cine: video más grande",
+    "subtitlesA11y": "Opciones de subtítulos",
+    "otherVideo": "Otro video",
     "viewInVideo": "Se guarda con el enlace a este segundo del video.",
     "errors": {
       "no_captions": {

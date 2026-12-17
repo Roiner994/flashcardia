@@ -104,6 +104,10 @@
     "dictationNext": "Next line",
     "dictationReplay": "Hear it again",
     "dictationScore": "You got {{score}}%",
+    "cinema": "Cinema",
+    "cinemaA11y": "Cinema mode: bigger video",
+    "subtitlesA11y": "Subtitle options",
+    "otherVideo": "Another video",
     "viewInVideo": "Saved with a link to this second of the video.",
     "errors": {
       "no_captions": {

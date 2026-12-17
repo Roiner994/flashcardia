@@ -6,7 +6,7 @@ import type { YouTubePlayerHandle, YouTubePlayerProps } from "./youtubePlayerTyp
 const EMBED_BASE = process.env.EXPO_PUBLIC_WEB_URL || "https://flashcardia.roiner123.workers.dev";
 
 /** Nativo: el reproductor de YouTube dentro de una WebView (misma API de iframe que en la web). */
-export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError }, ref) {
+export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(function YouTubePlayer({ videoId, onTime, onError, radius = 12 }, ref) {
   const web = useRef<React.ComponentRef<typeof WebView>>(null);
   const source = useMemo(() => ({ uri: `${EMBED_BASE}/embed?v=${encodeURIComponent(videoId)}` }), [videoId]);
 
@@ -28,7 +28,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
   };
 
   return (
-    <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: "#000", borderRadius: 12, overflow: "hidden" }}>
+    <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: "#000", borderRadius: radius, overflow: "hidden" }}>
       <WebView ref={web} source={source} originWhitelist={["https://*"]} javaScriptEnabled allowsInlineMediaPlayback mediaPlaybackRequiresUserAction={false} onMessage={onMessage} style={{ backgroundColor: "#000" }} />
     </View>
   );
