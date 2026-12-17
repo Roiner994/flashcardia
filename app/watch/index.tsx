@@ -320,12 +320,11 @@ export default function CompanionScreen() {
               </View>
               {showLive ? (
                 <Text style={styles.liveText} testID="companion-live-text">
-                  {c.interim || lastHeard?.text || t("watch.waiting")}
+                  {c.interim || (lastHeard?.doubtful ? t("watch.doubtful") : lastHeard?.text) || t("watch.waiting")}
                 </Text>
               ) : (
                 <Text style={styles.hint}>{t("watch.liveOff")}</Text>
               )}
-              {showLive && !c.interim && lastHeard?.doubtful ? <Text style={styles.hint} testID="doubtful-live">{t("watch.doubtful")}</Text> : null}
             </View>
             ) : null}
 
