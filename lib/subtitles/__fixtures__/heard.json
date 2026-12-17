@@ -1,0 +1,86 @@
+{
+ "segments": [
+  {
+   "id": "A",
+   "start": 23.0,
+   "dur": 14.6
+  },
+  {
+   "id": "B",
+   "start": 36.8,
+   "dur": 9.6
+  },
+  {
+   "id": "C",
+   "start": 192.7,
+   "dur": 14.3
+  },
+  {
+   "id": "D",
+   "start": 234.7,
+   "dur": 13.8
+  },
+  {
+   "id": "E",
+   "start": 338.6,
+   "dur": 12.0
+  },
+  {
+   "id": "F",
+   "start": 355.6,
+   "dur": 13.4
+  },
+  {
+   "id": "G",
+   "start": 382.8,
+   "dur": 10.8
+  },
+  {
+   "id": "H",
+   "start": 558.6,
+   "dur": 9.2
+  }
+ ],
+ "heard": {
+  "A_0clean": "You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by...",
+  "B_0clean": "All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by these giant robotic claws. Oh, whatever, Tom. We're done.",
+  "C_0clean": "Of course you're ready. You're a rock star. How's it looking, Barley? We should have about ten minutes. Well, that's perfect. We're only one. All systems go. Yeah, you.",
+  "D_0clean": "You love her. She's your passion. Be tender to her. Be honest. Be tender. Remind her what love is.",
+  "E_0clean": "Get her coming. Two minutes left. Two minutes. Speed it up, guys. Viva Ciccio! Why don't you just admit that you're freaked out by my robot hand?",
+  "F_0clean": "Listen Celia, I was young and a dick, but there's no reason to destroy the world. Why does she do this? We already tried that one.",
+  "G_0clean": "You broke my heart! I know. You forgot me on Earth! I know. I should just brush you!",
+  "H_0clean": "You know, there's a lesson to be learned from this. To the Gommers.",
+  "A_1quiet": "You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by it.",
+  "B_1quiet": "All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by these giant robotic claws. Oh, all right, we're done. We're done.",
+  "C_1quiet": "Of course, you're ready. You're a rock star. How's it looking, Barney? We should have about 10 minutes. Well, that's perfect. We're only one. All systems go. Thank you.",
+  "D_1quiet": "You love her, so your passion, be intimate with you, be honest with you, but then you remind her that love is what you mean.",
+  "E_1quiet": "Two minutes left. Two minutes. Two minutes left. Why don't you just admit that you're freaked out by my robot hands?",
+  "F_1quiet": "Miss Cecilia, I was young and a dick, but there's no reason to destroy the world. How does she do this? We already tried that one.",
+  "G_1quiet": "you broke my heart you forgot me on earth i should just crush you",
+  "H_1quiet": "You know, there's a lesson you've learned from this place. You don't want this.",
+  "A_2convm10": "You're a jerk, Tom. Look, I see you. You have to follow up now. We have new robotics, and I just want to be awesome in space. Why don't you just say you're a jerk, freaked out by my robot hand? I'm not freaked out, but it's...",
+  "B_2convm10": "All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by this giant robotic class. We're done. We're done.",
+  "C_2convm10": "Of course, you're ready. You're a rock star. How's it looking, Barley? We should have about 10 minutes. Well, that's perfect. We're only one. All systems go. Thank you.",
+  "D_2convm10": "We love you. It's your passion. Yes, I'm going to close out again. We're going to close out again. We're going to close out again. We love you. We love you.",
+  "E_2convm10": "Why don't you just admit that you're freaked out by my robot hand?",
+  "F_2convm10": "this is syria i was young and a dick but there's no reason to destroy the world why did you do this we already tried it once",
+  "G_2convm10": "You broke my heart. You forgot me on earth. I should just crush you.",
+  "H_2convm10": "You know, there's a lesson to be learned from this. It's a little gummies.",
+  "A_3conv0": "I'm jacked up! Look, Celia, we have to follow our patch. You have your robotics, and I just want to be an awesome space. Why won't you just admit that you're freaked out by my robot hand? I forgot about it.",
+  "B_3conv0": "Oh, right, fine. I'm freaked out. I'm having nightmares that I'm being chased by this giant robotic cloud. Oh, honey, we're done. We're done.",
+  "C_3conv0": "Of course, you're ready. You're a rock star. How's it looking, Barley? We should have about 10 minutes. Well, that's perfect. We're only one. All systems go. Thank you.",
+  "D_3conv0": "Hey, you have seen what happened in the week? They said that next week I will go to the barrio. But the problem is that my sister will work until the end. But now we have to pay for the money. I'm going to pay for the money. I'm going to pay for the money.",
+  "E_3conv0": "Why don't you just admit that you're freaked out by my robot hand?",
+  "F_3conv0": "Oye, you have seen what happened in the video? They said that it's not real. I think. But I want you to destroy the world. But I want you to destroy the world. What is this? We already tried that one.",
+  "G_3conv0": "You broke my heart. You forgot me on earth. I should just crush you.",
+  "H_3conv0": "No, please don't buy the proper gown. This lesson's a bit of a travesty. Remember, if you're a human, you want to be a child. You're a goddess.",
+  "A_4fan": "You're a jerk, Tom. Look, Celia, you have to follow our passions. You have your robotics, and I just want to be us in the space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by it.",
+  "B_4fan": "All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by this giant robotic class. We're done. We're done.",
+  "C_4fan": "Of course, you're ready. You're a rock star. How's it looking, Barley? We should have about 10 minutes. Well, that's perfect. We're only one. All systems go. Thank you.",
+  "D_4fan": "You love her. She's your passion. You can't hurt her. Be honest with me. You can't hurt her. I love you. I love you.",
+  "E_4fan": "Why don't you just admit that you're freaked out by my robot head?",
+  "F_4fan": "this is cilia i was young and a dick but there's no reason to destroy the world why did she do this we already tried that one",
+  "G_4fan": "you broke my heart you forgot me on earth i should just crush you",
+  "H_4fan": "You know, there's a lesson to be learned from this. I could've gone this."
+ }
+}
