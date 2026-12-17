@@ -212,7 +212,7 @@ export default function ConnectExtensionScreen() {
           t("extension.connectedTitle"),
           t(s.alreadyConnected ? "extension.connectedAlready" : "extension.connectedBody", { email }),
           [
-            { label: t("extension.goDecks"), onPress: () => router.replace("/(tabs)") },
+            { label: t("extension.goDecks"), onPress: () => router.replace("/(tabs)/decks") },
             ...(s.alreadyConnected && s.sessionEmail
               ? [{ label: t("extension.connectAgain"), onPress: s.connect, outline: true }]
               : []),

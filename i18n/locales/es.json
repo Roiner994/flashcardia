@@ -305,7 +305,11 @@
     "meaning": "SIGNIFICADO"
   },
   "tabs": {
+    "today": "Hoy",
+    "capture": "Capturar",
+    "practice": "Practicar",
     "decks": "Mazos",
+    "profile": "Perfil",
     "explore": "Explorar",
     "challenge": "Reto",
     "settings": "Ajustes"

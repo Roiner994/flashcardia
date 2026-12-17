@@ -21,7 +21,7 @@ export function goalRoute(goal: OnboardingGoal): string | null {
     case "youtube":
       return "/watch/youtube";
     case "deck":
-      return "/(tabs)/explore";
+      return "/(tabs)/decks?tab=community";
     case "home":
       return null;
   }

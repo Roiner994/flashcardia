@@ -35,9 +35,10 @@ const width = Dimensions.get("window").width;
 
 export default function DeckDetailScreen() {
   const { t } = useTranslation();
-  const { id, initialMagicWord } = useLocalSearchParams<{
+  const { id, initialMagicWord, compose } = useLocalSearchParams<{
     id: string;
     initialMagicWord?: string;
+    compose?: string;
   }>();
   const router = useRouter();
   const goLogin = useGoLogin();
@@ -101,6 +102,14 @@ export default function DeckDetailScreen() {
       setCreationStep("input");
     }
   }, [initialMagicWord, setMagicWord, setCreationStep]);
+
+  // «Escribir una palabra» (Capturar) abre el mazo con la ventana de IA lista.
+  useEffect(() => {
+    if (compose === "1") {
+      setModalVisible(true);
+      setCreationStep("input");
+    }
+  }, [compose, setCreationStep]);
 
   if (isCardsLoading) {
     return <DeckDetailSkeleton />;

@@ -1,5 +1,4 @@
 import { Colors } from "@constants/Colors";
-import { CENTERED_COLUMN } from "@constants/AppConstants";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@hooks/useThemeColor";
 import { useGoLogin } from "@hooks/useGoLogin";
@@ -19,11 +18,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 const PAGE_SIZE = 20;
 
-export default function ExploreScreen() {
+export function CommunityView() {
   const router = useRouter();
   const goLogin = useGoLogin();
   const colors = useTheme();
@@ -314,61 +312,50 @@ export default function ExploreScreen() {
 
   return (
     <View style={styles.container}>
-      <View
-        style={styles.heroGradient}
-      >
-        <SafeAreaView edges={["top"]} style={styles.safeArea}>
-          <View style={styles.heroHeader}>
-            <Text style={styles.heroTitle}>{t("tabs.explore")}</Text>
-            <Text style={styles.heroSubtitle}>{t("community.subtitle")}</Text>
-          </View>
+      <View style={styles.segmentedWrap}>
+        <TouchableOpacity
+          style={[
+            styles.segmentButton,
+            activeTab === "decks" && styles.segmentButtonActive,
+          ]}
+          onPress={() => setActiveTab("decks")}
+        >
+          <Ionicons
+            name="albums-outline"
+            size={16}
+            color={activeTab === "decks" ? colors.text : colors.textSecondary}
+          />
+          <Text
+            style={[
+              styles.segmentText,
+              activeTab === "decks" && styles.segmentTextActive,
+            ]}
+          >
+            {t("community.decks")}
+          </Text>
+        </TouchableOpacity>
 
-          <View style={styles.segmentedWrap}>
-            <TouchableOpacity
-              style={[
-                styles.segmentButton,
-                activeTab === "decks" && styles.segmentButtonActive,
-              ]}
-              onPress={() => setActiveTab("decks")}
-            >
-              <Ionicons
-                name="albums-outline"
-                size={16}
-                color={activeTab === "decks" ? colors.primary : colors.white}
-              />
-              <Text
-                style={[
-                  styles.segmentText,
-                  activeTab === "decks" && styles.segmentTextActive,
-                ]}
-              >
-                {t("community.decks")}
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[
-                styles.segmentButton,
-                activeTab === "people" && styles.segmentButtonActive,
-              ]}
-              onPress={() => setActiveTab("people")}
-            >
-              <Ionicons
-                name="people-outline"
-                size={16}
-                color={activeTab === "people" ? colors.primary : colors.white}
-              />
-              <Text
-                style={[
-                  styles.segmentText,
-                  activeTab === "people" && styles.segmentTextActive,
-                ]}
-              >
-                {t("community.people")}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </SafeAreaView>
+        <TouchableOpacity
+          style={[
+            styles.segmentButton,
+            activeTab === "people" && styles.segmentButtonActive,
+          ]}
+          onPress={() => setActiveTab("people")}
+        >
+          <Ionicons
+            name="people-outline"
+            size={16}
+            color={activeTab === "people" ? colors.text : colors.textSecondary}
+          />
+          <Text
+            style={[
+              styles.segmentText,
+              activeTab === "people" && styles.segmentTextActive,
+            ]}
+          >
+            {t("community.people")}
+          </Text>
+        </TouchableOpacity>
       </View>
 
       {loading && page === 1 ? (
@@ -409,71 +396,39 @@ const createStyles = (colors: typeof Colors.light) =>
       flex: 1,
       backgroundColor: colors.background,
     },
-    heroGradient: {
-      backgroundColor: colors.surfaceBrand,
-      paddingBottom: 28,
-      borderBottomLeftRadius: 32,
-      borderBottomRightRadius: 32,
-    },
-    safeArea: {
-      ...CENTERED_COLUMN,
-      paddingHorizontal: 20,
-    },
-    heroHeader: {
-      paddingTop: 10,
-      paddingBottom: 18,
-    },
-    heroTitle: {
-      fontSize: 28,
-      fontWeight: "800",
-      color: colors.white,
-      letterSpacing: -0.8,
-      marginBottom: 8,
-    },
-    heroSubtitle: {
-      fontSize: 15,
-      lineHeight: 21,
-      color: "rgba(255,255,255,0.85)",
-      maxWidth: "88%",
-      fontWeight: "500",
-    },
     segmentedWrap: {
       flexDirection: "row",
-      backgroundColor: "rgba(255,255,255,0.16)",
-      borderRadius: 20,
-      padding: 6,
-      gap: 8,
-      borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.12)",
+      backgroundColor: colors.surfaceMuted,
+      borderRadius: 16,
+      padding: 4,
+      gap: 4,
+      marginTop: 4,
     },
     segmentButton: {
       flex: 1,
-      borderRadius: 16,
-      paddingVertical: 14,
+      borderRadius: 12,
+      paddingVertical: 10,
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
       gap: 8,
     },
     segmentButtonActive: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.surface,
     },
     segmentText: {
-      color: colors.white,
+      color: colors.textSecondary,
       fontSize: 15,
       fontWeight: "700",
     },
     segmentTextActive: {
-      // La pastilla activa es blanca en los dos temas: violeta hondo fijo (6,1:1 sobre blanco).
-      color: Colors.light.primary,
+      color: colors.text,
     },
     loader: {
       flex: 1,
       justifyContent: "center",
     },
     listContent: {
-      ...CENTERED_COLUMN,
-      paddingHorizontal: 20,
       paddingTop: 20,
       paddingBottom: 112,
       gap: 18,

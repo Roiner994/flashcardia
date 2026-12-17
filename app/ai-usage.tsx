@@ -18,7 +18,7 @@ export default function AiUsageScreen() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   const s = useAiSettings();
 
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/settings"));
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"));
 
   return (
     <SafeAreaView style={styles.container}>

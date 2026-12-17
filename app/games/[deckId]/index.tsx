@@ -25,7 +25,7 @@ export default function GamesListScreen() {
   const { deckId } = useLocalSearchParams<{ deckId: string }>();
   const list = useGameList(deckId);
 
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)" as never));
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/decks" as never));
   const play = (game: GameId) => router.push(`/games/${deckId}/${game}` as never);
 
   const renderBody = () => {

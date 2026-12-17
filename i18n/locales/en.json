@@ -305,7 +305,11 @@
     "meaning": "MEANING"
   },
   "tabs": {
+    "today": "Today",
+    "capture": "Capture",
+    "practice": "Practice",
     "decks": "Decks",
+    "profile": "Profile",
     "explore": "Explore",
     "challenge": "Challenge",
     "settings": "Settings"

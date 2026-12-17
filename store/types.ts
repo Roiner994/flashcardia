@@ -42,6 +42,7 @@ export interface CardsSlice {
     allCards: Card[];
     isCardsLoading: boolean;
     loadCards: (deckId: string) => Promise<void>;
+    loadDueAllDecks: () => Promise<Card[]>;
     loadAllCards: () => Promise<void>;
     addCard: (card: Omit<Card, 'id' | 'created_at'>) => Promise<void>;
     updateCard: (id: string, updates: Partial<Omit<Card, 'id' | 'created_at'>>) => Promise<void>;
@@ -51,4 +52,19 @@ export interface ReviewSlice {
     updateCardSRS: (id: string, rating: 'again' | 'hard' | 'good' | 'easy') => Promise<void>;
 }
 
-export type StoreState = AuthSlice & SettingsSlice & DecksSlice & CardsSlice & ReviewSlice & StreakSlice;
+export type ResumeItem = {
+    kind: 'reading' | 'video' | 'book';
+    title: string;
+    href: string;
+    at: string;
+};
+
+export interface MenuSlice {
+    lastOpened: ResumeItem | null;
+    lastCaptureDeckId: string | null;
+    setLastOpened: (item: ResumeItem) => void;
+    setLastCaptureDeckId: (id: string) => void;
+    loadMenuState: () => Promise<void>;
+}
+
+export type StoreState = AuthSlice & SettingsSlice & DecksSlice & CardsSlice & ReviewSlice & StreakSlice & MenuSlice;

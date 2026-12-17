@@ -44,6 +44,7 @@ export default function RootLayout() {
         await loadAiKey();
         await checkSession();
         await loadSettings();
+        await useStore.getState().loadMenuState();
       } catch (e) {
         console.warn(e);
       } finally {

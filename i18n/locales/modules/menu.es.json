@@ -1,0 +1,53 @@
+{
+  "today": {
+    "practiceToday": "Practicar lo de hoy",
+    "nothingDue": "No tienes tarjetas para hoy",
+    "capture": "Capturar algo nuevo",
+    "resume": "Seguir donde quedaste",
+    "resumeReading": "Lectura",
+    "resumeVideo": "Video de YouTube",
+    "resumeBook": "Libro",
+    "captureNew": "Capturar algo nuevo",
+    "recentWords": "Últimas palabras"
+  },
+  "decks": {
+    "mine": "Míos",
+    "community": "Comunidad"
+  },
+  "capture": {
+    "title": "Capturar",
+    "intro": "Elige de dónde quieres sacar palabras nuevas.",
+    "series": "Ver tu serie",
+    "seriesBody": "Aprende mientras ves tu serie en otra pestaña.",
+    "youtube": "Video de YouTube",
+    "youtubeBody": "Pega un enlace y toca las palabras de los subtítulos.",
+    "readings": "Lecturas",
+    "readingsBody": "Lee un texto corto y guarda lo que no conoces.",
+    "photo": "Foto",
+    "photoBody": "Saca una foto a un texto y guarda sus palabras.",
+    "word": "Escribir una palabra",
+    "wordBody": "Escribe una palabra y la IA arma la tarjeta.",
+    "extension": "Extensión del navegador",
+    "extensionBody": "Guarda palabras mientras navegas."
+  },
+  "practice": {
+    "title": "Practicar",
+    "with": "Con",
+    "allDecks": "Todos los mazos",
+    "review": "Repaso",
+    "pending_one": "{{count}} pendiente",
+    "pending_other": "{{count}} pendientes",
+    "pronunciation": "Pronunciación",
+    "games": "Juegos",
+    "challenge": "Reto",
+    "dictation": "Dictado",
+    "dictationBody": "Escribe lo que oyes en un video de YouTube.",
+    "pickDeck": "Elige un mazo"
+  },
+  "picker": {
+    "title": "Elige un mazo",
+    "lastUsed": "Último usado",
+    "noDecks": "Aún no tienes mazos. Crea uno para empezar.",
+    "goDecks": "Ir a Mazos"
+  }
+}

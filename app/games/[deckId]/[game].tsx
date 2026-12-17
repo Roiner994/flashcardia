@@ -24,7 +24,7 @@ export default function GameScreen() {
 
   const gameId = isGameId(game) ? game : null;
   const goList = () => router.replace(`/games/${deckId}` as never);
-  const goDeck = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)" as never));
+  const goDeck = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/decks" as never));
 
   const renderBody = () => {
     if (s.loadState === "loading") {
