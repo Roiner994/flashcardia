@@ -96,6 +96,33 @@ function localUrl() {
     }
   }
 
+  // Libros: un segundo usuario («lector») sube dos libros cortos; «Prueba comunidad» se comparte y la cuenta
+  // de prueba (administradora en local, ADMIN_EMAILS) lo aprueba; «Prueba revisión» queda esperando revisión.
+  if (process.env.SEED_TEST_DECKS === '1') {
+    const READER_EMAIL = 'lector@flashcardia.test';
+    let reader;
+    try {
+      reader = await request('/api/auth/sign-up/email', { method: 'POST', auth: true, body: { email: READER_EMAIL, password: TEST_PASSWORD, name: 'Lector de prueba' } });
+    } catch {
+      reader = await request('/api/auth/sign-in/email', { method: 'POST', auth: true, body: { email: READER_EMAIL, password: TEST_PASSWORD } });
+    }
+    const readerToken = reader.token;
+    await request('/api/data/profile', { token: readerToken }); // crea su perfil (el nombre sale en Comunidad)
+    const text = (n) => `Chapter ${n} of this short test book. ` + 'The cat sat quietly near the window and watched the people walking in the street. '.repeat(4);
+    const shortBook = (title) => ({ title, author: 'Lector de prueba', level: 'A2', source_format: 'txt', chapters: [{ title: 'Chapter 1', body: text(1) }, { title: 'Chapter 2', body: text(2) }] });
+    const mine = await request('/api/books/mine', { token: readerToken });
+    for (const [title, approve] of [['Prueba comunidad', true], ['Prueba revisión', false]]) {
+      if (mine.uploaded.some((b) => b.title === title)) continue;
+      const { id } = await request('/api/books', { method: 'POST', token: readerToken, body: shortBook(title) });
+      await request(`/api/books/${id}/share`, { method: 'POST', token: readerToken, body: { rights_declared: true } });
+      if (approve) {
+        try { await request(`/api/books/${id}/review`, { method: 'POST', token, body: { decision: 'approve' } }); }
+        catch (e) { console.log(`No pude aprobar «${title}» (¿la API corre con ADMIN_EMAILS?): ${e.message}`); }
+      }
+      console.log(`Libro de prueba "${title}" (${id})`);
+    }
+  }
+
   console.log(`Listo. Usuario ${TEST_EMAIL} · mazo "${DECK_TITLE}" (${deckId}) con ${CARDS.length} tarjetas.`);
 })().catch((e) => {
   console.error('Seed falló:', e.message || e);

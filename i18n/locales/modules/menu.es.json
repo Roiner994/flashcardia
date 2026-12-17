@@ -23,6 +23,8 @@
     "youtubeBody": "Pega un enlace y toca las palabras de los subtítulos.",
     "readings": "Lecturas",
     "readingsBody": "Lee un texto corto y guarda lo que no conoces.",
+    "books": "Libros",
+    "booksBody": "Lee un libro del catálogo o sube el tuyo y guarda palabras.",
     "photo": "Foto",
     "photoBody": "Saca una foto a un texto y guarda sus palabras.",
     "word": "Escribir una palabra",
